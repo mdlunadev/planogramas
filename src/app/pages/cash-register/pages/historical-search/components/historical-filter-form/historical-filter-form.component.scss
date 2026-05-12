@@ -1,0 +1,90 @@
+@import 'scss/theme/_base-small';
+
+.historical-search-form {
+  width: 100%;
+  margin-bottom: 16px !important;
+  background-color: #ffffff;
+  padding-top: 10px;
+}
+
+.m-form-field-small {
+  .m-form-field-container {
+    .m-form-field-flex {
+      .m-form-field-infix {
+        @include screen-xs {
+          min-height: 32px !important;
+        }
+        @include screen-md {
+          min-height: 32px !important;
+        }
+        @include screen-lg {
+          min-height: 32px !important;
+        }
+        @include screen-xl {
+          min-height: 32px !important;
+        }
+      }
+    }
+  }
+}
+
+.m-form-field-small::ng-deep {
+  .m-form-field-container::ng-deep {
+    .m-form-field-flex,
+    .m-form-field-infix {
+      @include screen-xs {
+        min-height: 32px !important;
+      }
+      @include screen-md {
+        min-height: 32px !important;
+      }
+      @include screen-lg {
+        min-height: 32px !important;
+      }
+      @include screen-xl {
+        min-height: 32px !important;
+      }
+    }
+  }
+}
+
+.m-select-size-small {
+  @include screen-xs {
+    padding: 0.5rem 1rem !important;
+    min-height: 32px !important;
+  }
+  @include screen-md {
+    padding: 0.5rem 1rem !important;
+    min-height: 32px !important;
+  }
+  @include screen-lg {
+    padding: 0.5rem 1rem !important;
+    min-height: 32px !important;
+  }
+  @include screen-xl {
+    padding: 0.5rem 1rem !important;
+    min-height: 32px !important;
+  }
+
+  .m-form-field-container {
+    .m-form-field-flex {
+      @include screen-xs {
+        min-height: 32px !important;
+      }
+      @include screen-md {
+        min-height: 32px !important;
+      }
+      @include screen-lg {
+        min-height: 32px !important;
+      }
+      @include screen-xl {
+        min-height: 32px !important;
+      }
+    }
+  }
+}
+
+.filter-search-btn {
+  max-width: 122px;
+  width: 122px;
+}

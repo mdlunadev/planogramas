@@ -1,0 +1,255 @@
+<div
+  id="{{ id }}"
+  cdkDropList
+  [cdkDropListData]="data"
+  [cdkDropListOrientation]="orientation"
+  [class]="cdkDropListClass"
+  (cdkDropListEntered)="cdkDropListEntered($event)"
+  [cdkDropListConnectedTo]="dragDropService.dropLists"
+  [cdkDropListEnterPredicate]="dragDropService.allowDropPredicate"
+  (cdkDropListDropped)="dropped($event)"
+  [cdkDropListSortingDisabled]="dragDropService.cdkDropListSortingDisabled"
+  [cdkDropListSortPredicate]="dragDropService.sortPredicate">
+  <ng-container *ngIf="!hasIsla; else islandWrapper">
+    <div
+      *ngFor="let item of data; index as i; trackBy: trackByDrag"
+      id="{{ id }}-{{ i }}"
+      [cdkDragLockAxis]="lockAxis"
+      [class]="
+        isRack
+          ? cdkDragClass + ' ' + item.widthState.class
+          : isSupport && item?.comentarios.length && item?.esFuerza && i === data.length - 1
+          ? cdkDragClass + ' ' + cdkDragClass + '--w-comment barra-fuerza barra-fuerza-base'
+          : isSupport && !item?.comentarios.length && item?.esFuerza && i === data.length - 1
+          ? cdkDragClass + ' barra-fuerza barra-fuerza-base'
+          : isSupport && item?.comentarios.length && item?.esFuerza
+          ? cdkDragClass + ' ' + cdkDragClass + '--w-comment barra-fuerza'
+          : isSupport && item?.esFuerza
+          ? cdkDragClass + ' barra-fuerza'
+          : isSupport && item?.comentarios.length && item?.esBase
+          ? cdkDragClass + ' ' + cdkDragClass + '--w-comment base'
+          : isSupport && item?.comentarios.length && !item?.esBase
+          ? cdkDragClass + ' ' + cdkDragClass + '--w-comment'
+          : isSupport && !item?.comentarios.length && item?.esBase
+          ? cdkDragClass + ' base'
+          : cdkDragClass
+      "
+      [cdkDragDisabled]="item?.esBase || cdkDragDisabled"
+      cdkDrag
+      [cdkDragBoundary]="cdkDragBoundary ? '.' + cdkDropListClass : ''"
+      (cdkDragEntered)="cdkDragEntered($event)"
+      (cdkDragStarted)="cdkDragStarted($event)"
+      (cdkDragExited)="cdkDragExited($event)"
+      (cdkDragEnded)="cdkDragEnded($event)"
+      (cdkDragMoved)="dragMoved($event, i)"
+      [cdkDragData]="item"
+      (cdkDragReleased)="dragReleased($event)"
+      [style]="{
+        'border-left':
+          item.esBase && cdkDragClass === 'drop-container-positions__items' && i === 0
+            ? '1px solid var(--activeUi);'
+            : ''
+      }">
+      <ng-template [ngTemplateOutlet]="templateRef" [ngTemplateOutletContext]="{ $implicit: item, index: i }">
+      </ng-template>
+
+      <ng-container *ngIf="previewConfig?.elementPreview === 'element-item' && previewConfig?.active && item?.tornillo">
+        <div class="product-item" *cdkDragPreview>
+          <div class="product-item__menu-container">
+            <p class="product-item__detail">{{ item.tornillo.utd | mDecimal: '1.0-1':'en' }} UTD</p>
+            <div class="product-item__menu">
+              <button m-button buttonType="icon">
+                <m-icon iconName="navigationMenuVerticalBoldSvg"></m-icon>
+              </button>
+            </div>
+          </div>
+          <div class="product-item__description">
+            <div class="product-item__img-container">
+              <img
+                class="product-item__img"
+                [src]="item.tornillo.imgFile ? (item.tornillo.imgFile | imgBase64) : './assets/img/img-empty.png'"
+                [alt]="item.tornillo.descripcion" />
+            </div>
+            <div class="product-item__description-text">
+              <p class="product-item__item-box-title">
+                <span>{{ item.tornillo.codigo }}</span>
+              </p>
+              <p class="product-item__item-box-title">{{ item.tornillo.descripcion }}</p>
+              <div class="products-list__status-container">
+                <app-product-status
+                  [isDuplicate]="item.tornillo.esDuplicado"
+                  [status]="item.tornillo.estado"></app-product-status>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-container
+        *ngIf="previewConfig?.elementPreview === 'element-item' && previewConfig?.active && item?.separador">
+        <div class="horizontal-separator" *cdkDragPreview></div>
+      </ng-container>
+
+      <ng-container
+        *ngIf="previewConfig?.elementPreview === 'element-item' && previewConfig?.active && item?.comentarios">
+        <div class="product-item product-item--comment" *cdkDragPreview>
+          <div class="product-item__menu-container">
+            <div class="product-item__menu">
+              <button m-button buttonType="icon">
+                <m-icon iconName="navigationMenuVerticalBoldSvg"></m-icon>
+              </button>
+            </div>
+          </div>
+          <div class="product-item__description"></div>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="previewConfig?.elementPreview === 'support-item' && previewConfig?.active">
+        <div class="drop-container-baldas__items" *cdkDragPreview>
+          <app-support-header [support]="item"> </app-support-header>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="previewConfig?.elementPreview === 'racks-item' && previewConfig?.active">
+        <div class="module-list__item-box" *cdkDragPreview>
+          <img class="module-list__img" src="./assets/img/img-empty.png" />
+          <p class="module-list__item-box-title">
+            {{ item.tipo.descripcionCorta }}
+          </p>
+          <p class="module-list__item-box-title bold">{{ item.tipo.descripcionLarga }}</p>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="previewConfig?.elementPreview === 'support-isla-item' && previewConfig?.active">
+        <div class="module-list__item-box-img isla-separador-vert" *cdkDragPlaceholder>
+          <img class="module-list__img" src="./assets/img/separador/separador.png" />
+          <p class="module-list__item-box-title support">{{ item.descripcion }}</p>
+        </div>
+      </ng-container>
+
+      <ng-content select=".cdk-drag-placeholder"></ng-content>
+    </div>
+  </ng-container>
+  <ng-template #islandWrapper>
+    <div class="drop-container-modules--isla-wrapper">
+      <div
+        *ngFor="let item of data; index as i; trackBy: trackByDrag"
+        id="{{ id }}-{{ i }}"
+        [cdkDragLockAxis]="lockAxis"
+        [class]="
+          isRack
+            ? cdkDragClass + ' ' + item.widthState.class
+            : isSupport && item?.comentarios.length && item?.esFuerza && i === data.length - 1
+            ? cdkDragClass + ' ' + cdkDragClass + '--w-comment barra-fuerza barra-fuerza-base'
+            : isSupport && !item?.comentarios.length && item?.esFuerza && i === data.length - 1
+            ? cdkDragClass + ' barra-fuerza barra-fuerza-base'
+            : isSupport && item?.comentarios.length && item?.esFuerza
+            ? cdkDragClass + ' ' + cdkDragClass + '--w-comment barra-fuerza'
+            : isSupport && item?.esFuerza
+            ? cdkDragClass + ' barra-fuerza'
+            : isSupport && item?.comentarios.length && item?.esBase
+            ? cdkDragClass + ' ' + cdkDragClass + '--w-comment base'
+            : isSupport && item?.comentarios.length && !item?.esBase
+            ? cdkDragClass + ' ' + cdkDragClass + '--w-comment'
+            : isSupport && !item?.comentarios.length && item?.esBase
+            ? cdkDragClass + ' base'
+            : cdkDragClass
+        "
+        [cdkDragDisabled]="item?.esBase || cdkDragDisabled"
+        cdkDrag
+        [cdkDragBoundary]="cdkDragBoundary ? '.' + cdkDropListClass : ''"
+        (cdkDragEntered)="cdkDragEntered($event)"
+        (cdkDragStarted)="cdkDragStarted($event)"
+        (cdkDragExited)="cdkDragExited($event)"
+        (cdkDragEnded)="cdkDragEnded($event)"
+        (cdkDragMoved)="dragMoved($event, i)"
+        [cdkDragData]="item"
+        (cdkDragReleased)="dragReleased($event)"
+        [style]="{
+          'border-left':
+            item.esBase && cdkDragClass === 'drop-container-positions__items' && i === 0
+              ? '1px solid var(--activeUi);'
+              : ''
+        }">
+        <ng-template [ngTemplateOutlet]="templateRef" [ngTemplateOutletContext]="{ $implicit: item, index: i }">
+        </ng-template>
+
+        <ng-container
+          *ngIf="previewConfig?.elementPreview === 'element-item' && previewConfig?.active && item?.tornillo">
+          <div class="product-item" *cdkDragPreview>
+            <div class="product-item__menu-container">
+              <p class="product-item__detail">{{ item.tornillo.utd | mDecimal: '1.0-1':'en' }} UTD</p>
+              <div class="product-item__menu">
+                <button m-button buttonType="icon">
+                  <m-icon iconName="navigationMenuVerticalBoldSvg"></m-icon>
+                </button>
+              </div>
+            </div>
+            <div class="product-item__description">
+              <div class="product-item__img-container">
+                <img
+                  class="product-item__img"
+                  [src]="item.tornillo.imgFile ? (item.tornillo.imgFile | imgBase64) : './assets/img/img-empty.png'"
+                  [alt]="item.tornillo.descripcion" />
+              </div>
+              <div class="product-item__description-text">
+                <p class="product-item__item-box-title">
+                  <span>{{ item.tornillo.codigo }}</span>
+                </p>
+                <p class="product-item__item-box-title">{{ item.tornillo.descripcion }}</p>
+                <div class="products-list__status-container">
+                  <app-product-status
+                    [isDuplicate]="item.tornillo.esDuplicado"
+                    [status]="item.tornillo.estado"></app-product-status>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-container
+          *ngIf="previewConfig?.elementPreview === 'element-item' && previewConfig?.active && item?.separador">
+          <div class="horizontal-separator" *cdkDragPreview></div>
+        </ng-container>
+
+        <ng-container
+          *ngIf="previewConfig?.elementPreview === 'element-item' && previewConfig?.active && item?.comentarios">
+          <div class="product-item product-item--comment" *cdkDragPreview>
+            <div class="product-item__menu-container">
+              <div class="product-item__menu">
+                <button m-button buttonType="icon">
+                  <m-icon iconName="navigationMenuVerticalBoldSvg"></m-icon>
+                </button>
+              </div>
+            </div>
+            <div class="product-item__description"></div>
+          </div>
+        </ng-container>
+
+        <ng-container *ngIf="previewConfig?.elementPreview === 'support-item' && previewConfig?.active">
+          <div class="drop-container-baldas__items" *cdkDragPreview>
+            <app-support-header [support]="item"> </app-support-header>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="previewConfig?.elementPreview === 'racks-item' && previewConfig?.active">
+          <div class="module-list__item-box" *cdkDragPreview>
+            <img class="module-list__img" src="./assets/img/img-empty.png" />
+            <p class="module-list__item-box-title">
+              {{ item.tipo.descripcionCorta }}
+            </p>
+            <p class="module-list__item-box-title bold">{{ item.tipo.descripcionLarga }}</p>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="previewConfig?.elementPreview === 'support-isla-item' && previewConfig?.active">
+          <div class="module-list__item-box-img isla-separador-vert" *cdkDragPlaceholder>
+            <img class="module-list__img" src="./assets/img/separador/separador.png" />
+            <p class="module-list__item-box-title support">{{ item.descripcion }}</p>
+          </div>
+        </ng-container>
+
+        <ng-content select=".cdk-drag-placeholder"></ng-content>
+      </div>
+    </div>
+  </ng-template>
+
+  <ng-content select=".cdk-drag-placeholder"></ng-content>
+  <ng-content select=".support-base-hidden"></ng-content>
+</div>

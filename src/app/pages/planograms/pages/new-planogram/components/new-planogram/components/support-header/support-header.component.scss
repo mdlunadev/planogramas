@@ -1,0 +1,20 @@
+::ng-deep {
+  app-support-header {
+    .color-picker-custom {
+      position: relative;
+      right: 100px;
+      m-icon {
+        font-size: 24px;
+      }
+      opacity: 0;
+      transition: all 0.5s ease-in-out;
+    }
+  }
+  app-support-header {
+    .drop-container-baldas__item-delete:hover {
+      > .color-picker-custom {
+        opacity: 1;
+      }
+    }
+  }
+}

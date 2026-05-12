@@ -1,0 +1,456 @@
+// ============================================================================
+//
+//    PRODUCT ITEM (estilos tornillos)
+//
+// ============================================================================
+
+// tornillos
+.products-list {
+  &__filter {
+    padding: 0 8px;
+    m-icon {
+      color: var(--interactive01);
+    }
+  }
+
+  &__item-box-container {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-bottom: 24px;
+    @media screen and (min-width: $xLargeScreen) {
+      gap: 32px 24px;
+    }
+  }
+  // estilo silueta del producto
+  &__item-ghost {
+    width: 47%;
+    max-width: 164px;
+    min-height: 140px;
+    background-color: #f8f9fb;
+
+    @media screen and (min-width: $xLargeScreen) {
+      min-height: 180px;
+    }
+  }
+  // estilo tornillo en paleta listado
+  &__item-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    max-width: 164px;
+    background: var(--field01);
+    box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.2);
+    border-radius: 2px;
+  }
+
+  &__detail {
+    position: relative;
+    width: 100%;
+    font-size: 8px;
+    text-align: left;
+    color: var(--text03);
+    padding: 4px 8px;
+
+    @media screen and (min-width: 1530px) {
+      font-size: 10px;
+    }
+  }
+
+  .product-item__img-container {
+    margin: -12px 0 2px;
+    aspect-ratio: initial;
+  }
+
+  &__img {
+    display: block;
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+  }
+
+  &__status--new {
+    @include font-body01-semibold;
+    font-weight: bold;
+    font-size: 12px;
+    text-align: center;
+    color: var(--interactive01);
+    line-height: 1;
+    @media screen and (max-width: $largeScreen) {
+      font-size: 10px;
+    }
+    &--hidden {
+      visibility: hidden;
+      height: 2px;
+    }
+  }
+
+  &__status {
+    // height: 18px;
+  }
+
+  &__status--drop {
+    @include font-body01-semibold;
+    font-size: 12px;
+    text-align: center;
+    color: var(--support03);
+    line-height: 1;
+    &--hidden {
+      visibility: hidden;
+    }
+    @media screen and (max-width: $largeScreen) {
+      font-size: 10px;
+    }
+  }
+  &__status--double {
+    @include font-body01-semibold;
+    font-size: 12px;
+    text-align: center;
+    color: var(--disabled03);
+    line-height: 1;
+    &--hidden {
+      visibility: hidden;
+    }
+    @media screen and (max-width: $largeScreen) {
+      font-size: 10px;
+    }
+  }
+
+  &__item-box-title {
+    text-align: center;
+    font-size: 8px;
+    font-weight: 600;
+    margin-top: 2px;
+    text-transform: lowercase;
+    &::first-letter {
+      text-transform: uppercase;
+    }
+
+    @media screen and (min-width: 1530px) {
+      font-size: 10px;
+      margin-top: 4px;
+    }
+    //fullhd
+    @media screen and (min-width: $xLargeScreen) {
+      font-size: 12px;
+    }
+  }
+
+  &__logistic-options {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--activeUi);
+  }
+
+  &__logistic-item {
+    width: 100%;
+    margin: auto;
+    display: flex;
+    flex-grow: 1;
+    padding: 4px;
+    &:not(:last-child) {
+      border-right: 1px solid var(--activeUi);
+    }
+    img {
+      width: 100%;
+      max-height: 12px;
+      //fullhd
+      @media screen and (min-width: $xLargeScreen) {
+        max-height: 18px;
+      }
+    }
+  }
+}
+
+// estilo tornillo en módulo
+app-product-item {
+  width: 100%;
+  height: 100%;
+  max-height: 183px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.product-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-grow: 1;
+  width: 100%;
+  padding: 2px 4px;
+  margin: 2px 4px;
+  background: var(--field01);
+  box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+
+  &__info-container {
+    width: 100%;
+    height: auto;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  input {
+    font-size: 12px !important;
+  }
+
+  &__menu-container {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    height: 18px;
+
+    button {
+      padding: 0;
+    }
+
+    m-icon {
+      color: var(--text03);
+      font-size: 13px;
+    }
+  }
+
+  &__detail {
+    width: 100%;
+    height: 100%;
+    font-size: 10px;
+    text-align: left;
+    color: var(--text03);
+    padding-top: 4px;
+  }
+
+  &__img-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: -18px 0 2px;
+    max-width: 130px;
+    aspect-ratio: 16 / 8;
+    overflow: hidden;
+
+    @media screen and (max-width: $xLargeScreen) {
+      aspect-ratio: 16 / 6;
+    }
+    @media screen and (max-width: $xLargeScreen) {
+      aspect-ratio: 16 / 3;
+    }
+  }
+
+  &__img {
+    display: block;
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+  }
+
+  &__description-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__status--new {
+    @include font-body01-semibold;
+    font-size: 12px;
+    text-align: center;
+    color: var(--interactive01);
+    @media screen and (max-width: $largeScreen) {
+      font-size: 10px;
+    }
+    &--hidden {
+      visibility: hidden;
+      @media screen and (max-width: $largeScreen) {
+        height: 1px;
+      }
+    }
+  }
+
+  &__item-box-title {
+    text-align: center;
+    font-size: 9px;
+    height: 10px;
+    max-width: 120px;
+    margin: 0 auto;
+    width: 100%;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    @media screen and (min-width: $xLargeScreen) {
+      font-size: 12px;
+      height: 14px;
+    }
+    text-transform: lowercase;
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  &--small {
+    max-height: 75px;
+    padding: 4px;
+    .product-item__detail {
+      padding: 0;
+      font-size: 8px;
+    }
+
+    .product-item__description {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .product-item__img-container {
+      flex-grow: 0;
+      justify-content: flex-start;
+    }
+
+    .product-item__img {
+      width: 100%;
+      margin: 0;
+      padding-right: 4px;
+      max-width: 72px;
+      max-height: 52px;
+    }
+
+    .product-item__item-box-title {
+      font-size: 10px;
+      max-height: 20px;
+      margin: 0;
+      text-align: left;
+    }
+
+    .product-item__status--new {
+      font-size: 10px;
+      text-align: left;
+    }
+
+    .product-item__menu-container {
+      padding-right: 0;
+      m-icon {
+        font-size: 10px;
+      }
+    }
+  }
+
+  &__element-group-list {
+    position: absolute;
+    top: 0px;
+    left: 24px;
+    right: 24px;
+    height: 48%;
+    background: var(--field03);
+    opacity: 0;
+    text-align: center;
+    transition: all 0.2s ease;
+    &.cdk-drop-list-dragging {
+      height: 70%;
+      top: 3px;
+      background: var(--field03);
+      border: 2px dashed var(--field06);
+      opacity: 1;
+      z-index: 10;
+    }
+    &::before {
+      content: 'Sustituto';
+      font-size: 14px;
+      vertical-align: -30px;
+    }
+  }
+}
+
+.product-item__element-group-list.cdk-drop-list-dragging ~ .product-item__item-box-comment {
+  z-index: 0;
+}
+
+// Tornillo de barra de fuerza, con gancho
+
+.barra-fuerza {
+  app-product-item {
+    max-height: 182px;
+  }
+  .product-item::before {
+    content: '';
+    background-image: url('/assets/img/gancho.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    display: block;
+    position: absolute;
+    width: 20px;
+    height: 30px;
+    top: -23px;
+  }
+
+  .drop-container-elements__items-height-container {
+    margin-top: 2px;
+    position: relative;
+    align-items: flex-end;
+    .drop-container-elements__items-elements {
+      display: flex;
+      align-items: flex-end;
+    }
+    app-product-item {
+      max-height: 170px;
+    }
+    .product-item {
+      margin: 2px 4px;
+    }
+    .product-item::before {
+      display: none;
+    }
+    .product-item--comment {
+      height: 100%;
+    }
+  }
+
+  app-comments {
+    max-height: 182px;
+    .product-item--comment {
+      height: 98%;
+    }
+  }
+
+  .product-item--comment::before {
+    display: none;
+  }
+
+  .product-item:not(.cdk-drag-placeholder),
+  .product-item:not(.product-item--comment) {
+    margin-top: 8px;
+  }
+
+  // grupo de tornillos en barra de fuerza
+
+  .drop-container-elements__items-height-container::before {
+    content: '';
+    background-image: url('/assets/img/gancho.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 22px;
+    top: -14px;
+    z-index: 5;
+  }
+
+  .drop-container-elements__items-height-container {
+    .product-item {
+      margin-top: 2px;
+    }
+  }
+}

@@ -1,0 +1,115 @@
+@import 'scss/theme/_base-small';
+
+.study-search-ctn {
+  width: 100%;
+  //min-height: 90px;
+  margin-bottom: 5px !important;
+  background-color: #ffffff;
+  padding-top: 10px;
+}
+
+.study-search-form {
+  background-color: #ffffff;
+  // display: flex;
+  // flex-wrap: wrap;
+  // box-sizing: border-box;
+  padding: 15px 23px 17px 23px;
+
+  .form-field {
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .calculate-btn-ctn {
+    padding-top: 28px;
+    button {
+      width: 144px;
+      margin-top: 6px;
+    }
+  }
+
+  .selection-type-input-ctn {
+    m-radio-group {
+      m-radio-button {
+        margin-top: 5px;
+      }
+    }
+  }
+}
+
+.m-form-field-small {
+  .m-form-field-container {
+    .m-form-field-flex {
+      .m-form-field-infix {
+        @include screen-xs {
+          min-height: 32px !important;
+        }
+        @include screen-md {
+          min-height: 32px !important;
+        }
+        @include screen-lg {
+          min-height: 32px !important;
+        }
+        @include screen-xl {
+          min-height: 32px !important;
+        }
+      }
+    }
+  }
+}
+
+.m-form-field-small::ng-deep {
+  .m-form-field-container::ng-deep {
+    .m-form-field-flex,
+    .m-form-field-infix {
+      @include screen-xs {
+        min-height: 32px !important;
+      }
+      @include screen-md {
+        min-height: 32px !important;
+      }
+      @include screen-lg {
+        min-height: 32px !important;
+      }
+      @include screen-xl {
+        min-height: 32px !important;
+      }
+    }
+  }
+}
+
+.m-select-size-small {
+  @include screen-xs {
+    padding: 0.5rem 1rem !important;
+    min-height: 32px !important;
+  }
+  @include screen-md {
+    padding: 0.5rem 1rem !important;
+    min-height: 32px !important;
+  }
+  @include screen-lg {
+    padding: 0.5rem 1rem !important;
+    min-height: 32px !important;
+  }
+  @include screen-xl {
+    padding: 0.5rem 1rem !important;
+    min-height: 32px !important;
+  }
+
+  .m-form-field-container {
+    .m-form-field-flex {
+      @include screen-xs {
+        min-height: 32px !important;
+      }
+      @include screen-md {
+        min-height: 32px !important;
+      }
+      @include screen-lg {
+        min-height: 32px !important;
+      }
+      @include screen-xl {
+        min-height: 32px !important;
+      }
+    }
+  }
+}

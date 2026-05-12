@@ -1,0 +1,74 @@
+{
+  "/api-dev-base-path/*": {
+    "target": "https://apdo05.itg.mercadona.com",
+    "secure": false,
+    "pathRewrite": {
+      "^/api-dev-base-path": ""
+    },
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/api-itg-base-path/*": {
+    "target": "https://apdo05.itg.mercadona.com",
+    "secure": false,
+    "pathRewrite": {
+      "^/api-itg-base-path": ""
+    },
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/api-pre-base-path/*": {
+    "target": "https://preapdo05.cc.mercadona.com",
+    "secure": false,
+    "pathRewrite": {
+      "^/api-pre-base-path": ""
+    },
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/api-pro-base-path/*": {
+    "target": "https://apdo05.cc.mercadona.com",
+    "secure": false,
+    "pathRewrite": {
+      "^/api-pro-base-path": ""
+    },
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/api-images-dev-base-path/*": {
+    "target": "https://apdo02.itg.mercadona.com",
+    "secure": false,
+    "pathRewrite": {
+      "^/api-images-dev-base-path": ""
+    },
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/api-images-itg-base-path/*": {
+    "target": "https://apdo02.itg.mercadona.com",
+    "secure": false,
+    "pathRewrite": {
+      "^/api-images-itg-base-path": ""
+    },
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/api-images-pre-base-path/*": {
+    "target": "https://preapdo02.cc.mercadona.com",
+    "secure": false,
+    "pathRewrite": {
+      "^/api-images-pre-base-path": ""
+    },
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/api-images-pro-base-path/*": {
+    "target": "https://apdo02.cc.mercadona.com",
+    "secure": false,
+    "pathRewrite": {
+      "^/api-images-pro-base-path": ""
+    },
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

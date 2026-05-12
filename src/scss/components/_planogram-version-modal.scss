@@ -1,0 +1,107 @@
+// ============================================================================
+//
+//    VERSION MODAL
+//
+// ============================================================================
+
+.m-column-fechaMod,
+.m-column-comentario {
+  text-align: left;
+  width: 15%;
+  padding-left: 5px;
+}
+
+.m-column-fechaMod {
+  letter-spacing: -0.2px;
+}
+
+.m-column-autor {
+  width: 10%;
+}
+.m-column-actions {
+  text-align: center !important;
+  width: 2%;
+  button {
+    padding: 0 !important;
+  }
+}
+
+.m-column-comentario {
+  max-width: 100%;
+  max-width: 100px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table-no-data {
+  margin-left: 1em;
+}
+
+.m-column-descripcion {
+  width: 25%;
+  max-width: 100%;
+  max-width: 100px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.m-column-estado {
+  width: 16%;
+  text-align: center !important;
+}
+.descripcion-element {
+  display: flex;
+  &__dot {
+    display: block;
+    width: 12px;
+    font-size: 32px;
+    margin-right: 10px;
+  }
+
+  &__text {
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// Cabecera
+
+.version-modal {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+
+  &__content-header {
+    width: 90%;
+    border-top: 1px solid var(--activeUi);
+    padding: 16px 0 8px 8px;
+  }
+
+  &__content-family {
+    display: flex;
+    width: 100%;
+  }
+
+  &__content-title {
+    color: var(--text02);
+    margin: 0 0 4px 28px;
+    font-size: 18px;
+    @include font-body01-semibold;
+    line-height: 1.2;
+  }
+
+  &__content-text {
+    margin: 0 0 4px 28px;
+    color: var(--text03);
+  }
+
+  &__content-image {
+    margin-right: 8px;
+    img {
+      width: 64px;
+    }
+  }
+}

@@ -1,0 +1,155 @@
+<div class="itemModal">
+  <m-dialog-card dialogTitle="{{ 'planogramas.info_tornillo_modal_titulo' | mTranslate }}">
+    <m-dialog-card-close-icon>
+      <m-icon iconName="removeBoldSvg"></m-icon>
+    </m-dialog-card-close-icon>
+    <div class="row justify-content-center itemContent">
+      <div class="row align-items-start itemDescription">
+        <div class="col-lg-4 col-md-4 itemImage">
+          <img
+            [src]="tornilloDetalle?.imgFile ? (tornilloDetalle?.imgFile | imgBase64) : './assets/img/img-empty.png'"
+            [alt]="tornilloDetalle?.descripcion" />
+        </div>
+        <div class="col-lg-8 col-md-8 justify-content-start align-items-center">
+          <div class="row">
+            <div class="col">
+              <span class="itemTitile">{{ tornilloDetalle?.codigo! | changeProductCode }}</span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col">
+              <span class="itemSubtitle"
+                >{{ tornilloDetalle?.descripcion | slice: 0:1 | uppercase
+                }}{{ tornilloDetalle?.descripcion | slice: 1 | lowercase }}</span
+              >
+            </div>
+          </div>
+          <div class="itemDetail">
+            <div class="row">
+              <div class="col-lg-6 col-md-6 itemTitle">
+                <span>{{ 'planogramas.info_tornillo_modal_alto' | mTranslate }}</span>
+              </div>
+              <div class="col-lg-3 col-md-3 itemValue">
+                <span>{{ tornilloDetalle?.altoTornillo }} cm</span>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-lg-6 col-md-6 itemTitle">
+                <span> {{ 'planogramas.info_tornillo_modal_ancho' | mTranslate }} </span>
+              </div>
+              <div class="col-lg-3 col-md-3 itemValue">
+                <span>{{ tornilloDetalle?.anchoTornillo }} cm</span>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-lg-6 col-md-6 itemTitle">
+                <span>{{ 'planogramas.info_tornillo_modal_largo' | mTranslate }}</span>
+              </div>
+              <div class="col-lg-3 col-md-3 itemValue">
+                <span>{{ tornilloDetalle?.largoTornillo }} cm</span>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-lg-6 col-md-6 itemTitle">
+                <span>{{ 'planogramas.info_tornillo_modal_utd' | mTranslate }}</span>
+              </div>
+              <div class="col-lg-3 col-md-3 itemValue">
+                <span>{{ tornilloDetalle?.utd }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row justify-content-center itemAlternatives">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 itemAlternativesTitile">
+            <span>{{ 'planogramas.info_tornillo_modal_sizes' | mTranslate }}</span>
+          </div>
+        </div>
+
+        <div class="row justify-content-around">
+          <div
+            class="col-3 boxLogisticVariable"
+            *ngFor="let vl of tornilloDetalle?.variablesLogisticas; trackBy: trackByFn">
+            <div class="row justify-content-center boxLogisticVariableTitle">
+              <div class="col-1">
+                <img src="./assets/img/logistic-{{ vl.codigoVariableLogistica }}.svg" alt="{{ vl.descripcion }}" />
+              </div>
+              <div class="col-lg-auto col-md-auto">
+                <span> {{ vl.descripcion }}</span>
+              </div>
+            </div>
+            <div class="row justify-content-md-center boxLogisticVariableContent">
+              <div class="row justify-content-around">
+                <div class="col-lg-6 col-md-6 title">
+                  {{ 'planogramas.info_tornillo_modal_alto' | mTranslate }}
+                </div>
+                <div class="col-lg-6 col-md-6 value">{{ vl.alto }} cm</div>
+              </div>
+              <div class="row justify-content-around">
+                <div class="col-lg-6 col-md-6 title">
+                  {{ 'planogramas.info_tornillo_modal_ancho' | mTranslate }}
+                </div>
+                <div class="col-lg-6 col-md-6 value">{{ vl.ancho }} cm</div>
+              </div>
+              <div class="row justify-content-around">
+                <div class="col-lg-6 col-md-6 title">
+                  {{ 'planogramas.info_tornillo_modal_largo' | mTranslate }}
+                </div>
+                <div class="col-lg-6 col-md-6 value">{{ vl.largo }} cm</div>
+              </div>
+              <div class="row justify-content-around" *ngIf="vl.codigoVariableLogistica !== 3">
+                <div class="col-lg-6 col-md-6 title">
+                  {{ 'planogramas.info_tornillo_modal_unidades_formato' | mTranslate }}
+                </div>
+                <div class="col-lg-6 col-md-6 value">
+                  <span *ngFor="let unidadFormato of vl.unidadesFormato; trackBy: trackBy">
+                    {{ unidadFormato
+                    }}<span *ngIf="unidadFormato !== vl.unidadesFormato[vl.unidadesFormato.length - 1]"> / </span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-3 boxLogisticVariable" *ngIf="tornilloDetalle?.altoCajaExpositora">
+            <div class="row justify-content-center boxLogisticVariableTitle">
+              <div class="col-1">
+                <img
+                  src="./assets/img/expositor.svg"
+                  alt="{{ 'planogramas.info_tornillo_modal_unidades_expositor' | mTranslate }}" />
+              </div>
+              <div class="col-lg-auto col-md-auto">
+                <span> {{ 'planogramas.info_tornillo_modal_unidades_expositor' | mTranslate }} </span>
+              </div>
+            </div>
+            <div class="row justify-content-md-center boxLogisticVariableContent">
+              <div class="row justify-content-around">
+                <div class="col-lg-6 col-md-6 title">
+                  {{ 'planogramas.info_tornillo_modal_alto' | mTranslate }}
+                </div>
+                <div class="col-lg-6 col-md-6 value">{{ tornilloDetalle?.altoCajaExpositora }} cm</div>
+              </div>
+              <div class="row justify-content-around">
+                <div class="col-lg-6 col-md-6 title">
+                  {{ 'planogramas.info_tornillo_modal_ancho' | mTranslate }}
+                </div>
+                <div class="col-lg-6 col-md-6 value">{{ tornilloDetalle?.anchoCajaExpositora }} cm</div>
+              </div>
+              <div class="row justify-content-around">
+                <div class="col-lg-6 col-md-6 title">
+                  {{ 'planogramas.info_tornillo_modal_largo' | mTranslate }}
+                </div>
+                <div class="col-lg-6 col-md-6 value">{{ tornilloDetalle?.largoCajaExpositora }} cm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <m-dialog-card-actions>
+      <button class="" m-button m-dialog-close>
+        {{ 'common.btn_aceptar' | mTranslate }}
+      </button>
+    </m-dialog-card-actions>
+  </m-dialog-card>
+</div>

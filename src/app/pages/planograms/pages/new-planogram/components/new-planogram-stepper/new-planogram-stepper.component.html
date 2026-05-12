@@ -1,0 +1,119 @@
+<m-stepper type="indeterminate" [selectedIndex]="selectedIndex">
+  <m-stepper-step label="Paso 1" class="new-planogram-step-one">
+    <div class="new-planogram-step-one__back-btn">
+      <button (click)="goToPlanogramList()">
+        <m-icon iconName="removeBoldSvg"></m-icon>
+      </button>
+    </div>
+    <div class="new-planogram-stepper">
+      <section class="container-fluid">
+        <div class="row">
+          <div class="col-12 mt-lg-5">
+            <h2 class="new-planogram-stepper__title">{{ 'planogramas.titulo_stepper' | mTranslate }}</h2>
+          </div>
+          <div class="col-12 new-planogram-stepper__type">
+            <button
+              m-stepper-next
+              class="new-planogram-stepper__type-btn"
+              (click)="selectedCreatePlanogramType(createPlanogram.NEW)">
+              <div class="new-planogram-stepper__type-box">
+                <img src="./assets/img/nuevo-planograma-enblanco.png" alt="" />
+                <h3 class="new-planogram-stepper__type-title type">
+                  {{ 'planogramas.titulo_btn_nuevo_planograma' | mTranslate }}
+                </h3>
+                <p class="new-planogram-stepper__type-description">
+                  {{ 'planogramas.descripcion_btn_nuevo_planograma' | mTranslate }}
+                </p>
+              </div>
+            </button>
+
+            <button
+              m-stepper-next
+              class="new-planogram-stepper__type-btn"
+              (click)="selectedCreatePlanogramType(createPlanogram.LAYOUT)">
+              <div class="new-planogram-stepper__type-box">
+                <img src="./assets/img/nuevo-planograma-plantilla.png" alt="" />
+                <h3 class="new-planogram-stepper__type-title type">
+                  {{ 'planogramas.titulo_btn_plantilla' | mTranslate }}
+                </h3>
+                <p class="new-planogram-stepper__type-description">
+                  {{ 'planogramas.descripcion_btn_plantilla' | mTranslate }}
+                </p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </m-stepper-step>
+  <m-stepper-step label="Paso 2">
+    <div class="new-planogram-step-one__back-btn">
+      <button *ngIf="!isEditMode" (click)="goToPlanogramList()">
+        <m-icon iconName="removeBoldSvg"></m-icon>
+      </button>
+    </div>
+    <div class="new-planogram-stepper">
+      <section class="container-fluid" *ngIf="createPlanogramType === createPlanogram.NEW">
+        <app-new-planogram-geographies
+          [isEditMode]="isEditMode"
+          (enabledCreateBtn)="enabledCreateBtn($event)"
+          (structursSelected)="udateStructurs($event)"
+          (familiesSelected)="udateFamilies($event)"
+          (planogramConversionTypeSelected)="udatePlanogramConversionType($event)"
+          (typeEightStoreSelected)="udateTypeEightStore($event)"
+          (geographicRulesSelected)="udateGeographicRules($event)"
+          (geographicRuleSummarySelected)="udateGeographicRuleSummary($event)"
+          [disabledEdition]="disabledEdition"
+          [hasPaletteModules]="hasPaletteModules"></app-new-planogram-geographies>
+      </section>
+      <section class="container-fluid" *ngIf="createPlanogramType === createPlanogram.LAYOUT">
+        <app-new-planogram-suits
+          (suitIdSelected)="setSuitIdSelected($event)"
+          (enabledCreateBtn)="enabledCreateBtn($event)"
+          (familiesSelection)="familiesSelection($event)"
+          [disabledEdition]="disabledEdition">
+        </app-new-planogram-suits>
+      </section>
+      <!-- SE SACA BOTONERA AL STEPPER POR SER COMUN PARA LOS COMPONENTES QUE SE CARGAN DINAMICAMENTE -->
+      <div class="row">
+        <div class="col-12">
+          <div class="new-planogram-stepper__step-two-buttons">
+            <ng-container [ngSwitch]="isEditMode">
+              <button
+                *ngSwitchCase="true"
+                size="small"
+                m-button
+                color="base"
+                buttonType="outline"
+                (click)="goToEditPlanogram()">
+                {{ 'common.btn_cancelar' | mTranslate }}
+              </button>
+              <button *ngSwitchCase="false" size="small" m-button color="base" buttonType="outline" m-stepper-previous>
+                {{ 'common.btn_anterior' | mTranslate }}
+              </button>
+            </ng-container>
+
+            <ng-container [ngSwitch]="isEditMode">
+              <button
+                *ngSwitchCase="true"
+                size="small"
+                m-button
+                (click)="buildEditPlanogram()"
+                [disabled]="disabledBtnEdition || btnDisabled">
+                {{ 'common.btn_aceptar' | mTranslate }}
+              </button>
+              <button
+                *ngSwitchCase="false"
+                size="small"
+                m-button
+                (click)="buildNewPlanogram()"
+                [disabled]="btnDisabled">
+                {{ 'common.btn_crear' | mTranslate }} Planograma
+              </button>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </m-stepper-step>
+</m-stepper>

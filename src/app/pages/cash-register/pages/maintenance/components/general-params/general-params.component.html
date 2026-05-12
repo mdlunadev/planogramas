@@ -1,0 +1,54 @@
+<form class="general-params-form" [formGroup]="generalParamsForm">
+  <div class="general-params-main row">
+    <div class="general-params-ctn general-params-left-ctn col-12 col-sm-6">
+      <div
+        class="general-param-input row"
+        *ngFor="let param of generalParamsLeftList; index as i; trackBy: trackByParam">
+        <div class="param-input-description col-9">
+          {{ param.descripcion }}
+        </div>
+        <m-form-field size="small" class="col-3">
+          <input
+            m-input
+            m-spinner
+            autocomplete="off"
+            [m-input-mask]="param.mask"
+            position="after"
+            [name]="param.codigoParametro"
+            [formControlName]="param.nombre"
+            maxlength="6" />
+        </m-form-field>
+      </div>
+    </div>
+    <div class="general-params-ctn general-params-right-ctn col-12 col-sm-6">
+      <div
+        class="general-param-input row"
+        *ngFor="let param of generalParamsRightList; index as i; trackBy: trackByParam">
+        <div class="param-input-description col-9">
+          {{ param.descripcion }}
+        </div>
+        <m-form-field size="small" class="col-3">
+          <input
+            m-input
+            m-spinner
+            autocomplete="off"
+            [m-input-mask]="param.mask"
+            position="after"
+            [name]="param.codigoParametro"
+            [formControlName]="param.nombre"
+            maxlength="6" />
+        </m-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="general-params-actions">
+    <button
+      m-button
+      buttonType="outline"
+      class="new-study-save-btn justify-content-center"
+      [disabled]="generalParamsForm.invalid"
+      (click)="onSaveGeneralParams()">
+      Guardar
+    </button>
+  </div>
+</form>

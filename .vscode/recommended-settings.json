@@ -1,0 +1,46 @@
+{
+  "editor.rulers": [120],
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": ["source.organizeImports", "source.fixAll.eslint", "source.fixAll.markdownlint"],
+  "eslint.alwaysShowStatus": true,
+  "eslint.validate": ["typescript", "javascript", "html"],
+  "yaml.validate": true,
+  "search.exclude": {
+    "**/.history": true,
+    "**/documentation": true,
+    "**/node_modules": true,
+    "**/coverage": true
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "indentRainbow.includedLanguages": ["typescript", "html"],
+  "indentRainbow.excludedLanguages": ["plaintext"],
+  "indentRainbow.updateDelay": 100,
+  "emmet.showSuggestionsAsSnippets": true,
+  "editor.snippetSuggestions": "top",
+  "yaml.format.printWidth": 80,
+  "auto-rename-tag.activationOnLanguage": ["html", "xml"],
+  "workbench.colorCustomizations": {
+    "statusBar.background": "#229e6a",
+    "titleBar.activeBackground": "#229e6a",
+    "activityBar.activeBackground": "#8fe7c4",
+    "activityBar.activeBorder": "#b54a6c",
+    "activityBar.background": "#2cc98a",
+    "activityBar.foreground": "#15202b",
+    "activityBar.inactiveForeground": "#15202b99",
+    "activityBarBadge.background": "#b54a6c",
+    "activityBarBadge.foreground": "#e7e7e7",
+    "statusBar.foreground": "#15202b",
+    "statusBarItem.hoverBackground": "#8fe7c4",
+    "titleBar.activeForeground": "#15202b",
+    "titleBar.inactiveBackground": "#18704d",
+    "titleBar.inactiveForeground": "#15202b99"
+  }
+}

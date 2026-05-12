@@ -1,0 +1,34 @@
+## IMPORTANT NOTE:
+##
+## THIS YAML SHOULD CONTAIN THE SHARED CONFIGURATION
+## BETWEEN ALL ENVIRONMENTS: DEV, ITG, PRE AND PRO
+
+## Default values for the application.
+## This is a YAML-formatted file.
+## Declare variables to be passed into your templates.
+
+## ENVIRONMENT VARIABLES
+## CUSTOMIZABLE logLevel: 6 (ERROR)
+## ALWAYS production: true
+
+angular-app:
+  ## appName and appVersion will be replaced during CI execution
+  appName: cetp-front-cetp
+  appVersion: 3.73.0
+  image:
+    ## repository and tag will be replaced during CI execution
+    repositoryUrl: docker.artifactory.gcp.mercadona.com
+    imagePath: dpet/espacio-en-tienda/cetp-front-cetp
+    tag: 3.73.0@sha256:4c269a78b4d861d1b6c216f6a16ff6c76e6fe02fa24257ebdddba3074c2539ce
+  customConfigMap:
+    enabled: true
+    mountAsVolume: true
+    readOnly: true
+    name: cetp-front-cetp-config
+    mountPath: /usr/share/nginx/html/assets
+    data:
+      environment.js: |-
+        window['cetp_environment'] = {
+            logLevel: 6,
+            production : true
+        }

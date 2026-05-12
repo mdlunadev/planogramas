@@ -1,0 +1,85 @@
+<!-- eslint-disable -->
+<div class="sales-detail-main">
+  <div class="sales-detail-header">
+    <div class="sales-detail-header-title-ctn">
+      <span class="sales-detail-title">{{ 'cajas.titulos.detalle_venta' | mTranslate }}</span>
+    </div>
+  </div>
+  <app-sales-detail-search (selectedCenterInfo)="setSelectedCenterInfo($event)" (visualizeData)="visualizeData($event)">
+  </app-sales-detail-search>
+
+  <div class="sales-detail-content" *ngIf="data.length !== 0">
+    <div *ngIf="showChartData" class="row pt-1 pb-1 h-100">
+      <!-- <div *ngIf="outputConsultaVentas && outputConsultaVentas.datos"class="align-items-center justify-content-center d-flex">
+            <label style="padding-right: 50px;">
+              {{ "cajas.venta_punta" | mTranslate }}: {{outputConsultaVentas.datos.ventaMaxima | number}}
+            </label>
+            <label>{{ "cajas.venta_media" | mTranslate }}: {{outputConsultaVentas.datos.ventaMedia | number}} </label>
+      </div> -->
+
+      <div *ngIf="showChartData" class="row pt-1 pb-1 h-100">
+        <div class="sales-detail-total-label align-items-center justify-content-center d-flex">
+          <div *ngIf="outputConsultaVentas && outputConsultaVentas.datos">
+            <div *ngFor="let ele of outputConsultaVentas.datos.ventaTotal">
+              <label>{{ 'cajas.venta_total' | mTranslate }} </label>
+              <m-icon
+                iconName="signBadgeCircleBoldSvg"
+                style="margin-right: 0.5rem"
+                [ngStyle]="{
+                  color:
+                    ele.codigoSalida === 2
+                      ? idColorSalida2Main
+                      : ele.codigoSalida === 3
+                      ? idColorSalida3Main
+                      : idColorSalida1Main
+                }"></m-icon>
+              <label *ngIf="ele.codigoSalida !== -1"> {{ 'cajas.salida' | mTranslate }} {{ ele.codigoSalida }} </label>
+              <label> : {{ ele.ventaTotal | number }} €</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="sales-detail-chart col-6">
+          <m-chart
+            m-chart-column
+            gradient
+            [data]="data"
+            [tooltipTemplate]="messageTemplate"
+            [legend]="showChartLegend"
+            [gapDividers]="chartGapDivider"
+            valueFormatted="false"
+            valueSuffix="M€"
+            stacked
+            [valueLabel]="{ force: true, rotation: 270, mode: 'inside', anchor: 'end', color: 'white' }">
+          </m-chart>
+          <ng-template
+            #messageTemplate
+            let-label="label"
+            let-name="name"
+            let-value="value"
+            let-mainColor="mainColor"
+            let-data="data">
+            <div *ngFor="let ele of data">
+              <div *ngIf="ele.name === name">
+                <div m-tooltip-title>
+                  <m-icon
+                    iconName="signBadgeCircleBoldSvg"
+                    style="margin-right: 0.5rem"
+                    [ngStyle]="{ color: mainColor }">
+                  </m-icon>
+                  <span>{{ 'cajas.venta' | mTranslate }} {{ name }} : {{ value }}</span>
+                </div>
+                <div m-tooltip-description>
+                  <span>{{ 'cajas.venta_atipica' | mTranslate }} : {{ ele.ventaAtipica === 1 ? 'Si' : 'No' }}</span>
+                </div>
+                <div m-tooltip-description>
+                  <span>{{ 'cajas.variacion_ventas' | mTranslate }} : {{ ele.variacionVentas | number }} %</span>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

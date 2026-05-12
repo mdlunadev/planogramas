@@ -1,0 +1,133 @@
+<div class="version-modal">
+  <div class="version-modal__content-header">
+    <div class="version-modal__content-family">
+      <div class="version-modal__content-image">
+        <img src="./assets/img/img-product.png" />
+      </div>
+      <div class="version-modal__content-info">
+        <h3 class="version-modal__content-title">{{ families }}</h3>
+        <p class="version-modal__content-text font-body03-regular">10 módulos</p>
+        <p class="version-modal__content-text font-caption-regular">Todas las comunidades autónomas menos Cantabria</p>
+      </div>
+    </div>
+  </div>
+  <div class="planogram-table planogram-table--version-table" *ngIf="planogramVersionItem">
+    <table m-table [dataSource]="planogramVersionItem">
+      <tr m-header-row *m-header-row-def="displayedColumns; sticky: true"></tr>
+      <tr
+        m-row
+        [ngClass]="{ 'm-table-flat': isTableStyleFlat }"
+        *m-row-def="let element; columns: displayedColumns"></tr>
+
+      <!-- Position Column -->
+      <ng-container m-column-def="fechaMod">
+        <th m-header-cell *m-header-cell-def>Fecha versión</th>
+        <td m-cell *m-cell-def="let element">{{ element.fechaCreacion }}</td>
+      </ng-container>
+
+      <!-- Descripción Column -->
+      <ng-container m-column-def="descripcion">
+        <th m-header-cell *m-header-cell-def>Descripción</th>
+        <td m-cell *m-cell-def="let element" title="{{ element.descripcion }}">
+          <div class="descripcion-element" *ngFor="let item of element.cambios; trackBy: trackBy">
+            <span class="descripcion-element__dot">·</span>
+            <span class="descripcion-element__text">{{ item }}</span>
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Editor Column -->
+      <ng-container m-column-def="autor">
+        <th m-header-cell *m-header-cell-def>Autor</th>
+        <td m-cell *m-cell-def="let element">{{ element.usuarioCreacion }}</td>
+      </ng-container>
+
+      <!-- Comentario Column -->
+      <ng-container m-column-def="comentario">
+        <th m-header-cell *m-header-cell-def>Comentarios</th>
+        <td m-cell *m-cell-def="let element" title="{{ element.comentario }}">{{ element.comentario }}</td>
+      </ng-container>
+
+      <!-- Estado Column -->
+      <ng-container m-column-def="estado">
+        <th m-header-cell *m-header-cell-def>Estado</th>
+        <td m-cell *m-cell-def="let element" title="{{ element.comentario }}">
+          <m-chip
+            class="m-chip--custom"
+            chipType="outline"
+            size="small"
+            *ngIf="element.estado === publicationStatus.PUBLISHED_CHANGE"
+            color="warning">
+            Cambios sin publicar
+          </m-chip>
+          <m-chip
+            class="m-chip--custom"
+            chipType="outline"
+            size="small"
+            *ngIf="element.estado === publicationStatus.PUBLISHED"
+            color="main">
+            Publicada
+          </m-chip>
+          <m-chip
+            class="m-chip--custom"
+            chipType="outline"
+            size="small"
+            *ngIf="element.estado === publicationStatus.PREVIOUS_VERSIONS"
+            color="base">
+            Versión anterior
+          </m-chip>
+        </td>
+      </ng-container>
+
+      <!-- Comentario Column -->
+      <ng-container m-column-def="actions">
+        <th m-header-cell *m-header-cell-def></th>
+        <td m-cell *m-cell-def="let element; let i = index">
+          <!-- <div *ngIf="!toggleActions">
+            <button m-button buttonType="icon" size="small">
+              <m-icon iconName="paginateFilterPlusSvg"></m-icon>
+            </button>
+            <button m-button buttonType="icon" size="small" color="destructive">
+              <m-icon iconName="binSvg"></m-icon>
+            </button>
+          </div> -->
+
+          <div>
+            <button
+              m-button
+              color="base"
+              buttonType="icon"
+              size="small"
+              [m-context-menu-trigger-for]="tableCrudButtons">
+              <m-icon iconName="navigationMenuVerticalBoldSvg"></m-icon>
+            </button>
+
+            <m-context-menu #tableCrudButtons xPosition="before" yPosition="bottom">
+              <m-context-menu-item>
+                Consultar
+                <m-icon iconName="view1Svg"></m-icon>
+              </m-context-menu-item>
+              <m-context-menu-item>
+                Restaurar
+                <m-icon iconName="moveBackSvg"></m-icon>
+              </m-context-menu-item>
+              <m-context-menu-item class="context-menu-delete-option">
+                Eliminar
+                <m-icon iconName="binSvg"></m-icon>
+              </m-context-menu-item>
+            </m-context-menu>
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- No data -->
+      <ng-container *m-no-data-row>
+        <p class="table-no-data">Sin resultados</p>
+      </ng-container>
+    </table>
+  </div>
+  <div class="planogram-table--version-table__buttons">
+    <button m-button>Cerrar</button>
+  </div>
+  <!-- <pre>{{ planogramVersionItem | json }}</pre> -->
+</div>

@@ -1,0 +1,75 @@
+<div class="worktable-menu">
+  <m-menu>
+    <div class="custom-menu-item">
+      <m-menu-item (click)="goToInicio()">{{ 'planogramas.menu_btn_inicio' | mTranslate }}</m-menu-item>
+    </div>
+    <m-menu-item selected> {{ 'planogramas.menu_btn_mesa_trabajo' | mTranslate }}</m-menu-item>
+  </m-menu>
+
+  <div class="planograma__header container-fluid">
+    <div class="row">
+      <div class="col-md-6 col-lg-7 planograma__header-filters-worktable-container">
+        <div class="planograma__header-filters">
+          <m-form-field [label]="'planogramas.menu_estructura' | mTranslate">
+            <m-select
+              id="selectorEstructuraAnclaPlanogramas"
+              [options]="structuresList"
+              [multiple]="false"
+              [valueKey]="'codigoEstructura'"
+              [labelKey]="'descripcionEstructura'"
+              [(ngModel)]="structur"
+              [search]="false"
+              [placeholder]="'planogramas.placeholder_estructura' | mTranslate"
+              (ngModelChange)="selectEstructuras($event)">
+            </m-select>
+          </m-form-field>
+          <m-form-field class="main-form-field" [label]="'planogramas.menu_familias' | mTranslate">
+            <m-select
+              id="selectorfamiliaAnclaPlanogramas"
+              [options]="familiesAnchorList"
+              [multiple]="false"
+              [valueKey]="'clave'"
+              [labelKey]="'descripcionFamilia'"
+              [(ngModel)]="familyCode"
+              [search]="true"
+              [placeholder]="'planogramas.placeholder_familias' | mTranslate"
+              (ngModelChange)="selectFamilias($event)">
+            </m-select>
+          </m-form-field>
+          <m-form-field [label]="'common.fecha_desde' | mTranslate">
+            <m-month-year-picker
+              id="fechaDesdeAnclaPlanogramas"
+              [value]="anchorFrom"
+              [(ngModel)]="anchorFrom"
+              (ngModelChange)="fromMonthYearSelectionChange($event)"
+              [disabled]="!familyCode">
+            </m-month-year-picker>
+          </m-form-field>
+          <m-form-field class="main-form-field" [label]="'common.fecha_hasta' | mTranslate">
+            <m-month-year-picker
+              id="fechaHastaAnclaPlanogramas"
+              [value]="anchorTo"
+              [(ngModel)]="anchorTo"
+              (ngModelChange)="toMonthYearSelectionChange($event)"
+              [disabled]="!familyCode">
+            </m-month-year-picker>
+          </m-form-field>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-5 planograma__header-actions-container">
+        <div class="planograma__header-actions">
+          <div class="planograma__header-actions-list-buttons">
+            <button
+              id="botonGuardarAnclaPlanogramas"
+              class="ms-1"
+              m-button
+              [disabled]="!canSave"
+              (click)="onSaveFamilyAnchor()">
+              {{ 'common.btn_guardar' | mTranslate }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,144 @@
+.planogram-theme {
+  height: auto !important;
+  font-size: var(--fontSizeBody02) !important;
+  // margen cabecera mercadona, borrar antes de mergear
+  // margin-top: 84px;
+  // overflow-y: hidden;
+  .m-menu-horizontal-anchor-item {
+    min-height: 56px !important;
+  }
+}
+
+.user-menu {
+  min-width: 300px;
+
+  &__name {
+    display: flex;
+    border-bottom: 2px solid var(--activeUi);
+    padding: 8px 16px;
+
+    img {
+      width: 56px;
+      height: 56px;
+      margin: 0 16px 0 0;
+    }
+
+    p {
+      margin: 0 0 8px 0;
+      margin-top: 0;
+
+      &:last-child {
+        color: var(--text03);
+      }
+    }
+  }
+
+  &__logout {
+    padding: 16px 16px 8px 16px;
+    a:first-child {
+      margin: 0 0 16px 0;
+      margin-top: 0;
+    }
+  }
+}
+
+// ocultacion barra stepper
+.planogram-theme {
+  .m-stepper-header {
+    display: none;
+  }
+
+  .m-stepper-container {
+    padding: 0 !important;
+  }
+
+  m-stepper-actions {
+    display: none;
+  }
+
+  m-table-topbar {
+    display: block !important;
+  }
+
+  .m-form-field-infix {
+    width: auto !important;
+  }
+
+  .m-dialog-container {
+    padding: 0;
+  }
+
+  .m-dialog-card-title {
+    color: var(--text02) !important;
+  }
+
+  .m-context-menu {
+    min-width: auto !important;
+  }
+}
+
+// Modal geografia
+
+.geography-selection-modal {
+  background-color: var(--ui04);
+  padding: 28px;
+  margin-top: 8px;
+  max-height: 54vh;
+  overflow: auto;
+
+  &__buttons {
+    width: 100%;
+    background-color: var(--field01);
+    padding-top: 28px;
+    display: flex;
+    justify-content: flex-end;
+
+    button {
+      &:first-child {
+        margin-right: 28px;
+      }
+    }
+  }
+
+  &__search-input {
+    svg {
+      fill: var(--interactive01) !important;
+    }
+
+    .m-form-field-flex {
+      margin: 0 !important;
+    }
+  }
+
+  &__list {
+    background-color: var(--field01);
+    padding: 0;
+    margin: 0;
+    max-height: 330px;
+    overflow: auto;
+  }
+
+  &__list-btn-container {
+    font-weight: bold;
+    color: var(--text03);
+    width: 100%;
+    height: 48px;
+    margin-top: -1px;
+    border: 1px solid #dcdcdc;
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    &.selected {
+      background-color: #e9f2ff;
+    }
+    p {
+      width: 100%;
+      padding: 0 16px;
+    }
+
+    .m-button-icon {
+      padding: 0;
+    }
+  }
+}

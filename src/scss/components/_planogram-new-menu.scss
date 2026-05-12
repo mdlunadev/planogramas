@@ -1,0 +1,63 @@
+// ============================================================================
+//
+//   NEW PLANOGRAM MENU
+//
+// ============================================================================
+
+// Menu nuevo planograma (no se usa componente Mercadona)
+
+app-new-planogram-menu {
+  background-color: var(--field01);
+}
+
+.new-planogram {
+  &__menu {
+    display: flex;
+    background-color: var(--field03);
+    margin: 0 0 4px 0;
+    @media screen and (min-width: 1366px) {
+      margin: 0 0 8px 0;
+    }
+  }
+
+  &__menu-container {
+    --bs-gutter-x: 32px;
+    --bs-gutter-y: 0;
+    margin-top: calc(var(--bs-gutter-y) * -1);
+    margin-right: calc(var(--bs-gutter-x) * -0.5);
+    margin-left: calc(var(--bs-gutter-x) * -0.5);
+  }
+
+  &__menu-item {
+    background-color: var(--field03);
+    padding: 4px 20px;
+    height: 24px;
+    border-left: 1px solid var(--activeUi);
+    @include font-body02-semibold;
+    font-size: 12px !important;
+    // CUSTOM: El mixin no trae el mismo font-weight que el definido en Figma
+    font-weight: 600 !important;
+    color: var(--interactive02);
+    &:first-child {
+      border-left: none;
+    }
+
+    &--close {
+      display: flex;
+      justify-content: flex-end;
+      flex-grow: 1;
+    }
+
+    @media screen and (min-width: 1366px) {
+      font-size: 16px !important;
+      padding: 8px 24px;
+      height: 42px;
+    }
+
+    @media screen and (min-width: 1530px) {
+    }
+    //fullhd
+    @media screen and (min-width: $xLargeScreen) {
+    }
+  }
+}

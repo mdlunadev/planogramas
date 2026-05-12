@@ -1,0 +1,49 @@
+<div class="drop-container-baldas__item-header-title">
+  <p>{{ 'planogramas.modulo_config_agujeros_libre' | mTranslate }}</p>
+  <div class="drop-container-baldas__item-header-title-icon">
+    <m-icon *ngIf="!modulo.libresConfig.multiple && isEditMode" iconName="addCircleSvg" (click)="addLibres.emit()">
+    </m-icon>
+  </div>
+</div>
+
+<div class="drop-container-baldas__item-header-container">
+  <div *ngFor="let item of modulo.libresConfig.header; let idx = index; trackBy: trackByFn">
+    <div class="drop-container-baldas__item-header-division">
+      <input
+        *ngIf="isEditMode"
+        class="
+          drop-container-baldas__item-agujeros-division-input
+          drop-container-baldas__item-agujeros-division-input--header
+        "
+        [(ngModel)]="item.name"
+        type="text" />
+
+      <p
+        *ngIf="!isEditMode"
+        class="drop-container-baldas__item-header-division-text"
+        [ngClass]="{ 'two-column': modulo.libresConfig.header.length === 2 }"
+        [title]="item.name">
+        {{ item.name }}
+      </p>
+      <ng-container *ngIf="modulo.libresConfig.multiple && idx === 1 && isEditMode">
+        <div class="drop-container-baldas__libres-config-delete-button">
+          <m-icon iconName="delete1Svg" (click)="deleteLibre.emit()"></m-icon>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>
+<div class="drop-container-baldas__libres-config-add-button-container">
+  <div class="drop-container-baldas__libres-config-add-button-background">
+    <ng-container *ngIf="modulo.libresConfig.enCentimetros && isEditMode">
+      <div class="drop-container-baldas__libres-config-delete-button">
+        <m-icon iconName="delete1Svg" (click)="showCentimeter.emit(false)"></m-icon>
+      </div>
+    </ng-container>
+    <ng-container *ngIf="!modulo.libresConfig.enCentimetros && isEditMode">
+      <div class="drop-container-baldas__libres-config-add-button">
+        <m-icon iconName="addCircleSvg" (click)="showCentimeter.emit(true)"></m-icon>
+      </div>
+    </ng-container>
+  </div>
+</div>

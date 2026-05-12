@@ -1,0 +1,199 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "cli": {
+    "analytics": false
+  },
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "cetp": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        },
+        "@schematics/angular:application": {
+          "strict": true
+        }
+      },
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "baseHref": "/cetp",
+            "outputPath": "dist/",
+            "index": "src/index.html",
+            "main": "src/main.ts",
+            "polyfills": "src/polyfills.ts",
+            "tsConfig": "tsconfig.app.json",
+            "allowedCommonJsDependencies": ["opentracing/lib/span", "opentracing/lib/tracer"],
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "node_modules/@mercadona/styles/fonts",
+                "output": "/assets/fonts/"
+              },
+              "src/favicon.ico",
+              "src/assets",
+              "src/manifest.webmanifest"
+            ],
+            "styles": [
+              "node_modules/@mercadona/styles/sass/reset.scss",
+              "node_modules/@mercadona/styles/sass/bootstrap-grid.scss",
+              "node_modules/@mercadona/styles/sass/fonts/font-face.scss",
+              "node_modules/@mercadona/styles/sass/themes/base-theme.scss",
+              "node_modules/@mercadona/styles/sass/elements.scss",
+              "node_modules/@angular/cdk/overlay-prebuilt.css",
+              "src/scss/base/_planogram-theme.scss",
+              "src/styles.scss"
+            ],
+            "scripts": [],
+            "serviceWorker": true,
+            "ngswConfigPath": "ngsw-config.json"
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ],
+              "outputHashing": "all",
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "2mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kb"
+                }
+              ]
+            },
+            "preproduction": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.pre.ts"
+                }
+              ],
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            },
+            "integration": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.itg.ts"
+                }
+              ],
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            },
+            "development": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.dev.ts"
+                }
+              ],
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "cetp:build",
+            "proxyConfig": "src/proxy.conf.json"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "cetp:build:production"
+            },
+            "preproduction": {
+              "browserTarget": "cetp:build:preproduction"
+            },
+            "integration": {
+              "browserTarget": "cetp:build:integration"
+            },
+            "development": {
+              "browserTarget": "cetp:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "src/test.ts",
+            "polyfills": "src/polyfills.ts",
+            "tsConfig": "tsconfig.spec.json",
+            "karmaConfig": "karma.conf.js",
+            "codeCoverage": true,
+            "watch": true,
+            "assets": ["src/favicon.ico", "src/assets", "src/manifest.webmanifest"],
+            "styles": [
+              "node_modules/@mercadona/styles/sass/reset.scss",
+              "node_modules/@mercadona/styles/sass/bootstrap-grid.scss",
+              "node_modules/@mercadona/styles/sass/fonts/font-face.scss",
+              "node_modules/@mercadona/styles/sass/themes/base-theme.scss",
+              "node_modules/@mercadona/styles/sass/elements.scss",
+              "node_modules/@angular/cdk/overlay-prebuilt.css",
+              "src/styles.scss"
+            ],
+            "codeCoverageExclude": ["src/test.ts", "src/main.ts", "src/polyfills.ts", "src/app/api/swagger/**/*"],
+            "scripts": []
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.js",
+              "src/**/*.html",
+              "e2e/**/*.ts",
+              "e2e/**/*.js",
+              "e2e/**/*.html",
+              "scripts/**/*.js",
+              "*.js",
+              ".*.js"
+            ]
+          }
+        },
+        "e2e": {
+          "builder": "@angular-devkit/build-angular:protractor",
+          "options": {
+            "protractorConfig": "e2e/protractor.conf.js",
+            "devServerTarget": "cetp:serve"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "cetp:serve:production"
+            }
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "cetp"
+}

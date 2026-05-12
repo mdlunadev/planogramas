@@ -1,0 +1,242 @@
+<div>
+  <app-module-header
+    id="{{ modulo.codigo }}"
+    class="drop-container-modules__items-header"
+    [modulo]="modulo"
+    [publicationStatus]="publicationStatus.codigo"
+    [idxModulo]="idxModulo"
+    (deleteModulo)="deleteModulo.emit()"
+    (doubleModulo)="doubleModulo.emit()">
+  </app-module-header>
+
+  <div
+    [class]="
+      isIslaBigForniture
+        ? 'island-shelves-container island-shelves-container--big-furniture'
+        : 'island-shelves-container'
+    ">
+    <app-drag-drop
+      id="support-list-{{ idxModulo }}"
+      cdkDropListClass="drop-container-isla-baldas"
+      cdkDragClass="drop-container-isla-baldas__items"
+      orientation="horizontal"
+      [data]="modulo.agujeros"
+      (dropEvent)="dropVerticalSeparator($event, idxModulo)"
+      [cdkDragDisabled]="!isEditMode || modulo.agujeros.length === 1"
+      [previewConfig]="{ active: true, elementPreview: 'support-isla-item' }">
+      <app-placeholder
+        class="cdk-drag-placeholder"
+        title="La isla está vacia"
+        text="Arrastra los separadores verticales para configurar la isla"
+        image="./assets/img/empty-module.png"
+        alt="La isla está vacia"
+        [hidden]="modulo.agujeros.length">
+      </app-placeholder>
+      <ng-template let-verticalSeparator let-idxVerticalSeparator="index">
+        <!-- Barra de soporte que contiene la descripcion, btn para eliminar y el contenedor de comentario-->
+        <app-support-header-isla
+          [verticalSeparator]="verticalSeparator"
+          [verticalSeparatorLength]="modulo.agujeros.length"
+          [isEditMode]="isEditMode"
+          [idxModulo]="idxModulo"
+          [idxVerticalSeparator]="idxVerticalSeparator"
+          (deleteSupport)="deleteVerticalSeparator.emit({idxModulo, idxVerticalSeparator})">
+        </app-support-header-isla>
+
+        <!-- CDKDROPLIST POSITIONS -->
+        <!-- class drop-container-positions__items -->
+        <div
+          id="positions-isla-container-{{ idxModulo }}-{{ idxVerticalSeparator }}"
+          class="drop-container-isla-positions">
+          <ng-container
+            *ngFor="
+              let posicion of verticalSeparator.posiciones;
+              let idxPosition = index;
+              trackBy: trackByFnPosiciones
+            ">
+            <!-- Posicion -->
+            <div [class]="'drop-container-isla-positions__items'">
+              <app-drag-drop
+                id="elements-list-{{ idxModulo }}-{{ idxVerticalSeparator }}-{{ idxPosition }}"
+                [data]="posicion.elementos"
+                cdkDropListClass="drop-container-elements drop-container-isla-elements flex-column"
+                cdkDragClass="drop-container-elements__items drop-container-isla-elements__items"
+                orientation="vertical"
+                (dropEvent)="dropElementosFn($event, idxModulo, idxVerticalSeparator, idxPosition)"
+                [previewConfig]="{ active: true, elementPreview: 'element-item' }">
+                <ng-template let-elemento let-idxElemento="index">
+                  <app-product-item
+                    id="tornillo"
+                    [style]="isEditMode ? 'display:none' : 'display:flex'"
+                    *ngIf="elemento.tornillo && loadProductList"
+                    [indices]="[idxModulo, idxVerticalSeparator, idxPosition]"
+                    [product]="elemento.tornillo"
+                    (deleteProduct)="deleteProductFn($event, idxModulo, idxVerticalSeparator, idxPosition, idxElemento)"
+                    (duplicateProduct)="
+                      duplicateProduct.emit({
+                        tornillo: $event,
+                        idxModulo: idxModulo,
+                        idxVerticalSeparator: idxVerticalSeparator,
+                        idxPosition: idxPosition,
+                        idxElemento: idxElemento
+                      })
+                    "
+                    (dropEventProduct)="
+                      dropGroupItemsFn($event, idxModulo, idxVerticalSeparator, idxPosition, idxElemento)
+                    ">
+                  </app-product-item>
+
+                  <app-horizontal-separator
+                    *ngIf="elemento.separador && loadProductList"
+                    [isEditMode]="isEditMode"
+                    (deleteSeparator)="
+                      deleteSeparator(idxModulo, idxVerticalSeparator, idxPosition, idxElemento)
+                    "></app-horizontal-separator>
+
+                  <app-comments
+                    [style]="isEditMode ? 'display:none' : 'display:flex'"
+                    *ngIf="elemento.comentarios && loadProductList"
+                    [comentario]="elemento.comentarios"
+                    (deleteComment)="deleteCommentFn(idxModulo, idxVerticalSeparator, idxPosition, idxElemento)"
+                    (dropEventComment)="
+                      dropGroupItemsFn($event, idxModulo, idxVerticalSeparator, idxPosition, idxElemento)
+                    ">
+                  </app-comments>
+                  <app-drag-drop
+                    *ngIf="elemento.grupoTornillos && loadProductList"
+                    [style]="isEditMode ? 'display:none' : 'display:flex'"
+                    id="altura-list-{{ idxModulo }}-{{ idxVerticalSeparator }}-{{ idxPosition }}-{{ idxElemento }}"
+                    [data]="elemento.grupoTornillos.alturas"
+                    cdkDropListClass="drop-container-height"
+                    cdkDragClass="drop-container-height__items">
+                    <!-- (dropEvent)="dropGroup($event, idxModulo, idxVerticalSeparator, idxPosition, idxElemento)" -->
+                    <ng-template let-altura let-idxAltura="index">
+                      <div class="drop-container-elements__items-height-container">
+                        <!-- Altura  -->
+                        <!-- {{ altura.codigo }} -->
+
+                        <app-drag-drop
+                          *ngIf="altura.posiciones"
+                          id="position-groups-list-{{ idxModulo }}-{{ idxVerticalSeparator }}-{{ idxPosition }}-{{
+                            idxElemento
+                          }}-{{ idxAltura }}"
+                          [data]="altura.posiciones"
+                          cdkDropListClass="drop-container-elements__items-height-list"
+                          cdkDragClass="drop-container-elements__items-height-list-box"
+                          (dropEvent)="
+                            dropGroupPositionFn(
+                              $event,
+                              idxModulo,
+                              idxVerticalSeparator,
+                              idxPosition,
+                              idxElemento,
+                              idxAltura
+                            )
+                          ">
+                          <ng-template let-alturaPosicion let-idxGroupPosition="index">
+                            <!-- Posicion  -->
+                            <!-- {{ alturaPosicion.codigo }} -->
+                            <div class="drop-container-elements__items-height-position">
+                              <app-drag-drop
+                                *ngIf="alturaPosicion.elementos"
+                                id="element-groups-list-{{ idxModulo }}-{{ idxVerticalSeparator }}-{{ idxPosition }}-{{
+                                  idxElemento
+                                }}-{{ idxAltura }}-{{ idxGroupPosition }}"
+                                [data]="alturaPosicion.elementos"
+                                cdkDropListClass="drop-container-elements__items-height-position-list"
+                                cdkDragClass="drop-container-elements__items-height-position-list-box"
+                                [previewConfig]="{ active: true, elementPreview: 'element-item' }"
+                                (dropEvent)="
+                                  dropGroupElementFn(
+                                    $event,
+                                    idxModulo,
+                                    idxVerticalSeparator,
+                                    idxPosition,
+                                    idxElemento,
+                                    idxAltura,
+                                    idxGroupPosition
+                                  )
+                                ">
+                                <ng-template let-posicionElemento let-idxPosicionElemento="index">
+                                  <!-- Elementos -->
+                                  <div class="drop-container-elements__items-elements">
+                                    <app-product-item
+                                      *ngIf="posicionElemento.tornillo"
+                                      [indices]="[
+                                        idxModulo,
+                                        idxVerticalSeparator,
+                                        idxPosition,
+                                        idxElemento,
+                                        idxAltura,
+                                        idxGroupPosition,
+                                        idxPosicionElemento
+                                      ]"
+                                      [product]="posicionElemento.tornillo"
+                                      [isGroup]="true"
+                                      (deleteProduct)="
+                                        deleteProductInGroup.emit({
+                                          tornillo: $event,
+                                          idxModulo: idxModulo,
+                                          idxVerticalSeparator: idxVerticalSeparator,
+                                          idxPosition: idxPosition,
+                                          idxElemento: idxElemento,
+                                          idxAltura: idxAltura,
+                                          idxGrupoPosicion: idxGroupPosition,
+                                          idxGroupElement: idxPosicionElemento
+                                        })
+                                      "
+                                      (duplicateProduct)="
+                                        duplicateProductInGroup.emit({
+                                          tornillo: $event,
+                                          idxModulo: idxModulo,
+                                          idxVerticalSeparator: idxVerticalSeparator,
+                                          idxPosition: idxPosition,
+                                          idxElemento: idxElemento,
+                                          idxAltura: idxAltura,
+                                          idxGrupoPosicion: idxGroupPosition,
+                                          idxGroupElement: idxPosicionElemento
+                                        })
+                                      ">
+                                    </app-product-item>
+                                  </div>
+                                  <app-comments
+                                    *ngIf="posicionElemento.comentarios"
+                                    [comentario]="posicionElemento.comentarios"
+                                    [isGroup]="true"
+                                    (deleteComment)="
+                                      deleteGroupItemComment.emit({
+                                        idxModulo: idxModulo,
+                                        idxVerticalSeparator: idxVerticalSeparator,
+                                        idxPosition: idxPosition,
+                                        idxElemento: idxElemento,
+                                        idxAltura: idxAltura,
+                                        idxGrupoPosicion: idxGroupPosition,
+                                        idxGroupElement: idxPosicionElemento
+                                      })
+                                    ">
+                                  </app-comments>
+                                </ng-template>
+                              </app-drag-drop>
+                            </div>
+                          </ng-template>
+                        </app-drag-drop>
+                      </div>
+                    </ng-template>
+                  </app-drag-drop>
+                </ng-template>
+              </app-drag-drop>
+            </div>
+          </ng-container>
+        </div>
+      </ng-template>
+    </app-drag-drop>
+  </div>
+
+  <app-module-footer-isla
+    *ngIf="modulo"
+    class="drop-container-modules__items-footer"
+    [modulo]="modulo"
+    [idxModulo]="idxModulo"
+    [isEditMode]="isEditMode">
+  </app-module-footer-isla>
+</div>

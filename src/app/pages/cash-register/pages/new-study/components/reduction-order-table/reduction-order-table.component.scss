@@ -1,0 +1,141 @@
+@import 'scss/theme/_base-small';
+:host {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.reduction-order-table-ctn {
+  height: 100% !important;
+
+  table {
+    table-layout: fixed;
+    border-left: solid 1px var(--field02);
+  }
+
+  th {
+    text-align: left;
+    border-right: 1px solid var(--ui03) !important;
+
+    &:last-child {
+      border-right: none !important;
+    }
+  }
+
+  td {
+    text-align: left;
+
+    &.editable {
+      //background-color: var(--field03) !important;
+
+      input {
+        background-color: transparent !important;
+        border-color: transparent !important;
+        outline: transparent !important;
+      }
+    }
+  }
+
+  .m-column-selectable {
+    width: 50px;
+    @media (max-height: 739px) {
+      width: 38px;
+    }
+    @include screen-xs {
+      width: 22px;
+    }
+    @include screen-md {
+      width: 22px;
+    }
+    @include screen-lg {
+      width: 22px;
+    }
+    @include screen-xl {
+      width: 22px;
+    }
+  }
+
+  .m-column-tankSize {
+    @media (max-height: 739px) {
+      width: 70px;
+    }
+  }
+
+  .m-column-exit {
+    @media (max-height: 739px) {
+      width: 140px;
+    }
+  }
+
+  .m-column-order {
+    @media (max-height: 739px) {
+      width: 70px;
+    }
+  }
+
+  tr {
+    &.selected-row {
+      background: #e3eee7;
+
+      td {
+        border-top: 1px solid #44995d;
+        border-bottom: 1px solid #44995d;
+
+        &:first-child {
+          border-left: 1px solid #44995d;
+        }
+
+        &:last-child {
+          border-right: 1px solid #44995d;
+        }
+      }
+    }
+  }
+}
+
+m-table-topbar.m-table-topbar-selected-items {
+  padding: 0px 0px;
+  background-color: var(--highlight01);
+  justify-content: flex-start;
+}
+
+m-table-bottombar.m-table-bottombar {
+  padding: 0;
+  border-top: solid 1.5px var(--activeUi);
+}
+
+cdk-virtual-scroll-viewport {
+  height: calc(100% - 54px);
+  min-height: 37vh;
+  @media (max-height: 739px) {
+    height: calc(100% - 40px);
+    min-height: 26.5vh;
+  }
+  @include screen-xs {
+    height: calc(100% - 40px);
+    min-height: 31vh;
+  }
+  @include screen-md {
+    height: calc(100% - 40px);
+    min-height: 31vh;
+  }
+  @include screen-lg {
+    height: calc(100% - 40px);
+    min-height: 31vh;
+  }
+  @include screen-xl {
+    height: calc(100% - 40px);
+    min-height: 31vh;
+  }
+}
+
+m-select.exit-select {
+  padding: 1 !important;
+  margin: 0 !important;
+}
+
+td.exit-select-cell {
+  padding: 0px 1.5px 0px 1.5px !important;
+  margin: 0 !important;
+}

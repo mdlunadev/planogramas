@@ -1,0 +1,179 @@
+// ============================================================================
+//
+//    PLANOGRAM MODULE ISLAND
+//
+// ============================================================================
+// Estilos modulos tipo isla
+
+app-new-planogram-island {
+  height: 100%;
+  > div {
+    height: 100%;
+  }
+}
+
+.drop-container-modules--isla-wrapper {
+  display: flex;
+  align-self: start;
+  .drop-container-modules__items {
+  }
+}
+
+.island-shelves-container {
+  min-height: 89%;
+  position: relative;
+
+  &--big-furniture {
+    height: 100%;
+    //   @media screen and (max-width: 2200px) {
+    //     height: 100%;
+    //   }
+  }
+
+  app-product-item {
+    min-height: 106px;
+    @media screen and (min-width: $xLargeScreen) {
+      min-height: 164px;
+    }
+  }
+
+  .drop-container-height {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .drop-container-elements__items-height-container {
+    height: 100%;
+    .product-item--comment {
+      width: auto;
+    }
+  }
+
+  .drop-container-elements__items app-comments {
+    width: 100%;
+    max-width: 140px;
+    min-height: 130px;
+    margin: 0 auto;
+
+    .product-item--comment {
+      margin: 2px 0;
+    }
+  }
+}
+
+.drop-container-isla-baldas {
+  padding: 0px;
+  height: 100%;
+  min-height: 430px;
+  background-color: var(--field01);
+  display: flex;
+  justify-content: center;
+
+  @media screen and (min-width: $xLargeScreen) {
+    min-height: 660px;
+  }
+  &__items {
+    width: fit-content;
+    min-width: 210px;
+    // height: 100%;
+    // min-height: 664px;
+    border-left: 8px solid var(--ui04);
+    &:nth-child(1) {
+      border-left: none;
+    }
+  }
+}
+
+.drop-container-modules {
+  &__items {
+    &.drop-container-modules__items--furniture {
+      &.modulo-isla {
+        .drop-container-elements__items {
+          width: 100% !important;
+        }
+        &.furniture-one {
+          .drop-container-isla-baldas {
+            &__items {
+              min-width: 420px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.drop-container-isla-positions {
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  flex-grow: 1;
+  &__items {
+    // min-height: 664px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+app-horizontal-separator {
+  width: 100%;
+}
+.drop-container-isla-elements__items {
+  height: auto;
+  width: 100%;
+  padding: 10px 0px;
+}
+
+.drop-container-baldas {
+  &__item-delete {
+    // position: absolute;
+    // bottom: -12px;
+    // width: 100%; // He agragado est
+    // display: flex;
+    // align-items: center;
+    // @include font-helper-regular;
+    // font-size: 10px;
+    // z-index: 4;
+
+    m-icon {
+      color: var(--destructive01);
+      font-size: 16px;
+      margin-right: 8px;
+    }
+
+    // &--w-comment {
+    //   bottom: -18px;
+    // }
+
+    &.isla {
+      bottom: -10px;
+      width: 50%;
+      max-width: 210px;
+      justify-content: center;
+      m-icon {
+        margin: 0;
+      }
+    }
+  }
+}
+
+.horizontal-separator {
+  height: 8px;
+  background-color: var(--ui04);
+  width: 100%;
+  min-width: 148px;
+  position: relative;
+  margin: 6px 0;
+
+  button {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -8px;
+  }
+  m-icon {
+    color: var(--destructive01);
+  }
+}

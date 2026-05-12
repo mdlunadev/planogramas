@@ -1,0 +1,137 @@
+<div class="new-planogram__menu-container">
+  <nav class="new-planogram__menu">
+    <a
+      m-link
+      color="secondary"
+      iconPosition="after"
+      class="new-planogram__menu-item"
+      href="javascript:void(0)"
+      (click)="undo()"
+      [disabled]="true">
+      <m-icon [iconName]="'undoSvg'"></m-icon>
+      {{ 'common.btn_deshacer' | mTranslate }}
+    </a>
+    <a
+      m-link
+      color="secondary"
+      iconPosition="after"
+      class="new-planogram__menu-item"
+      href="javascript:void(0)"
+      (click)="redo()"
+      [disabled]="true">
+      <m-icon [iconName]="'redoSvg'"></m-icon>
+      {{ 'common.btn_rehacer' | mTranslate }}
+    </a>
+
+    <a
+      m-link
+      color="secondary"
+      iconPosition="after"
+      class="new-planogram__menu-item"
+      href="javascript:void(0)"
+      (click)="save()"
+      [disabled]="hasDisabledSave">
+      <m-icon [iconName]="'commonFileCheckBoldSvg'"></m-icon>
+      {{ 'common.btn_guardar' | mTranslate }}
+    </a>
+    <a
+      m-link
+      color="secondary"
+      iconPosition="after"
+      class="new-planogram__menu-item"
+      href="javascript:void(0)"
+      (click)="deleteConfirm()"
+      [disabled]="planogramSelected.codigo === null">
+      <m-icon [iconName]="'binSvg'"></m-icon>
+      {{ 'common.btn_eliminar' | mTranslate }}
+    </a>
+    <a
+      m-link
+      color="secondary"
+      iconPosition="after"
+      class="new-planogram__menu-item"
+      href="javascript:void(0)"
+      (click)="publishConfirm()"
+      [disabled]="planogramSelected.estado === publicationStatusEnum.PUBLISHED || !disabledSave">
+      <!-- disabledPublish -->
+      <m-icon [iconName]="'checkCircle1Svg'"></m-icon>
+      {{ 'common.btn_publicar' | mTranslate }}
+    </a>
+
+    <!-- <a
+      m-link
+      color="secondary"
+      iconPosition="after"
+      class="new-planogram__menu-item"
+      href="javascript:void(0)"
+      [disabled]="true">
+      <m-icon [iconName]="'officeFilePdf1Svg'"></m-icon>
+      Exportar a pdf
+    </a> -->
+
+    <div class="new-planogram__menu-item new-planogram__menu-item--close">
+      <a
+        m-link
+        color="secondary"
+        iconPosition="after"
+        href="javascript:void(0)"
+        (click)="goToPlanogramList(modalCOnfirmExist)">
+        <m-icon iconName="removeBoldSvg"></m-icon>
+        {{ 'common.btn_salir' | mTranslate }}
+      </a>
+    </div>
+  </nav>
+</div>
+
+<div class="new-planogram__context-menu">
+  <button m-button buttonType="icon" [m-context-menu-trigger-for]="contextMenu">
+    <m-icon iconName="navigationMenuVerticalBoldSvg"></m-icon>
+  </button>
+  <m-context-menu #contextMenu>
+    <m-context-menu-item [disabled]="true" (click)="undo()">
+      {{ 'common.btn_deshacer' | mTranslate }}
+      <m-icon iconName="moveBackSvg"></m-icon>
+    </m-context-menu-item>
+    <m-context-menu-item [disabled]="true" (click)="redo()">
+      {{ 'common.btn_rehacer' | mTranslate }}
+      <m-icon iconName="moveBackSvg"></m-icon>
+    </m-context-menu-item>
+    <m-context-menu-item (click)="save()" [disabled]="hasDisabledSave">
+      {{ 'common.btn_guardar' | mTranslate }}
+      <m-icon iconName="commonFileCheckBoldSvg"></m-icon>
+    </m-context-menu-item>
+    <m-context-menu-item (click)="deleteConfirm()" [disabled]="planogramSelected.codigo === null">
+      {{ 'common.btn_eliminar' | mTranslate }}
+      <m-icon iconName="binSvg"></m-icon>
+    </m-context-menu-item>
+    <m-context-menu-item
+      (click)="publishConfirm()"
+      [disabled]="planogramSelected.estado === publicationStatusEnum.PUBLISHED || !disabledSave">
+      {{ 'common.btn_publicar' | mTranslate }}
+      <m-icon iconName="checkCircle1Svg"></m-icon>
+    </m-context-menu-item>
+    <!-- <m-context-menu-item [disabled]="true">
+      Exportar a pdf
+      <m-icon iconName="officeFilePdf1Svg"></m-icon>
+    </m-context-menu-item> -->
+    <m-context-menu-item (click)="goToPlanogramList(modalCOnfirmExist)">
+      {{ 'common.btn_salir' | mTranslate }}
+      <m-icon iconName="removeBoldSvg"></m-icon>
+    </m-context-menu-item>
+  </m-context-menu>
+</div>
+
+<ng-template #modalCOnfirmExist let-ref="dialogRef">
+  <m-dialog-card
+    [ngStyle]="{ width: '37rem' }"
+    [dialogRef]="ref"
+    dialogTitle="El planograma tiene cambios que aún no han sido guardados. ¿Qué desea hacer?"
+    subtitle="Salir"
+    state="default">
+    <m-dialog-card-actions>
+      <button m-button buttonType="ghost" color="base" (click)="ref.close()">Cancelar</button>
+      <button m-button buttonType="ghost" color="destructive" (click)="ref.close('exit')">Salir sin guardar</button>
+      <button m-button buttonType="flat" color="main" (click)="ref.close('save')">Guardar y salir</button>
+    </m-dialog-card-actions>
+  </m-dialog-card>
+</ng-template>

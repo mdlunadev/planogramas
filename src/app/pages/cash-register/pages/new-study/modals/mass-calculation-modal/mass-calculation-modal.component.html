@@ -1,0 +1,117 @@
+<!-- eslint-disable -->
+<m-dialog-card
+  class="mass-calculation-modal-ctn"
+  [dialogTitle]="'cajas.modal_masivos.titulo' | mTranslate"
+  [ngClass]="{
+    'mass-all': modalState === 1,
+    'mass-selectable-close': modalState === 2,
+    'mass-selectable-open': modalState === 3
+  }">
+  <m-dialog-card-close-icon>
+    <m-icon iconName="removeBoldSvg"></m-icon>
+  </m-dialog-card-close-icon>
+
+  <div class="mass-calculation-selection">
+    <div class="mass-calculation-selection-info">
+      {{ 'cajas.modal_masivos.info' | mTranslate }}
+    </div>
+    <form [formGroup]="massCalculationSelectionForm">
+      <m-radio-group formControlName="massCalculationType" alignment="horizontal" size="small" ngDefaultControl>
+        <m-radio-button [value]="'1'">
+          {{ 'cajas.acciones.seleccionar_cadena' | mTranslate }}
+        </m-radio-button>
+        <m-radio-button [value]="'2'">
+          {{ 'cajas.acciones.seleccionar_centros' | mTranslate }}
+        </m-radio-button>
+      </m-radio-group>
+    </form>
+  </div>
+  <div class="mass-calculation-content" *ngIf="isCentersSelectionActive">
+    <div class="add-centers-ctn" *ngIf="isCentersSelectionActive">
+      <div class="add-centers-list">
+        <div class="centers-to-add-header">
+          <div class="centers-to-add-title">
+            {{ 'cajas.modal_masivos.seleccion_centros' | mTranslate }}
+          </div>
+          <div class="centers-to-add-search">
+            <form [formGroup]="searchCenterForm">
+              <m-form-field class="centers-to-add-search-input" size="small">
+                <input
+                  m-input
+                  m-spinner
+                  formControlName="center"
+                  [placeholder]="'cajas.acciones.buscar' | mTranslate"
+                  autocomplete="off" />
+                <button m-button buttonType="icon" size="small">
+                  <m-icon iconName="search1BoldSvg"></m-icon>
+                </button>
+              </m-form-field>
+            </form>
+          </div>
+        </div>
+        <cdk-virtual-scroll-viewport itemSize="20" class="centers-to-add-list-ctn">
+          <m-list class="centers-to-add-list">
+            <m-list-advanced-item *ngIf="centersToAdd.length !== 0 && !isFilteringCenters">
+              {{ 'cajas.acciones.seleccionar_todos' | mTranslate }}
+              <m-checkbox m-list-item-action (valueChange)="addAllCentersToMassCalculation($event)"></m-checkbox>
+            </m-list-advanced-item>
+            <m-list-advanced-item *cdkVirtualFor="let center of centersToAdd; trackBy: trackBy">
+              {{ center.codigo }} - {{ center.nombre }}
+              <m-checkbox
+                m-list-item-action
+                (valueChange)="onAddCenterToMassCalculation($event, center)"
+                [checked]="center.selected"></m-checkbox>
+            </m-list-advanced-item>
+          </m-list>
+        </cdk-virtual-scroll-viewport>
+      </div>
+      <div class="added-centers-list">
+        <div class="added-centers-list-header">
+          <div class="added-centers-title">
+            {{ 'cajas.modal_masivos.centros_seleccionados' | mTranslate }}
+          </div>
+        </div>
+        <cdk-virtual-scroll-viewport itemSize="20" class="added-centers-list-ctn">
+          <m-list class="centers-added-list">
+            <m-list-advanced-item *ngIf="centersAdded.length !== 0">
+              {{ 'cajas.acciones.seleccionar_todos' | mTranslate }}
+              <m-checkbox
+                m-list-item-action
+                checked
+                (valueChange)="deleteAllCentersFromMassCalculation($event)"></m-checkbox>
+            </m-list-advanced-item>
+            <m-list-advanced-item *cdkVirtualFor="let center of centersAdded; trackBy: trackBy">
+              {{ center.codigo }} - {{ center.nombre }}
+              <m-checkbox
+                m-list-item-action
+                (valueChange)="onDeleteCenterFromMassCalculation($event, center)"
+                [checked]="center.selected"></m-checkbox>
+            </m-list-advanced-item>
+          </m-list>
+        </cdk-virtual-scroll-viewport>
+      </div>
+    </div>
+    <div class="actions-textarea-ctn" *ngIf="isCentersSelectionActive">
+      <button m-button buttonType="ghost" (click)="onCheckTextAreaStatus()">
+        {{ addCentersBtnText }}
+        <m-icon *ngIf="!isAddCentersTextAreaOpened" iconName="arrowDown1BoldSvg"></m-icon>
+        <m-icon *ngIf="isAddCentersTextAreaOpened" iconName="arrowUp1BoldSvg"></m-icon>
+      </button>
+    </div>
+    <div class="add-centers-textarea-ctn" *ngIf="isCentersSelectionActive && isAddCentersTextAreaOpened">
+      <form [formGroup]="addCentersForm">
+        <m-form-field [label]="'cajas.modal_masivos.anyade_centros' | mTranslate">
+          <textarea class="observations-textarea" m-input noResize formControlName="centers"></textarea>
+        </m-form-field>
+      </form>
+    </div>
+  </div>
+  <m-dialog-card-actions>
+    <button m-button m-dialog-close buttonType="ghost" color="base">
+      {{ 'cajas.acciones.cancelar' | mTranslate }}
+    </button>
+    <button m-button [disabled]="isCalculationBtnDisabled" (click)="onSaveMassCalculation()">
+      {{ 'cajas.acciones.aceptar' | mTranslate }}
+    </button>
+  </m-dialog-card-actions>
+</m-dialog-card>

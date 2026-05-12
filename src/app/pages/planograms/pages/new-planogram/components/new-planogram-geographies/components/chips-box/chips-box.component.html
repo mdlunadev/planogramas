@@ -1,0 +1,40 @@
+<div class="new-planogram-stepper__tag-list d-flex">
+  <div class="new-planogram-stepper__tag-list-exclusion">
+    <ng-container *ngIf="ruleType === 'I'">
+      <a m-link color="secondary" iconPosition="before" (click)="editRule.emit(true)">
+        <ng-container [ngSwitch]="itemMap.esAgrupadorGeografico">
+          <strong *ngSwitchCase="true"> {{ itemMap.agrupadorGeografico?.descripcion }}: </strong>
+          <strong *ngSwitchCase="false"> {{ itemMap.descripcion }}: </strong>
+        </ng-container>
+      </a>
+    </ng-container>
+    <ng-container *ngIf="ruleType === 'E'">
+      <a m-link color="secondary" iconPosition="before">
+        <m-icon iconName="delete2BoldSvg" (click)="delete(ruleType, itemMap, false, 0)"> </m-icon>
+        <strong (click)="editRule.emit(false)"
+          >{{ itemMap.esAgrupadorGeografico ? itemMap.agrupadorGeografico?.descripcion : itemMap.descripcion }}:
+        </strong>
+      </a>
+    </ng-container>
+  </div>
+
+  <ng-container>
+    <span
+      class="new-planogram-stepper__tag-list-exclusion-detail"
+      *ngFor="let item of itemMap.items; let idxLink = index; trackBy: trackByFn">
+      <a
+        class="new-planogram-stepper__tag-list-exclusion-detail-link"
+        m-link
+        color="secondary"
+        iconPosition="before"
+        title="{{ itemMap.codigo }} - {{ itemMap.descripcion }}">
+        <m-icon
+          *ngIf="!itemMap.esTodo && !hasExclusion && itemMap.items.length > 1"
+          iconName="removeBoldSvg"
+          (click)="delete(ruleType, itemMap, true, idxLink)">
+        </m-icon
+        >{{ itemMap.esAgrupadorGeografico ? itemMap.agrupadorGeografico?.descripcion : item.nombre }}
+      </a>
+    </span>
+  </ng-container>
+</div>

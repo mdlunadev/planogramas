@@ -1,0 +1,223 @@
+<!-- eslint-disable -->
+<div #tableContentOptimal>
+  <div *ngIf="dataType === 'positive'" class="optimal-use-positive-table">
+    <cdk-virtual-scroll-viewport
+      class="wrapper"
+      m-table-virtual-scroll
+      [bufferItems]="20"
+      [headerEnabled]="true"
+      [ngClass]="{ reset: resetVirtualScroll }">
+      <table m-table [dataSource]="dataSource" multiTemplateDataRows>
+        <tr class="external-table-header" m-header-row *m-header-row-def="mainDisplayedColumns; sticky: true"></tr>
+        <tr m-header-row *m-header-row-def="headerDisplayedColumns; sticky: true"></tr>
+        <!-- MAIN TR -->
+        <tr
+          m-row
+          *m-row-def="let row; columns: ['toggle', 'necesidad', 'tramos']; let i = dataIndex"
+          [ngClass]="{ even: i % 2 }"></tr>
+
+        <!-- COLLAPSED TR -->
+        <tr
+          m-row
+          *m-row-def="
+            let row;
+            columns: ['toggle-extended', 'caja', 'tipoMueble', 'usoOptimo', 'abre'];
+            let i = dataIndex
+          "
+          class="m-row-expandible-2"
+          [ngClass]="{
+            'm-row-expanded': row === selectedElement,
+            even: i % 2
+          }"></tr>
+
+        <ng-container m-column-def="toggle">
+          <th m-header-cell *m-header-cell-def></th>
+          <td m-cell *m-cell-def="let row">
+            <div>
+              <button m-button buttonType="icon" color="base" size="small" (click)="toggleSelectedElement(row)">
+                <m-icon *ngIf="row !== selectedElement" iconName="arrowDown1BoldSvg"></m-icon>
+                <m-icon *ngIf="row === selectedElement" iconName="arrowUp1BoldSvg"></m-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container m-column-def="toggle-extended">
+          <th m-header-cell *m-header-cell-def></th>
+          <td m-cell *m-cell-def="let row"></td>
+        </ng-container>
+
+        <ng-container m-column-def="necesidad">
+          <th class="th-border-bottom" colspan="2" m-header-cell *m-header-cell-def>
+            {{ 'cajas.necesidad' | mTranslate }}
+          </th>
+          <td colspan="2" m-cell *m-cell-def="let row">
+            {{ row.numEAC }} {{ 'cajas.cajas' | mTranslate }}
+            <span *ngIf="row.numNecesidad - row.numEAC > 0" class="highlight-positive">
+              (+{{ row.numNecesidad - row.numEAC }})
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container m-column-def="tramos">
+          <th class="th-border-bottom" colspan="2" m-header-cell *m-header-cell-def>
+            {{ 'cajas.tramos' | mTranslate }}
+          </th>
+          <td colspan="2" m-cell *m-cell-def="let row">{{ row.numTramosCriticos }}</td>
+        </ng-container>
+
+        <ng-container m-column-def="caja">
+          <th class="th-border-right" m-header-cell *m-header-cell-def>
+            {{ 'cajas.caja' | mTranslate }}
+          </th>
+          <td m-cell *m-cell-def="let element">
+            <div *ngFor="let item of element.datosNecesidadPositiva; trackBy: trackBy">
+              {{ item.codigoCaja }}
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container m-column-def="tipoMueble">
+          <th class="th-border-right" m-header-cell *m-header-cell-def>
+            {{ 'cajas.tipo_mueble' | mTranslate }}
+          </th>
+          <td m-cell *m-cell-def="let element">
+            <div *ngFor="let item of element.datosNecesidadPositiva; trackBy: trackBy">
+              {{ item.descTipoCaja }}
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container m-column-def="usoOptimo">
+          <th class="th-border-right" m-header-cell *m-header-cell-def>
+            {{ 'cajas.uso_optimo' | mTranslate }}
+          </th>
+          <td m-cell *m-cell-def="let element">
+            <div *ngFor="let item of element.datosNecesidadPositiva; trackBy: trackBy">
+              {{ item.numUsoOptimo }}
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container m-column-def="abre">
+          <th m-header-cell *m-header-cell-def>
+            {{ 'cajas.abre' | mTranslate }}
+          </th>
+          <td m-cell *m-cell-def="let element">
+            <div *ngFor="let item of element.datosNecesidadPositiva; trackBy: trackBy">
+              {{ item.numAbre }}
+            </div>
+          </td>
+        </ng-container>
+      </table>
+    </cdk-virtual-scroll-viewport>
+  </div>
+  <!-- <m-paginator
+  *ngIf="dataType === 'positive'"
+  (page)="updatePage()"
+  [pageSizeOptions]="[5, 10, 20]"
+  [pageSize]="paginator.pageSize"
+  [hideFirstLastButtons]="true"
+  [hidePageSize]="true">
+  </m-paginator> -->
+
+  <div *ngIf="dataType === 'negative'" class="optimal-use-negative-table">
+    <cdk-virtual-scroll-viewport
+      class="wrapper"
+      m-table-virtual-scroll
+      [bufferItems]="20"
+      [headerEnabled]="true"
+      [ngClass]="{ reset: resetVirtualScroll }">
+      <table m-table [dataSource]="dataSource" multiTemplateDataRows>
+        <tr class="external-table-header" m-header-row *m-header-row-def="mainDisplayedColumns; sticky: true"></tr>
+        <tr m-header-row *m-header-row-def="negativeHeaderDisplayedColumns; sticky: true"></tr>
+        <!-- MAIN TR -->
+        <tr
+          m-row
+          *m-row-def="let row; columns: ['toggle', 'necesidad', 'tramos']; let i = dataIndex"
+          [ngClass]="{ even: i % 2 }"></tr>
+
+        <!-- COLLAPSED TR -->
+        <tr
+          m-row
+          *m-row-def="let row; columns: ['toggle-extended', 'caja', 'tickets', 'tickets12Meses']; let i = dataIndex"
+          class="m-row-expandible-2"
+          [ngClass]="{
+            'm-row-expanded': row === selectedElement,
+            even: i % 2
+          }"></tr>
+
+        <ng-container m-column-def="toggle">
+          <th m-header-cell *m-header-cell-def></th>
+          <td m-cell *m-cell-def="let row">
+            <div>
+              <button m-button buttonType="icon" color="base" size="small" (click)="toggleSelectedElement(row)">
+                <m-icon *ngIf="row !== selectedElement" iconName="arrowDown1BoldSvg"></m-icon>
+                <m-icon *ngIf="row === selectedElement" iconName="arrowUp1BoldSvg"></m-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container m-column-def="toggle-extended">
+          <th m-header-cell *m-header-cell-def></th>
+          <td m-cell *m-cell-def="let row"></td>
+        </ng-container>
+
+        <ng-container m-column-def="necesidad">
+          <th class="th-border-bottom" colspan="2" m-header-cell *m-header-cell-def>
+            {{ 'cajas.necesidad' | mTranslate }}
+          </th>
+          <td colspan="2" m-cell *m-cell-def="let row">
+            {{ row.numEAC }} {{ 'cajas.cajas' | mTranslate }}
+            <span class="highlight-negative"> ({{ row.numNecesidad - row.numEAC }}) </span>
+          </td>
+        </ng-container>
+
+        <ng-container m-column-def="tramos">
+          <th class="th-border-bottom" colspan="2" m-header-cell *m-header-cell-def>
+            {{ 'cajas.tramos' | mTranslate }}
+          </th>
+          <td colspan="2" m-cell *m-cell-def="let row">
+            {{ row.numTramosCriticos }}
+          </td>
+        </ng-container>
+
+        <ng-container m-column-def="caja">
+          <th class="th-border-right" m-header-cell *m-header-cell-def>
+            {{ 'cajas.caja' | mTranslate }}
+          </th>
+          <td m-cell *m-cell-def="let element">
+            <div *ngFor="let item of element.datosNecesidadNegativa; trackBy: trackBy">
+              {{ item.descOrden }}
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container m-column-def="tickets">
+          <th class="th-border-right" m-header-cell *m-header-cell-def>
+            {{ 'cajas.tickets' | mTranslate }}
+          </th>
+          <td m-cell *m-cell-def="let element">
+            <div *ngFor="let item of element.datosNecesidadNegativa; trackBy: trackBy">
+              {{ item.numTicketsCriticos }}
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container m-column-def="tickets12Meses">
+          <th m-header-cell *m-header-cell-def>
+            {{ 'cajas.tickets_12_meses' | mTranslate }}
+          </th>
+          <td m-cell *m-cell-def="let element">
+            <div *ngFor="let item of element.datosNecesidadNegativa; trackBy: trackBy">
+              {{ item.numTicketsAnual }}
+            </div>
+          </td>
+        </ng-container>
+      </table>
+    </cdk-virtual-scroll-viewport>
+  </div>
+</div>
+
+<!-- <m-paginator (page)="updatePage()" [pageSizeOptions]="dataType !== 'negative' ? [5, 10, 20] : []" [pageSize]="paginator.pageSize" [hideFirstLastButtons]="dataType !== 'negative'" [hidePageSize]="true"> </m-paginator> -->

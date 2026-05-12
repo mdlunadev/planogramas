@@ -1,0 +1,31 @@
+.reduction-params-main {
+  padding: 23px;
+  height: calc(100vh - 300px);
+  flex-direction: column;
+
+  .reduction-params-table-form {
+    height: calc(100vh - 300px);
+    overflow: auto;
+  }
+  .reduction-params-table {
+    th {
+      text-align: left;
+    }
+
+    th.first-table-header {
+      border-bottom: 1px solid #b9bfc7;
+    }
+  }
+  .m-table-bottombar {
+    background-color: white !important;
+  }
+
+  .reduction-params-actions {
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+    button {
+      width: 135px;
+    }
+  }
+}

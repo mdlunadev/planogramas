@@ -1,0 +1,48 @@
+<div class="new-planogram__modules-container-header">
+  <div class="new-planogram__modules-container-header-item truncate-item">
+    <h3>{{ 'planogramas.lista_tabla_estructura' | mTranslate }}</h3>
+    <p>{{ structursName }}</p>
+  </div>
+  <div
+    class="new-planogram__modules-container-header-item truncate-item"
+    *ngIf="planogramConversionType !== conversionPlanogramEnum.NORMAL">
+    <h3>{{ 'planogramas.menu_types' | mTranslate }}</h3>
+    <p>{{ conversionName }}</p>
+  </div>
+  <div class="new-planogram__modules-container-header-item truncate-item" *ngIf="typeEightStore">
+    <h3>Planograma</h3>
+    <p>8*</p>
+  </div>
+  <div
+    class="
+      new-planogram__modules-container-header-item new-planogram__modules-container-header-item--family
+      truncate-item
+    ">
+    <h3>{{ 'planogramas.lista_tabla_familia' | mTranslate }}</h3>
+    <p>{{ familiesName }}</p>
+  </div>
+  <div class="new-planogram__modules-container-header-item truncate-item">
+    <h3>{{ 'planogramas.lista_tabla_estado' | mTranslate }}</h3>
+    <m-chip
+      class="m-chip--custom"
+      size="small"
+      [chipType]="publicationStatus.chipType"
+      [color]="publicationStatus.color">
+      {{ publicationStatus.name }}
+    </m-chip>
+  </div>
+
+  <div
+    class="
+      new-planogram__modules-container-header-item new-planogram__modules-container-header-item--geography
+      truncate-item
+    ">
+    <h3>{{ 'planogramas.lista_tabla_geografias' | mTranslate }}</h3>
+    <p class="" title="{{ geographicRuleName }}">
+      {{ geographicRuleName }}
+    </p>
+  </div>
+  <div class="new-planogram__modules-container-header-item new-planogram__modules-container-header-item--icon">
+    <m-icon iconName="pencil1Svg" (click)="goToAddInfo.emit()"></m-icon>
+  </div>
+</div>

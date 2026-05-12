@@ -1,0 +1,66 @@
+<section class="container-fluid geography-selection-modal">
+  <div class="row" *ngIf="advancedList.length">
+    <div class="col-6"></div>
+    <div class="col-6 geography-selection-modal__search-input">
+      <m-form-field>
+        <input
+          m-input
+          [(ngModel)]="searchText"
+          (keyup)="inputChange()"
+          placeholder="Buscar"
+          [disabled]="selectAll && disablesInclusionEdit" />
+        <m-icon m-suffix iconName="search1BoldSvg"></m-icon>
+      </m-form-field>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-6">
+      <app-geographic-scope-list
+        [structurs]="structurs"
+        (selectGeographicScope)="getListScopes($event)"
+        [filterScope]="filterScopeList"
+        [geographicOrderScopeSelected]="geographicOrderScopeSelected"
+        [advancedListIsEmpty]="advancedListIsEmpty"
+        [disablesEdition]="disablesInclusionEdit">
+      </app-geographic-scope-list>
+    </div>
+    <div class="col-6">
+      <ul class="geography-selection-modal__list" *ngIf="advancedList.length">
+        <li class="geography-selection-modal__list-btn-container">
+          <m-checkbox
+            (valueChange)="checkSelectAll($event, advancedList)"
+            [checked]="selectAll"
+            checkboxSize="small"
+            [disabled]="searchFilter || disablesInclusionEdit">
+          </m-checkbox>
+          <p>{{ 'planogramas.geografia_modal_seleccionar_todos' | mTranslate }}</p>
+        </li>
+        <li
+          class="geography-selection-modal__list-btn-container"
+          *ngFor="let item of advancedList | filterSearch: searchText; let i = index; trackBy: trackByFn">
+          <m-checkbox
+            (valueChange)="checkAdvancedList($event, item)"
+            [checked]="item.checked"
+            checkboxSize="small"
+            [disabled]="item.checked && disablesInclusionEdit && (item.checkCompare || inclusionSelected.selectAll)">
+          </m-checkbox>
+          <p title="{{ item.codigoItem }} - {{ item.descripcion }}">
+            {{
+              geographicScope.codigoTipoAmbito === geographicScopeTypes.CENTRO
+                ? item.codigoItem + ' - ' + item.descripcion
+                : item.descripcion
+            }}
+          </p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="geography-selection-modal__buttons">
+  <button color="base" buttonType="outline" (click)="closeModal.emit({ action: geographicAction.CLOSE })">
+    {{ 'common.btn_cancelar' | mTranslate }}
+  </button>
+  <button m-button (click)="saveChange()" [disabled]="advancedListIsEmpty">
+    {{ 'common.btn_anadir' | mTranslate }}
+  </button>
+</div>

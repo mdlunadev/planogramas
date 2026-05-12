@@ -1,0 +1,28 @@
+<div class="drop-container-modules__items-footer__positions-name">
+  <ng-container *ngIf="modulo.tipo.base !== null && modulo.tipo?.calculatedBases">
+    <ng-container *ngFor="let base of modulo.tipo?.calculatedBases; trackBy: trackByFn">
+      <ng-container *ngFor="let width of base?.defaultWidth; let i = index; trackBy: trackByFn">
+        <div [style.width.%]="width">
+          <p>{{ base.name[i] ? base.name[i] : modulo.tipo.descripcionCorta }}</p>
+        </div>
+      </ng-container>
+    </ng-container>
+  </ng-container>
+  <ng-container *ngIf="modulo.tipo.base === null">
+    <p>{{ modulo.tipo.descripcionCorta }}</p>
+  </ng-container>
+</div>
+<div class="drop-container-modules__items-footer__positions-menu">
+  <button m-button buttonType="icon" [m-context-menu-trigger-for]="contextMenuBase" *ngIf="modulo.tipo?.bases">
+    <m-icon iconName="cogSvg"></m-icon>
+  </button>
+</div>
+<m-context-menu #contextMenuBase>
+  <!-- [class]="base.codigo === modulo.tipo.base?.codigo ? 'active' : ''" -->
+  <m-context-menu-item
+    [disabled]="base.codigo === modulo.tipo.base?.codigo"
+    *ngFor="let base of modulo.tipo?.bases; trackBy: trackByFn"
+    (click)="changeBase.emit(base)">
+    {{ base.descripcionCorta }}
+  </m-context-menu-item>
+</m-context-menu>

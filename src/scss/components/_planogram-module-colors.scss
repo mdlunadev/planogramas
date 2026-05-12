@@ -1,0 +1,36 @@
+// ============================================================================
+//
+//    PLANOGRAM MODULE COLORED
+//
+// ============================================================================
+
+// Configuracion de coloreado de soportes
+
+.m-context-menu-item {
+  .menu-item-color-piker {
+    display: flex;
+    align-items: center;
+    m-colorpicker {
+      background: none;
+      padding: 0;
+      height: auto;
+      width: auto;
+      margin-left: -3px;
+      margin-right: 4px;
+      margin-top: -10px;
+
+      .m-icon-text-option {
+        position: static;
+        height: 20px;
+        width: 20px;
+        > m-icon:not(.m-icon-text-option-color) {
+          color: var(--text03) !important;
+        }
+      }
+
+      .m-icon-arrow {
+        display: none !important;
+      }
+    }
+  }
+}

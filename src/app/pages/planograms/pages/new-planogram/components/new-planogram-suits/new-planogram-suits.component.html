@@ -1,0 +1,171 @@
+<div class="row">
+  <div class="col-11">
+    <h2 class="planogram-table__title-suits">{{ 'planogramas.plantilla_titulo' | mTranslate }}</h2>
+  </div>
+</div>
+
+<div class="row">
+  <div class="m-table-container planogram-table planogram-table--suits-table">
+    <form class="suits-filter" [formGroup]="filterHeaderForm">
+      <m-table-topbar>
+        <div class="row">
+          <div class="col-12 col-md-6 d-flex align-items-start">
+            <m-form-field class="suits-filter__field" [label]="'planogramas.menu_estructura' | mTranslate">
+              <m-select
+                [options]="structuresList"
+                [multiple]="false"
+                [valueKey]="'codigoEstructura'"
+                [labelKey]="'descripcionEstructura'"
+                [search]="true"
+                formControlName="structurs"
+                [placeholder]="'planogramas.placeholder_estructura' | mTranslate">
+              </m-select>
+            </m-form-field>
+            <m-form-field class="suits-filter__field" [label]="'planogramas.menu_familias' | mTranslate">
+              <m-select
+                [options]="familiesList"
+                [multiple]="false"
+                [valueKey]="'clave'"
+                [labelKey]="'descripcionFamilia'"
+                [search]="true"
+                formControlName="families"
+                [placeholder]="'planogramas.placeholder_familias' | mTranslate">
+              </m-select>
+            </m-form-field>
+
+            <m-form-field class="suits-filter__field" [label]="'planogramas.menu_modulos' | mTranslate | titlecase">
+              <m-select
+                [options]="racksLits"
+                [multiple]="true"
+                [valueKey]="'id'"
+                [labelKey]="'name'"
+                [search]="true"
+                formControlName="racks"
+                [placeholder]="'planogramas.placeholder_modulos' | mTranslate">
+              </m-select>
+            </m-form-field>
+          </div>
+          <div class="col-12 col-md-6 col-lg-5 offset-lg-1 planogram-table__search-input">
+            <m-form-field>
+              <input m-input placeholder="Buscar" [formControl]="filterFormControl" />
+              <div class="search-container">
+                <div class="search-icon-container">
+                  <m-icon *ngIf="!filterFormControl.value" iconName="search1BoldSvg" m-suffix></m-icon>
+                </div>
+              </div>
+              <button
+                *ngIf="filterFormControl.value"
+                (click)="$event.stopPropagation(); filterFormControl.reset()"
+                m-button
+                buttonType="icon"
+                color="base"
+                size="small">
+                <!-- Da igual que el icono se ponga antes, sale a la derecha -->
+                <m-icon iconName="removeBoldSvg" m-suffix></m-icon>
+              </button>
+            </m-form-field>
+          </div>
+        </div>
+      </m-table-topbar>
+      <table m-table [dataSource]="dataSourceFilter" m-sort #sortTable sortDirection="asc" sortStartDirection="asc">
+        <tr m-header-row *m-header-row-def="displayedColumns; sticky: true"></tr>
+        <tr m-row *m-row-def="let element; columns: displayedColumns"></tr>
+
+        <!-- Comentario Column -->
+        <ng-container m-column-def="selectable">
+          <th m-header-cell *m-header-cell-def></th>
+          <td m-cell *m-cell-def="let element; let i = index">
+            <!-- ESTE SIN METER LA CAPA AGRUPADORA SE COMPORTA COMO RADIOBTN DE GRUPO POR EL ATRIBUTO NAME -->
+            <label type="radio" class="custom-radio-button" for="m-radio-button-{{ i }}-input">
+              <input
+                readonly
+                type="radio"
+                class="m-radio-button-hidden-input"
+                id="m-radio-button-{{ i }}-input"
+                name="m-radio"
+                [value]="element.codigo"
+                [checked]="suitSelected === element.codigo"
+                (change)="selectedRadio(element)" />
+              <span class="option-radio"></span>
+            </label>
+          </td>
+        </ng-container>
+        <!-- Descripción Column -->
+        <ng-container m-column-def="descripcion">
+          <th m-header-cell *m-header-cell-def>
+            <div class="m-header-cell-container">
+              <m-sort-header></m-sort-header>
+              {{ 'planogramas.planitlla_tabla_descripcion' | mTranslate }}
+            </div>
+          </th>
+          <td m-cell *m-cell-def="let element">
+            {{ element.descripcion }}
+          </td>
+        </ng-container>
+
+        <!-- Geografía Column -->
+        <ng-container m-column-def="geografia">
+          <th m-header-cell *m-header-cell-def>
+            <div class="m-header-cell-container">
+              <m-sort-header></m-sort-header>
+              {{ 'planogramas.planitlla_tabla_geografia' | mTranslate }}
+            </div>
+          </th>
+          <td m-cell *m-cell-def="let element">{{ element.geografia }}</td>
+        </ng-container>
+        <!-- TODO: ASIGNAR LOS ESTADOS. LOS ICONOS SIEMPRE VAN EN VERDE O ROJO, NO EXISTE EL ESTADO EN GRIS -->
+        <ng-container m-column-def="tiendaOcho">
+          <th m-header-cell *m-header-cell-def>
+            <div class="m-header-cell-container">
+              <m-sort-header></m-sort-header>
+              {{ 'planogramas.planitlla_tabla_traje_ocho' | mTranslate }}
+            </div>
+          </th>
+          <td m-cell *m-cell-def="let element">
+            <div *ngIf="element.esOchoAsterisco" class="icon-success"><m-icon iconName="check1BoldSvg"></m-icon></div>
+            <div *ngIf="!element.esOchoAsterisco" class="icon-warning"><m-icon iconName="removeBoldSvg"></m-icon></div>
+          </td>
+        </ng-container>
+
+        <!-- Asignable Column -->
+        <ng-container m-column-def="asignable">
+          <th m-header-cell *m-header-cell-def>
+            <div class="m-header-cell-container">
+              <m-sort-header></m-sort-header>
+              {{ 'planogramas.planitlla_tabla_asignable' | mTranslate }}
+            </div>
+          </th>
+          <td m-cell *m-cell-def="let element">
+            <div *ngIf="element.esAsignable" class="icon-success"><m-icon iconName="check1BoldSvg"></m-icon></div>
+            <div *ngIf="!element.esAsignable" class="icon-warning"><m-icon iconName="removeBoldSvg"></m-icon></div>
+          </td>
+        </ng-container>
+
+        <!-- Activa Column -->
+        <ng-container m-column-def="activa">
+          <th m-header-cell *m-header-cell-def>
+            <div class="m-header-cell-container">
+              <m-sort-header></m-sort-header>
+              {{ 'planogramas.planitlla_tabla_activa' | mTranslate }}
+            </div>
+          </th>
+          <td m-cell *m-cell-def="let element">
+            <div *ngIf="element.esActiva" class="icon-success"><m-icon iconName="check1BoldSvg"></m-icon></div>
+            <div *ngIf="!element.esActiva" class="icon-warning"><m-icon iconName="removeBoldSvg"></m-icon></div>
+          </td>
+        </ng-container>
+
+        <ng-container *m-no-data-row>
+          <p class="planogram-table__no-data">{{ 'planogramas.planitlla_tabla_sin_resultados' | mTranslate }}</p>
+        </ng-container>
+      </table>
+      <m-paginator
+        #mpaginator
+        [pageSizeOptions]="paginator.pageSizeOptions"
+        [pageSize]="paginator.pageSize"
+        [paginatorType]="'complete'"
+        [hidePageSize]="true">
+      </m-paginator>
+    </form>
+  </div>
+</div>

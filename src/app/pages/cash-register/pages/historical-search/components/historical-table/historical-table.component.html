@@ -1,0 +1,93 @@
+<!-- eslint-disable -->
+<div class="historical-table-ctn">
+  <cdk-virtual-scroll-viewport
+    class="wrapper"
+    m-table-virtual-scroll
+    [bufferItems]="20"
+    [headerEnabled]="true"
+    [ngClass]="{ reset: resetVirtualScroll }">
+    <table m-table [dataSource]="dataSource">
+      <tr m-header-row *m-header-row-def="displayedColumns; sticky: true"></tr>
+      <tr m-row *m-row-def="let element; columns: displayedColumns"></tr>
+
+      <ng-container m-column-def="creationDate">
+        <th m-header-cell *m-header-cell-def>{{ 'cajas.fecha_creacion' | mTranslate }}</th>
+        <td m-cell *m-cell-def="let element">{{ element.fechaCreacion | date: 'dd/MM/y' }}</td>
+      </ng-container>
+
+      <ng-container m-column-def="modificationDate">
+        <th m-header-cell *m-header-cell-def>{{ 'cajas.ultima_modificacion' | mTranslate }}</th>
+        <td m-cell *m-cell-def="let element">{{ element.fechaModificacion | date: 'dd/MM/y' }}</td>
+      </ng-container>
+
+      <ng-container m-column-def="center">
+        <th m-header-cell *m-header-cell-def>{{ 'cajas.centro' | mTranslate }}</th>
+        <td m-cell *m-cell-def="let element">
+          <span
+            class="truncate-text"
+            [m-tooltip]="element.codigoCentro + ' - ' + element.descCentro"
+            [tooltipPosition]="'bottom'">
+            {{ element.codigoCentro }} - {{ element.descCentro }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container m-column-def="calculationType">
+        <th m-header-cell *m-header-cell-def>{{ 'cajas.tipo_estudio' | mTranslate }}</th>
+        <td m-cell *m-cell-def="let element">
+          <span *ngIf="element.codigoTipoCalculo === 1">
+            {{ element.descTipoCalculo }}
+          </span>
+          <span *ngIf="element.codigoTipoCalculo === 2 || element.codigoTipoCalculo === 3">
+            {{ 'cajas.centro' | mTranslate }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container m-column-def="status">
+        <th m-header-cell *m-header-cell-def>{{ 'cajas.estado' | mTranslate }}</th>
+        <td m-cell *m-cell-def="let element">
+          <span [ngSwitch]="element.numEstadoEstudio">
+            <m-chip size="small" *ngSwitchCase="0" color="base">
+              {{ element.descEstadoEstudio }}
+            </m-chip>
+            <m-chip size="small" *ngSwitchCase="1" color="warning">
+              {{ element.descEstadoEstudio }}
+            </m-chip>
+            <m-chip size="small" *ngSwitchCase="2" color="main">
+              {{ element.descEstadoEstudio }}
+            </m-chip>
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container m-column-def="comment">
+        <th m-header-cell *m-header-cell-def>{{ 'cajas.comentario' | mTranslate }}</th>
+        <td m-cell *m-cell-def="let element">
+          <span *ngIf="element.comentarioEstudio !== null" class="truncate-text">
+            {{ element.comentarioEstudio }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container m-column-def="action">
+        <th m-header-cell *m-header-cell-def></th>
+        <td m-cell *m-cell-def="let element">
+          <button
+            class="open-need-detail-btn"
+            m-button
+            buttonType="icon"
+            size="small"
+            (click)="redirectToStudyDetail(element)">
+            <m-icon iconName="informationCircleSvg" m-suffix></m-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <!-- No data -->
+      <ng-container *m-no-data-row>
+        <div class="basket-order-nodata-ctn table-no-data"></div>
+      </ng-container>
+    </table>
+  </cdk-virtual-scroll-viewport>
+</div>

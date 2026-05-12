@@ -1,0 +1,177 @@
+<div class="products-list">
+  <div class="products-list__filter">
+    <div class="row">
+      <div class="col-12 no-padding-left" *ngIf="showFamiliesList">
+        <m-form-field [label]="'planogramas.menu_familias' | mTranslate">
+          <m-select
+            [options]="familiesList"
+            [multiple]="true"
+            [valueKey]="'clave'"
+            [labelKey]="'descripcionFamilia'"
+            [search]="true"
+            [(ngModel)]="familiesCode"
+            [placeholder]="'planogramas.placeholder_familias' | mTranslate"
+            (ngModelChange)="selectFamilias($event)">
+          </m-select>
+        </m-form-field>
+      </div>
+      <div class="col-lg-6 no-padding-left">
+        <m-form-field [label]="'planogramas.nuevo_pl_previsualizar_buscador_label' | mTranslate">
+          <input
+            m-input
+            [placeholder]="'planogramas.nuevo_pl_previsualizar_buscador_placeholder' | mTranslate"
+            [(ngModel)]="searchText" />
+          <m-icon m-suffix iconName="search1BoldSvg"></m-icon>
+        </m-form-field>
+      </div>
+      <div class="col-lg-6 no-padding-left">
+        <m-form-field [label]="'planogramas.nuevo_pl_previsualizar_vl_label' | mTranslate">
+          <m-select
+            [options]="vLogisticList"
+            [multiple]="true"
+            [valueKey]="'codigoVariableLogistica'"
+            [labelKey]="'descripcion'"
+            [search]="true"
+            [(ngModel)]="vLogistic"
+            (ngModelChange)="selectVLogistic($event)"
+            [placeholder]="'planogramas.nuevo_pl_previsualizar_vl_placeholder' | mTranslate"
+            [disabled]="isMMFF">
+          </m-select>
+        </m-form-field>
+      </div>
+      <div class="col-12 no-padding-left">
+        <div class="comments-box">
+          <p class="comments-box__title">{{ 'planogramas.nuevo_pl_previsualizar_comentario_title' | mTranslate }}</p>
+          <div
+            id="commentFrom"
+            cdkDropList
+            [cdkDropListData]="defaultComment"
+            class="comments-box__container"
+            [cdkDropListConnectedTo]="dragDropService.dropLists"
+            [cdkDropListEnterPredicate]="dragDropService.allowDropPredicate"
+            (cdkDropListExited)="clearComment()"
+            cdkDropListSortingDisabled>
+            <div cdkDrag (cdkDragReleased)="dragDropService.dragReleased($event)">
+              <div class="comments-box__ghost" cdkDrag (cdkDragMoved)="dragDropService.dragMoved($event)">
+                <p>{{ 'planogramas.nuevo_pl_previsualizar_comentario_placeholder' | mTranslate }}</p>
+                <!-- <div *cdkDragPreview class="comments-box__ghost__preview">
+                  <p>Comentario</p>
+                </div> -->
+                <div class="product-item product-item--comment" *cdkDragPreview>
+                  <div class="product-item__menu-container d-flex justify-content-end">
+                    <div class="product-item__menu">
+                      <button m-button buttonType="icon">
+                        <m-icon iconName="navigationMenuVerticalBoldSvg"></m-icon>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="product-item product-item--comment" *cdkDragPlaceholder>
+                  <div class="product-item__menu-container d-flex justify-content-end">
+                    <div class="product-item__menu">
+                      <button m-button buttonType="icon">
+                        <m-icon iconName="navigationMenuVerticalBoldSvg"></m-icon>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="products-list__item-box-container"
+    cdkDropList
+    id="productoFrom"
+    [cdkDropListData]="productsList | filterProductPalette: searchText:searchVlogistic:isMMFF"
+    [cdkDropListConnectedTo]="dragDropService.dropLists"
+    [cdkDropListEnterPredicate]="dragDropService.allowDropPredicate"
+    cdkDropListSortingDisabled>
+    <div
+      class="products-list__item-ghost"
+      *ngFor="
+        let item of productsList | filterProductPalette: searchText:searchVlogistic:isMMFF;
+        let i = index;
+        trackBy: trackByFnProducts
+      ">
+      <div
+        class="products-list__item-box"
+        cdkDrag
+        [cdkDragData]="item"
+        (cdkDragReleased)="dragDropService.dragReleased($event)"
+        (cdkDragMoved)="dragDropService.dragMoved($event)">
+        <div class="product-item__menu-container">
+          <p class="products-list__detail">{{ item.utd | mDecimal: '1.0-1':'en' }} UTD</p>
+          <div class="product-item__menu">
+            <button m-button buttonType="icon" [m-context-menu-trigger-for]="contextMenu">
+              <m-icon iconName="navigationMenuVerticalBoldSvg"></m-icon>
+            </button>
+            <m-context-menu #contextMenu>
+              <m-context-menu-item (click)="showProductDetailDialog(item)">
+                {{ 'planogramas.tornillo_mcontextual_informacion' | mTranslate }}
+                <m-icon iconName="informationCircleSvg"></m-icon>
+              </m-context-menu-item>
+            </m-context-menu>
+          </div>
+        </div>
+        <div class="product-item__img-container">
+          <img
+            class="products-list__img"
+            [src]="item.imgFile ? (item.imgFile | imgBase64) : './assets/img/img-empty.png'"
+            [alt]="item.descripcion" />
+        </div>
+
+        <p class="products-list__item-box-title">
+          <span>{{ item.codigo | changeProductCode }}</span>
+        </p>
+        <p class="products-list__item-box-title">
+          {{ item.descripcion }}
+        </p>
+        <div class="products-list__status">
+          <app-product-status [isDuplicate]="item.esDuplicado" [status]="item.estado"></app-product-status>
+        </div>
+
+        <div class="products-list__logistic-options">
+          <div
+            class="products-list__logistic-item"
+            *ngFor="let vl of item.variablesLogisticas; trackBy: trackByFn"
+            [title]="vl.descripcion">
+            <img src="./assets/img/logistic-{{ vl.codigoVariableLogistica }}.svg" alt="{{ vl.descripcion }}" />
+          </div>
+        </div>
+
+        <div class="product-item" *cdkDragPreview>
+          <div class="product-item__menu-container">
+            <p class="product-item__detail">{{ item.utd | mDecimal: '1.0-1':'en' }} UTD</p>
+            <div class="product-item__menu">
+              <button m-button buttonType="icon">
+                <m-icon iconName="navigationMenuVerticalBoldSvg"></m-icon>
+              </button>
+            </div>
+          </div>
+          <div class="product-item__description">
+            <div class="product-item__img-container">
+              <img
+                class="product-item__img"
+                [src]="item.imgFile ? (item.imgFile | imgBase64) : './assets/img/img-empty.png'"
+                [alt]="item.descripcion" />
+            </div>
+            <div class="product-item__description-text">
+              <p class="product-item__item-box-title">
+                <span>{{ item.codigo | changeProductCode }}</span>
+              </p>
+              <p class="product-item__item-box-title">{{ item.descripcion }}</p>
+              <div class="products-list__status-container">
+                <app-product-status [isDuplicate]="item.esDuplicado" [status]="item.estado"></app-product-status>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

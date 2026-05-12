@@ -1,0 +1,125 @@
+<!-- eslint-disable -->
+<div class="table-container-needs">
+  <div class="data-and-needs-ctn" #headerContentNeeds>
+    <div class="data-and-needs-title">
+      {{ 'cajas.datos_necesidad' | mTranslate }}
+    </div>
+    <table class="data-and-needs-table">
+      <thead>
+        <tr>
+          <th class="text-left" *ngFor="let column of displayedExitSaleColumns; trackBy: trackColumn">
+            {{ column }}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="table-row" *ngFor="let data of needSummaryDataSource; trackBy: trackSale">
+          <td [ngSwitch]="data.codigoSalida">
+            <span *ngSwitchDefault>{{ 'cajas.salida' | mTranslate }} {{ data.codigoSalida }}</span>
+            <span *ngSwitchCase="-1">{{ 'cajas.centro' | mTranslate }}</span>
+          </td>
+          <td>{{ data.tipoVenta }}</td>
+          <td>{{ data.porcTendencia | number }}%</td>
+          <td>{{ data.numLineaTicket }}</td>
+          <td>{{ data.numSimplesMin }}</td>
+          <td>{{ data.porcTickets | number }}%</td>
+          <td>{{ data.porcVenta | number }}%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="needs-ctn" #tableContentNeeds>
+    <cdk-virtual-scroll-viewport class="wrapper" m-table-virtual-scroll [bufferItems]="20">
+      <table
+        class="needs-table"
+        m-table
+        [dataSource]="needDetailDataSource"
+        m-sort
+        sortActive="symbol"
+        #sortTable
+        sortDirection="asc"
+        sortStartDirection="asc">
+        <tr m-header-row *m-header-row-def="displayedColumns; sticky: true"></tr>
+        <tr m-row *m-row-def="let element; columns: displayedColumns"></tr>
+
+        <!-- Exit Column -->
+        <ng-container m-column-def="exit">
+          <th m-header-cell *m-header-cell-def>{{ 'cajas.salida' | mTranslate }}</th>
+          <td m-cell *m-cell-def="let element">{{ 'cajas.salida' | mTranslate }} {{ element.codigoSalida }}</td>
+        </ng-container>
+
+        <!-- Need Column -->
+        <ng-container m-column-def="need">
+          <th m-header-cell *m-header-cell-def>{{ 'cajas.necesidad' | mTranslate }}</th>
+          <td m-cell *m-cell-def="let element">
+            {{ element.numCajasEac }} {{ 'cajas.cajas' | mTranslate }}
+            <span
+              *ngIf="element.numCajasNecesidad - element.numCajasEac !== 0"
+              [ngClass]="{
+                'highlight-negative': element.numCajasNecesidad - element.numCajasEac < 0,
+                'highlight-positive': element.numCajasNecesidad - element.numCajasEac > 0
+              }">
+              <span *ngIf="element.numCajasNecesidad - element.numCajasEac > 0"
+                >(+{{ element.numCajasNecesidad - element.numCajasEac }})</span
+              >
+              <span *ngIf="element.numCajasNecesidad - element.numCajasEac < 0"
+                >({{ element.numCajasNecesidad - element.numCajasEac }})</span
+              >
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Sections Column -->
+        <ng-container m-column-def="sections">
+          <th m-header-cell *m-header-cell-def>{{ 'cajas.tramos' | mTranslate }}</th>
+          <td m-cell *m-cell-def="let element" [ngSwitch]="element.marcaUsoOptimo">
+            <div class="status-content" *ngSwitchCase="1">
+              {{ element.numTramosCriticos }}
+              <m-icon class="status-testing" iconName="signBadgeCircleBoldSvg"></m-icon>
+            </div>
+            <div class="status-content" *ngSwitchCase="0">
+              {{ element.numTramosCriticos }}
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Date Column -->
+        <ng-container m-column-def="date">
+          <th m-header-cell *m-header-cell-def>{{ 'cajas.fecha' | mTranslate }}</th>
+          <td m-cell *m-cell-def="let element">
+            {{ element.fechaNecesidad | date: 'd/M/y' }}
+          </td>
+        </ng-container>
+
+        <!-- Sale Column -->
+        <ng-container m-column-def="sale">
+          <th m-header-cell *m-header-cell-def>{{ 'cajas.venta' | mTranslate }}</th>
+          <td m-cell *m-cell-def="let element">
+            {{ element.numVentaEuros | currency: 'EUR':'symbol':(element.numVentaEuros % 1 == 0 ? '1.0-0' : '1.2-2') }}
+          </td>
+        </ng-container>
+
+        <ng-container m-column-def="action">
+          <th m-header-cell *m-header-cell-def></th>
+          <td m-cell *m-cell-def="let element">
+            <button
+              class="open-need-detail-btn"
+              m-button
+              buttonType="icon"
+              size="small"
+              (click)="openOptimalUseModal(element)">
+              <m-icon iconName="informationCircleSvg" m-suffix></m-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <!-- No data -->
+        <ng-container *m-no-data-row>
+          <div class="need-nodata-ctn"></div>
+        </ng-container>
+      </table>
+    </cdk-virtual-scroll-viewport>
+  </div>
+</div>
+<!-- <m-paginator (page)="updatePage()" [pageSize]="paginator.pageSize" [hideFirstLastButtons]="false" [hidePageSize]="true">
+</m-paginator> -->

@@ -1,0 +1,55 @@
+.general-params-form {
+  padding: 24px 34px 20px 34px;
+  height: calc(100vh - 120px);
+  overflow-y: auto;
+
+  .general-params-main {
+    .general-params-left-ctn {
+      @media only screen and (min-width: 767px) {
+        border-right: solid #d5d9e0 1px;
+      }
+    }
+
+    .general-params-ctn {
+      .general-param-input {
+        align-items: center;
+        max-height: 48px;
+        padding: 0 !important;
+        margin-bottom: 8px;
+
+        .param-input-description {
+          padding-right: 10px;
+        }
+      }
+
+      .general-param-input:last-child {
+        @media only screen and (min-width: 767px) {
+          margin-bottom: 0px !important;
+        }
+      }
+    }
+  }
+
+  .general-params-actions {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-end;
+    button {
+      width: 135px;
+    }
+  }
+}
+
+.m-form-field-small::ng-deep {
+  .m-form-field-container::ng-deep {
+    height: 40px !important;
+    .m-form-field-label {
+      display: none;
+    }
+    .m-form-field-flex,
+    .m-form-field-infix {
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+  }
+}

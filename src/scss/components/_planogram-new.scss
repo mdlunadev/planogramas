@@ -1,0 +1,483 @@
+// ============================================================================
+//
+//    NEW PLANOGRAM PAGE
+//
+// ============================================================================
+
+.new-planogram {
+  &__modules-container {
+    padding: 0 !important;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  &__shelves-list-container {
+    padding: 0 !important;
+    max-width: 205px;
+
+    @media screen and (min-width: 1366px) {
+      max-width: 318px;
+    }
+
+    @media screen and (min-width: 1530px) {
+      max-width: 318px;
+    }
+
+    @media screen and (min-width: $xLargeScreen) {
+      max-width: 402px;
+    }
+  }
+
+  &__shelves-list {
+    margin-right: 4px;
+    @media screen and (min-width: 1366px) {
+      margin-right: 8px;
+    }
+  }
+
+  &__shelves-list-tabs {
+    .m-tab-header-base {
+      background-color: var(--activeUi);
+      // .m-tab-label {
+      //   width: 100%;
+      // }
+
+      // .m-tab-label-separator {
+      //   display: none;
+      // }
+
+      .m-tab-header-pagination {
+        display: none !important;
+      }
+    }
+
+    .m-tab-label-content {
+      font-size: 10px;
+      padding: 8px 24px !important;
+      @media screen and (min-width: 1366px) {
+        font-size: 16px;
+        padding: 10px 24px !important;
+      }
+
+      @media screen and (min-width: $xLargeScreen) {
+        padding: 12px 24px !important;
+      }
+    }
+
+    .m-tab-body-wrapper {
+      background-color: var(--ui04);
+      padding: 0;
+      margin-top: 4px;
+      @media screen and (min-width: 1366px) {
+        margin-top: 8px;
+      }
+    }
+  }
+
+  &__shelves-list-content {
+    // height: calc(100vh - 76px);
+    padding: 0px 0 4px 4px;
+    margin: 4px 4px 4px 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: calc(100vh - 72px);
+
+    @media screen and (min-width: 1366px) {
+      height: calc(100vh - 156px);
+    }
+
+    @media screen and (min-width: 1530px) {
+      height: calc(100vh - 107px);
+    }
+
+    @media screen and (min-width: $xLargeScreen) {
+      // height: calc(100vh - 132px);
+      padding: 0px 0 16px 16px;
+      margin-top: 16px;
+    }
+  }
+
+  &__modules-container-header {
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--activeUi);
+  }
+
+  &__modules-container-header-item {
+    padding: 2px 40px 2px 8px;
+    min-width: 0;
+    white-space: nowrap;
+    @media screen and (max-width: $xLargeScreen) {
+      padding: 0px 10px;
+    }
+    h3 {
+      @include font-body02-semibold;
+      font-size: 10px;
+      margin: 0;
+      @media screen and (min-width: 1366px) {
+        font-size: 14px;
+      }
+      //fullhd
+      @media screen and (min-width: $xLargeScreen) {
+        font-size: 16px;
+      }
+    }
+
+    p {
+      @include font-body03-regular;
+      font-size: 12px;
+      //fullhd
+      @media screen and (min-width: $xLargeScreen) {
+        font-size: 14px;
+      }
+    }
+
+    &.truncate-item {
+      p {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    &--geography {
+      flex-grow: 1;
+      max-width: 500px;
+
+      @media screen and (min-width: 1366px) {
+        max-width: 640px;
+      }
+
+      //fullhd
+      @media screen and (min-width: $xLargeScreen) {
+        max-width: 800px;
+      }
+    }
+
+    &--icon {
+      max-width: 50px;
+      display: flex;
+      align-items: center;
+      color: var(--interactive01);
+      cursor: pointer;
+    }
+  }
+  &__context-menu {
+    display: none;
+    position: absolute;
+    right: 10px;
+    button {
+      padding: 7px 8px;
+    }
+  }
+}
+
+// Menu superior. Ocultacion segun corte
+
+// app-new-planogram-menu {
+//   .new-planogram__menu {
+//     display: none;
+//     @media screen and (min-width: $xLargeScreen) {
+//       display: flex;
+//     }
+//   }
+//   .new-planogram__context-menu {
+//     display: block;
+//     @media screen and (min-width: $xLargeScreen) {
+//       display: none;
+//     }
+//   }
+// }
+
+// Lista mobiliario
+
+.module-list {
+  &__title {
+    @include font-body02-semibold;
+    margin: 0 0 8px 0;
+    @media screen and (min-width: $xLargeScreen) {
+      margin: 0 0 16px 0;
+    }
+  }
+
+  &__item-ghost {
+    width: 46%;
+    aspect-ratio: 1/0.9;
+    background-color: #f8f9fb;
+    @media screen and (min-width: $xLargeScreen) {
+      // width: 45%;
+      aspect-ratio: 1/0.88;
+    }
+  }
+
+  &__item-box-img {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+  }
+
+  &__item-box-container {
+    display: flex;
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+
+    @media screen and (min-width: 1366px) {
+      padding-right: 4px;
+    }
+
+    @media screen and (min-width: 1530px) {
+    }
+    //fullhd
+    @media screen and (min-width: $xLargeScreen) {
+      gap: 32px 24px;
+    }
+  }
+  &__item-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    max-height: 200px;
+    margin: 0 auto;
+    background: var(--field01);
+    box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.2);
+    border-radius: 2px;
+    padding: 8px 4px;
+
+    // &.cdk-drag-preview {
+    //   max-width: 150px;
+    //   max-height: 160px;
+    // }
+    &.cdk-drag-disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    @media screen and (min-width: $largeScreen) {
+      padding: 8px;
+    }
+  }
+  &__img {
+    width: 100%;
+    max-width: 90px;
+    margin: 2px auto;
+    @media screen and (max-width: $xLargeScreen) {
+      max-width: 38px;
+    }
+  }
+
+  &__item-box-title {
+    @include font-body01-regular;
+    text-align: center;
+    font-size: 8px;
+    line-height: 1.1;
+    margin-top: 0px;
+    @media screen and (min-width: $xLargeScreen) {
+      font-size: 10px;
+    }
+
+    @media screen and (min-width: $largeScreen) {
+      padding-top: 8px;
+    }
+
+    &.bold {
+      @include font-body01-semibold;
+      line-height: 1.1;
+      font-size: 8px;
+      @media screen and (min-width: $largeScreen) {
+        font-size: 10px;
+      }
+      @media screen and (min-width: 1530px) {
+        font-size: 10px;
+      }
+    }
+
+    &.support {
+      @include font-body01-semibold;
+      line-height: 1.1;
+      font-size: 8px;
+      @media screen and (min-width: 1530px) {
+        font-size: 10px;
+      }
+    }
+  }
+}
+
+//IMORTANTE: EL CONTENEDOR DE  (PRODUCTOS) TIEN QUE TENER ALTO PARA QUE PUEDAN CAER LOS TORNILOS EN AL HACER D&D
+.drop-container-products {
+  height: 100%;
+  width: 100%;
+  padding: 0;
+  padding-right: 144px;
+  display: flex;
+  overflow: hidden;
+  background-color: transparent;
+  &.cdk-drop-list-dragging {
+    background-color: #fffd9a;
+  }
+
+  // estilo del tornillo arrastrado
+  &__items {
+    width: 33%;
+    max-width: 150px;
+    height: 100%;
+    max-height: 125px;
+    border: 1px solid var(--activeUi);
+    text-align: center;
+    margin: auto;
+    &-box {
+      &-delete {
+        margin-top: 5px;
+        margin-right: 5px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      img {
+        width: 50px;
+      }
+      p {
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+.module-list__item-box {
+  &.cdk-drag-preview {
+    max-width: 137px;
+    max-height: 124px;
+  }
+}
+
+// CSS COMENTARIO A NIVEL DE PLANOGRAMA
+.drop-planogram-comment {
+  width: 100%;
+  min-height: 4px;
+  @media screen and (min-width: 1366px) {
+    min-height: 8px;
+  }
+  &__items {
+    // min-height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text02);
+    font-size: 14px;
+    border-radius: 2px;
+    background: var(--field03);
+    border: 1px solid #b9bfc7;
+    text-align: center;
+    @media screen and (max-width: $xLargeScreen) {
+      min-height: 32px;
+    }
+    input[type='text'] {
+      width: 96%;
+      height: 110%;
+      color: var(--text02);
+      text-align: center;
+      border: none;
+      background-color: transparent;
+      &:focus {
+        border: none;
+        outline: 0;
+      }
+    }
+  }
+}
+
+.cdk-drop-list-dragging {
+  &.drop-planogram-comment {
+    border-radius: 2px;
+    background: var(--field03);
+    border: 1px solid #b9bfc7;
+    width: 100%;
+    height: 26px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+// caja comentario
+
+.comments-box {
+  background: #fff;
+  height: 80px;
+  padding: 8px;
+  box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+  margin-bottom: 16px;
+
+  &__container {
+    height: 80px;
+    margin-bottom: 16px;
+    margin-top: -8px;
+  }
+
+  .m-form-field-flex {
+    margin-bottom: -18px !important;
+  }
+
+  .m-form-field-infix {
+    min-height: 62px !important;
+    @media screen and (max-width: $xLargeScreen) {
+      min-height: 48px !important;
+    }
+  }
+
+  &__title {
+    @include font-body03-semibold;
+    color: var(--text03);
+    margin-bottom: 8px;
+    @media screen and (max-width: $xLargeScreen) {
+      font-size: 10px;
+    }
+  }
+
+  &__ghost {
+    width: 100%;
+    height: 40px;
+    border: 1px solid var(--activeUi);
+    @include font-body02-regular;
+    color: var(--activeUi);
+    display: flex;
+    font-size: 14px;
+    line-height: 1.2;
+    align-items: center;
+    padding: 8px;
+    margin-top: 4px;
+    @media screen and (max-width: $xLargeScreen) {
+      font-size: 10px;
+    }
+
+    &__preview {
+      height: 100px;
+      width: 100px;
+      border: 1px solid #b9bfc7;
+      background: var(--field03);
+      font-size: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  input {
+    padding: 8px !important;
+    height: 54px !important;
+    @media screen and (max-width: $xLargeScreen) {
+      height: 32px !important;
+    }
+  }
+
+  input[m-input]::placeholder {
+    white-space: nowrap;
+  }
+}

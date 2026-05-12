@@ -1,0 +1,24 @@
+// ============================================================================
+//
+//    CUSTOM VARIABLES
+//
+// ============================================================================
+
+.planogram-theme {
+  --fontSizeBody02: 14px;
+
+  @media screen and (min-width: 1361px) {
+    --fontSizeBody02: 16px;
+  }
+  .m-menu-horizontal {
+    --interactive01: #f2f4f8;
+
+    --active01: #d5d9e0;
+
+    --text05: #373d42;
+
+    --hover01: #d5d9e0;
+
+    --ui05: #d5d9e0;
+  }
+}

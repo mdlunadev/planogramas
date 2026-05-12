@@ -1,0 +1,92 @@
+<!-- eslint-disable @angular-eslint/template/no-call-expression -->
+<m-dialog-card class="edit-proposal-modal-ctn" [dialogTitle]="modalTitle">
+  <m-dialog-card-close-icon>
+    <m-icon iconName="removeBoldSvg"></m-icon>
+  </m-dialog-card-close-icon>
+
+  <form [formGroup]="proposalParamsForm" class="edit-proposal-form">
+    <div class="row proposal-main-params">
+      <div class="col col-6">
+        <m-form-field size="small" class="study-search-input" [label]="'cajas.necesidad_cajas' | mTranslate">
+          <input formControlName="need" m-input maxlength="7" autocomplete="off" />
+        </m-form-field>
+      </div>
+      <div class="col col-6">
+        <m-form-field size="small" class="study-search-input" [label]="'cajas.tramos_necesidad_hasta' | mTranslate">
+          <input
+            m-input
+            formControlName="limit"
+            maxlength="6"
+            [m-tooltip]="limitTooltipMsg"
+            autocomplete="off"
+            [readonly]="modalType === 'edit' && currentLimit === 999" />
+        </m-form-field>
+      </div>
+    </div>
+    <div class="row proposal-growths-table-ctn" #scrollableCtn>
+      <table class="proposal-growths-table" m-table [dataSource]="dataSource">
+        <tr m-header-row *m-header-row-def="displayedColumns; sticky: true"></tr>
+        <tr m-row *m-row-def="let element; columns: displayedColumns"></tr>
+
+        <ng-container m-column-def="growth">
+          <th m-header-cell *m-header-cell-def>{{ 'cajas.crecimiento_venta_hasta' | mTranslate }}</th>
+          <td m-cell *m-cell-def="let element" m-cell-editable class="growth-cell">
+            <input
+              m-input
+              [formControlName]="'growth' + element.id"
+              maxlength="9"
+              autocomplete="off"
+              [readonly]="element.numLimiteCrecimientoEAC === 999" />%
+          </td>
+        </ng-container>
+
+        <ng-container m-column-def="result">
+          <th m-header-cell *m-header-cell-def>{{ 'cajas.resultado' | mTranslate }}</th>
+          <td m-cell *m-cell-def="let element" m-cell-editable class="result-cell">
+            EAC <input m-input [formControlName]="'result' + element.id" maxlength="3" autocomplete="off" />
+          </td>
+        </ng-container>
+
+        <ng-container m-column-def="delete">
+          <th m-header-cell *m-header-cell-def></th>
+          <td m-cell *m-cell-def="let element">
+            <button
+              m-button
+              [disabled]="element.numLimiteCrecimientoEAC === 999"
+              class="delete-proposal-result-btn"
+              buttonType="icon"
+              size="small"
+              color="destructive"
+              (click)="deleteGrowthRow(element)">
+              <m-icon iconName="delete1Svg" m-suffix></m-icon>
+            </button>
+          </td>
+        </ng-container>
+      </table>
+    </div>
+    <m-table-bottombar class="m-table-bottombar">
+      <ng-container>
+        <button m-button buttonType="icon" [disabled]="proposalParamsForm.invalid" (click)="addEmptyGrowthRow()">
+          Añadir fila
+          <m-icon iconName="addBoldSvg"></m-icon>
+        </button>
+      </ng-container>
+    </m-table-bottombar>
+  </form>
+  <m-dialog-card-actions>
+    <button
+      *ngIf="isDeleteable(this.data)"
+      m-button
+      buttonType="ghost"
+      color="destructive"
+      (click)="onDeleteProposalParams()">
+      {{ 'cajas.acciones.borrar' | mTranslate }}
+    </button>
+    <button m-button buttonType="ghost" color="base" (click)="onCloseModal(3)">
+      {{ 'cajas.acciones.cancelar' | mTranslate }}
+    </button>
+    <button m-button [disabled]="proposalParamsForm.invalid" (click)="onSaveProposalParams()">
+      {{ 'cajas.acciones.aceptar' | mTranslate }}
+    </button>
+  </m-dialog-card-actions>
+</m-dialog-card>

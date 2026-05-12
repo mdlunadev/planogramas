@@ -1,0 +1,31 @@
+<ng-container [ngSwitch]="status">
+  <p
+    *ngSwitchCase="productStatusEnum.ACTIVO"
+    [ngClass]="{ 'products-list__status--new--hidden': !isDuplicate, 'products-list__status--double': isDuplicate }">
+    {{ (isDuplicate ? 'planogramas.producto_estado_duplicado' : 'planogramas.producto_estado_activo') | mTranslate }}
+  </p>
+  <p *ngSwitchCase="productStatusEnum.NUEVO" class="products-list__status--new">
+    {{
+      (isDuplicate ? 'planogramas.producto_estado_nuevo_duplicado' : 'planogramas.producto_estado_nuevo') | mTranslate
+    }}
+  </p>
+  <p *ngSwitchCase="productStatusEnum.BAJA" class="products-list__status--drop">
+    {{ (isDuplicate ? 'planogramas.producto_estado_baja_duplicado' : 'planogramas.producto_estado_baja') | mTranslate }}
+  </p>
+  <p *ngSwitchCase="productStatusEnum.NO_DISPONIBLE" class="products-list__status--drop">
+    {{
+      (isDuplicate
+        ? 'planogramas.producto_estado_no_disponible_duplicado'
+        : 'planogramas.producto_estado_no_disponible'
+      ) | mTranslate
+    }}
+  </p>
+  <p
+    *ngSwitchCase="productStatusEnum.CAMBIO_FAMILIA"
+    [ngClass]="{ 'products-list__status--new--hidden': !isDuplicate, 'products-list__status--double': isDuplicate }">
+    {{
+      (isDuplicate ? 'planogramas.producto_estado_duplicado' : 'planogramas.producto_estado_cambio_familia')
+        | mTranslate
+    }}
+  </p>
+</ng-container>

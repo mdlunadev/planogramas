@@ -1,0 +1,9 @@
+::ng-deep {
+  m-select {
+    &.m-selcet-custom {
+      .m-select-content-container > .m-select-global-checkbox-container > .m-select-global-checkbox {
+        display: none !important;
+      }
+    }
+  }
+}

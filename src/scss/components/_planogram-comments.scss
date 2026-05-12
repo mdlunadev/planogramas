@@ -1,0 +1,203 @@
+// ============================================================================
+//
+//    COMMENTS
+//
+// ============================================================================
+
+.product-item ~ app-drag-drop {
+  height: 4px;
+}
+
+.product-item--w-comment ~ app-drag-drop {
+  height: auto;
+  width: 100%;
+  flex-basis: 25%;
+
+  @media screen and (min-width: $xLargeScreen) {
+    flex-basis: 20%;
+  }
+}
+
+.product-item {
+  &__box-comment {
+    &.cdk-drop-list-dragging {
+      background: var(--field03);
+      border: 1px dashed var(--field06);
+      opacity: 1;
+      z-index: 9999 !important;
+      &::before {
+        content: 'Comentario';
+        font-size: 12px;
+      }
+    }
+    &__item {
+      height: 100%;
+      height: 16px;
+      width: 100%;
+      max-width: 120px;
+      transition: all 0.2s ease;
+
+      @media screen and (min-width: $xLargeScreen) {
+        max-width: 140px;
+        height: 18px;
+      }
+
+      &.big-comment {
+        height: 20px;
+        @media screen and (min-width: $xLargeScreen) {
+          height: 26px;
+        }
+      }
+
+      textarea {
+        font-family: monospace;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background-color: #f8f8f8;
+        font-size: 11px;
+        text-align: center;
+        color: var(--text02);
+        resize: none;
+        z-index: 5;
+        overflow: hidden;
+        line-height: 0.9;
+        @media screen and (min-width: $xLargeScreen) {
+          line-height: 0.94;
+        }
+        &:focus {
+          outline: 0;
+        }
+      }
+      input {
+        width: 100%;
+        max-width: 100px;
+        height: 100%;
+        text-align: center;
+        color: var(--text02);
+        font-size: 10px;
+        outline: 0;
+        border: 0;
+        background: transparent;
+        @media screen and (min-width: $largeScreen) {
+          font-size: 12px;
+        }
+        //fullhd
+        @media screen and (min-width: $xLargeScreen) {
+          font-size: 14px;
+          max-width: 120px;
+        }
+      }
+    }
+  }
+
+  &--comment {
+    height: 100%;
+    border: 1px solid #b9bfc7;
+    background: var(--field03);
+    &.cdk-drag-preview {
+      height: 80px;
+    }
+  }
+}
+
+.drop-container-elements__items-height-container {
+  app-comments {
+    height: 99%;
+  }
+}
+
+.product-item {
+  &__box-comment.empty {
+    position: absolute;
+    bottom: 5%;
+    left: 2px;
+    right: 2px;
+    height: 30px;
+    max-width: 140px;
+    margin: 0 auto;
+    text-align: center;
+
+    @media screen and (min-width: $xLargeScreen) {
+      height: 60px;
+    }
+    opacity: 1;
+  }
+}
+
+// Dimensiones tornillo
+
+#tornillo > div > app-drag-drop {
+  height: auto;
+  width: 110px;
+  margin-bottom: -2px;
+
+  @media screen and (min-width: 1366px) {
+    width: 110px;
+  }
+
+  @media screen and (min-width: 1530px) {
+    width: 140px;
+  }
+  //fullhd
+  @media screen and (min-width: $xLargeScreen) {
+    width: 140px;
+  }
+}
+
+.product-item {
+  width: 120px;
+
+  @media screen and (min-width: $xLargeScreen) {
+    width: 140px;
+  }
+}
+
+// Dimensiones con comentario
+
+.product-item--w-comment {
+  margin-bottom: 2px;
+  .product-item__img-container {
+    aspect-ratio: 16 / 4;
+  }
+}
+
+.drop-container-elements {
+  &__items {
+    app-comments {
+      height: 98%;
+      max-height: 180px;
+      position: relative;
+      align-items: center;
+      .product-item__menu-container {
+        justify-content: flex-end;
+      }
+      .product-item__description {
+        height: 100%;
+        div {
+          height: 100%;
+        }
+        + app-drag-drop {
+          height: 16px;
+        }
+        textarea {
+          position: relative;
+          width: 100%;
+          height: 90%;
+          border: 0;
+          background-color: transparent;
+          font-size: 12px;
+          resize: none;
+          overflow: hidden;
+          margin-top: 8px;
+          &:focus {
+            outline: 0;
+          }
+        }
+
+        .textarea-comment {
+        }
+      }
+    }
+  }
+}

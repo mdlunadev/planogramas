@@ -1,0 +1,63 @@
+## IMPORTANT NOTE:
+##
+## ## THIS YAML SHOULD CONTAIN ONLY THE CONFIGURATION
+## FOR DEV ENVIRONMENT
+##
+## ENVIRONMENT VARIABLES
+## CUSTOMIZABLE logLevel: 1 (TRACE)
+## ALWAYS production: true
+##
+angular-app:
+  ingress:
+    enabled: true
+    name: cetp-front-int-ingress-https
+    defaultBackendEnabled: true
+    hosts:
+      - cetp.itg.srv.mercadona.com
+    annotations:
+      kubernetes.io/ingress.allow-http: 'false'
+      kubernetes.io/ingress.class: gce-internal
+      kubernetes.io/ingress.regional-static-ip-name: mdona-cloud-itg-cetp-front-int-ip
+      networking.gke.io/suppress-firewall-xpn-error: 'true'
+    tls:
+      - secretName: tls-crt-wildcard
+
+  service:
+    annotations:
+      cloud.google.com/backend-config: '{"ports":{"80":"cetp-backend-config"}}'
+      cloud.google.com/neg: '{"ingress":true}'
+
+  stats:
+    hide: false
+
+  customConfigMap:
+    enabled: true
+    mountAsVolume: true
+    readOnly: true
+    name: cetp-front-cetp-config
+    mountPath: /usr/share/nginx/html/assets/environment.js
+    subPath: environment.js
+    data: |-
+      window['cetp_environment'] = {
+        logLevel: 1,
+        production : true,
+        configToken: {
+          clientId: '9ce90320-0828-458b-9452-b577dea39d38',
+          stsServer: 'https://fed.itgmercadona.com/adfs',
+          resource: '/mercadonafront/audience/cetp/',
+          scope: ['openid']
+        },
+        restServiceImages: {
+          url: '/ucmwl-bucmdm/restful/product/product-images/v1/',
+          scope: ['openid'],
+          resource: 'https://api.itg.mercadona.com:8443/restful/product/product-images/v1/'
+        },
+        restService: {
+          url: '',
+          scope: ['openid'],
+          resource: 'audience://mercadonaapis/apps/cets/v1/'
+        },
+        apiBasePath: 'https://apdo05.itg.mercadona.com',
+        apiImagesBasePath: 'https://apdo02.itg.mercadona.com',
+        env: 'itg'
+      }

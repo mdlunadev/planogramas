@@ -1,0 +1,150 @@
+<div class="m-table-container planogram-table planogram-table--list p-3">
+  <table
+    m-table
+    [dataSource]="dataSource"
+    m-sort
+    sortActive="estructura"
+    #sortTable
+    sortDirection="asc"
+    sortStartDirection="asc">
+    <tr m-header-row *m-header-row-def="displayedColumns; sticky: true"></tr>
+    <tr m-row *m-row-def="let element; columns: displayedColumns"></tr>
+
+    <!-- Position Column -->
+    <ng-container m-column-def="estructura">
+      <th m-header-cell *m-header-cell-def>
+        <div class="m-header-cell-container">
+          <!-- <m-sort-header></m-sort-header> -->
+          {{ 'planogramas.lista_tabla_estructura' | mTranslate }}
+        </div>
+      </th>
+      <td m-cell *m-cell-def="let element">{{ element.familias | formatPlanogramName: 'estructura' }}</td>
+    </ng-container>
+
+    <!-- Familia Column -->
+    <ng-container m-column-def="familia">
+      <th m-header-cell *m-header-cell-def>
+        <div class="m-header-cell-container">
+          <!-- <m-sort-header></m-sort-header> -->
+          {{ 'planogramas.lista_tabla_familia' | mTranslate }}
+        </div>
+      </th>
+      <td m-cell *m-cell-def="let element">{{ element.familias | formatPlanogramName: 'familia' }}</td>
+    </ng-container>
+
+    <!-- Modulos Column -->
+    <ng-container m-column-def="numeroModulos">
+      <th m-header-cell *m-header-cell-def>
+        <div class="m-header-cell-container">
+          <!-- <m-sort-header></m-sort-header> -->
+          {{ 'planogramas.lista_tabla_modulos' | mTranslate }}
+        </div>
+      </th>
+      <td m-cell *m-cell-def="let element">{{ element.numeroModulos }}</td>
+    </ng-container>
+
+    <!-- Geografía Column -->
+    <ng-container m-column-def="geografia">
+      <th m-header-cell *m-header-cell-def>
+        <div class="m-header-cell-container">
+          <!-- <m-sort-header></m-sort-header> -->
+          {{ 'planogramas.lista_tabla_geografias' | mTranslate }}
+        </div>
+      </th>
+      <td m-cell *m-cell-def="let element">{{ element.geografia }}</td>
+    </ng-container>
+
+    <!-- Autor Column -->
+    <ng-container m-column-def="usuarioCreacion">
+      <th m-header-cell *m-header-cell-def>
+        <div class="m-header-cell-container">
+          <!-- <m-sort-header></m-sort-header> -->
+          {{ 'planogramas.lista_tabla_autor' | mTranslate }}
+        </div>
+      </th>
+      <td m-cell *m-cell-def="let element">{{ element.usuario }}</td>
+    </ng-container>
+
+    <!-- Fecha Column -->
+    <ng-container m-column-def="fechaCreacion">
+      <th m-header-cell *m-header-cell-def>
+        <div class="m-header-cell-container">
+          <!-- <m-sort-header></m-sort-header> -->
+          {{ 'planogramas.lista_tabla_fecha' | mTranslate }}
+        </div>
+      </th>
+      <td m-cell *m-cell-def="let element">{{ element.fecha | date: 'dd/MM/yy' }}</td>
+    </ng-container>
+
+    <!-- Versiones Column -->
+    <ng-container m-column-def="otrasVersiones">
+      <th m-header-cell *m-header-cell-def>
+        <div class="m-header-cell-container">
+          {{ 'planogramas.lista_tabla_versiones' | mTranslate }}
+        </div>
+      </th>
+      <td m-cell *m-cell-def="let element">
+        <!-- <a *ngIf="element.otrasVersiones" href="javascript:void(0);" (click)="dialogVersiones.emit(element)">
+          {{ 'planogramas.lista_tabla_versiones' | mTranslate }}
+        </a> -->
+        <!-- <span *ngIf="!element.otrasVersiones">---</span> -->
+
+        <!-- REEMPLAZAR POR FUNCIOALIDAD DE ARRIBA CUANDO SE MUESTREN LAS VERSIONES -->
+        <span>---</span>
+      </td>
+    </ng-container>
+
+    <!-- Estado Column -->
+    <ng-container m-column-def="estado">
+      <th m-header-cell *m-header-cell-def>
+        <div class="m-header-cell-container">
+          <!-- <m-sort-header></m-sort-header> -->
+          {{ 'planogramas.lista_tabla_estado' | mTranslate }}
+        </div>
+      </th>
+      <td m-cell *m-cell-def="let element">
+        <app-planogram-chips-states [state]="element.estado" [isTableView]="true"></app-planogram-chips-states>
+      </td>
+    </ng-container>
+
+    <!-- Comentario Column -->
+    <ng-container m-column-def="actions">
+      <th m-header-cell *m-header-cell-def></th>
+      <td m-cell *m-cell-def="let element; let i = index">
+        <div>
+          <button m-button color="base" buttonType="icon" size="small" [m-context-menu-trigger-for]="tableCrudButtons">
+            <m-icon iconName="navigationMenuVerticalBoldSvg"></m-icon>
+          </button>
+          <m-context-menu #tableCrudButtons>
+            <!-- eslint-disable-next-line @angular-eslint/template/cyclomatic-complexity -->
+            <m-context-menu-item
+              *ngFor="let itemMenu of planogramActionMenu; trackBy: trackByFn"
+              [disabled]="
+                (itemMenu.codigo === planogramActionMenuEnum.PUBLISH &&
+                  element.estado === publicationStatusEnum.PUBLISHED) ||
+                (itemMenu.codigo === planogramActionMenuEnum.UNPUBLISH &&
+                  element.estado !== publicationStatusEnum.PUBLISHED) ||
+                (itemMenu.codigo === planogramActionMenuEnum.RESTORE &&
+                  element.estado !== publicationStatusEnum.PUBLISHED_CHANGE &&
+                  element.estado !== publicationStatusEnum.HISTORICAL_CHANGE)
+              "
+              (click)="dialagoContextMenuAction.emit({ action: itemMenu.codigo, planogram: element })"
+              >{{ itemMenu.nombre }}
+              <m-icon [iconName]="itemMenu.icon"></m-icon>
+            </m-context-menu-item>
+          </m-context-menu>
+        </div>
+      </td>
+    </ng-container>
+    <ng-container *m-no-data-row>
+      <p class="planogram-table__no-data">{{ 'planogramas.lista_tabla_sin_resultados' | mTranslate }}</p>
+    </ng-container>
+  </table>
+  <m-paginator
+    #mpaginator
+    [pageSizeOptions]="paginator.pageSizeOptions"
+    [pageSize]="paginator.pageSize"
+    [paginatorType]="'complete'"
+    [hidePageSize]="true">
+  </m-paginator>
+</div>

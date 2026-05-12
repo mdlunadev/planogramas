@@ -1,0 +1,197 @@
+// ============================================================================
+//
+//    HEADER
+//
+// ============================================================================
+.header {
+  height: 72px;
+  width: 100%;
+  border-bottom: 3px solid var(--interactive01);
+  font-family: 'Open Sans', sans-serif;
+
+  &__logo {
+    a {
+      @include font-heading05-semibold;
+      color: var(--text02);
+      text-decoration: none;
+      img {
+        margin-right: 15px;
+      }
+    }
+  }
+
+  &__nav {
+    &__item {
+      a {
+        color: var(--text02);
+        @include font-body02-regular;
+        text-decoration: none;
+      }
+    }
+
+    &__language {
+      a {
+        color: var(--interactive01);
+        @include font-body02-semibold;
+      }
+    }
+  }
+  nav {
+    m-icon {
+      font-size: 20px;
+      margin-left: 15px;
+      color: var(--text02);
+    }
+  }
+}
+
+// Header home
+
+.planograma {
+  &__header {
+    padding: 0 16px;
+    // desde 1920
+    @media screen and (min-width: $xLargeScreen) {
+      padding: 0 32px;
+    }
+  }
+  &__header-title {
+    @include font-heading06-semibold;
+    margin-bottom: 0;
+  }
+
+  &__header-filters-container {
+    max-width: 860px;
+    padding-right: 0 !important;
+  }
+
+  &__header-filters-worktable-container {
+    max-width: 1139px;
+    padding-right: 0 !important;
+  }
+
+  &__header-filters {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-top: 8px;
+
+    @media screen and (min-width: $xLargeScreen) {
+      margin-top: 30px;
+    }
+
+    m-form-field {
+      width: 100%;
+      max-width: 197px;
+      // desde 1920
+      @media screen and (min-width: $xLargeScreen) {
+        max-width: 255px;
+        min-width: 247.33px;
+      }
+
+      &.main-form-field {
+        margin: 0 24px;
+      }
+    }
+  }
+
+  &__header-actions {
+    height: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 4px;
+
+    @media screen and (min-width: $xLargeScreen) {
+      margin-top: 16px;
+    }
+
+    // CUSTOM: los paddings laterales no coinciden con diseno.
+    .m-button-toggle-button:not(.m-button-toggle-type-icon) {
+      padding: 0.5rem 0.2rem !important;
+      white-space: nowrap;
+      font-size: 14px !important;
+      @media screen and (min-width: 1270px) {
+        font-size: 14px !important;
+      }
+      // desde 1920
+      @media screen and (min-width: $xLargeScreen) {
+        padding: 0.5rem 1rem !important;
+        font-size: 16px !important;
+      }
+    }
+    // CUSTOM: los paddings laterales no coinciden con diseno.
+    .m-button-normal {
+      white-space: nowrap;
+      padding: 0.6875rem 0.2rem !important;
+      // desde 1920
+      @media screen and (min-width: 96em) {
+        padding: 0.6875rem 1.5rem !important;
+      }
+    }
+  }
+
+  &__header-actions-container {
+    display: flex;
+    justify-content: flex-end;
+    flex-grow: 1;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  &__header-actions-toggle {
+    display: flex;
+    margin-right: 12px;
+    @media screen and (min-width: $xLargeScreen) {
+      margin-right: 22px;
+    }
+  }
+
+  &__header-actions-list-type {
+    margin-right: 8px;
+    @media screen and (min-width: 95em) {
+      display: block;
+      .m-button-normal {
+        padding: 0.6875rem 1.5rem !important;
+      }
+    }
+    @media screen and (min-width: $xLargeScreen) {
+      margin-right: 20px;
+    }
+  }
+
+  &__header-actions-list-buttons {
+    .export-btn-text-01 {
+    }
+
+    .export-btn-text-02 {
+      display: none;
+      @media screen and (min-width: 95em) {
+        display: block;
+      }
+    }
+  }
+
+  &__header-actions-list-buttons button.m-button-content {
+    font-size: 12px !important;
+
+    @media screen and (min-width: 1270px) {
+      font-size: 14px !important;
+    }
+    // desde 1920
+    @media screen and (min-width: $xLargeScreen) {
+      font-size: 16px !important;
+    }
+  }
+
+  &__header-actions-btn {
+    &--switch {
+      &.m-button-outline {
+        margin-left: -1px;
+        background-color: var(--field02) !important;
+        border-color: var(--field04);
+        border-width: 1px;
+      }
+    }
+  }
+}

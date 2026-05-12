@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "dataGroups": [
+    {
+      "name": "image-cache-performance",
+      "urls": [
+        "https://apdo05.itg.mercadona.com/cets/restful/planogramas/v1.0/imagenTornillo/**",
+        "https://preapdo05.cc.mercadona.com/cets/restful/planogramas/v1.0/imagenTornillo/**",
+        "https://apdo05.cc.mercadona.com/cets/restful/planogramas/v1.0/imagenTornillo/**"
+      ],
+      "cacheConfig": {
+        "strategy": "performance",
+        "maxSize": 1000,
+        "maxAge": "3d"
+      }
+    }
+  ]
+}

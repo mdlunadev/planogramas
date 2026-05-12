@@ -1,0 +1,158 @@
+<div
+  cdkDropList
+  id="modulosFrom"
+  [cdkDropListData]="rackList"
+  class="module-list"
+  cdkDropListSortingDisabled
+  [cdkDropListConnectedTo]="dragDropService.dropLists"
+  [cdkDropListEnterPredicate]="dragDropService.allowDropPredicate">
+  <h2 class="module-list__title">{{ 'planogramas.nuevo_pl_previsualizar_modulos_title' | mTranslate }}</h2>
+  <div class="module-list__item-box-container">
+    <div class="module-list__item-ghost" *ngFor="let item of rackList; trackBy: trackByFnModule">
+      <div
+        class="module-list__item-box"
+        cdkDrag
+        [cdkDragData]="item"
+        (cdkDragReleased)="dragDropService.dragReleased($event)"
+        (cdkDragMoved)="dragDropService.dragMoved($event)"
+        [cdkDragDisabled]="
+          publicationStatus !== publicationStatusEnum.DRAFT
+            ? true
+            : item.tipo.codigo < rackTypeEnum.MODULO_MMFF
+            ? false
+            : this.hasMmFfModule && item.tipo.codigo !== rackTypeEnum.MODULO_MMFF
+            ? true
+            : this.hasDoorModule && item.tipo.codigo !== rackTypeEnum.PUERTA
+            ? true
+            : this.hasIslandModule && item.tipo.codigo !== rackTypeEnum.ISLA
+            ? true
+            : false
+        ">
+        <img
+          class="module-list__img"
+          src="./assets/img/modulo/modulo-{{ item.tipo.codigo }}.png"
+          [alt]="item.tipo.descripcionLarga" />
+        <p class="module-list__item-box-title">
+          {{ item.tipo.descripcionCorta }}
+        </p>
+        <p *ngIf="item.tipo.codigo < rackTypeEnum.MODULO_MMFF" class="module-list__item-box-title bold">
+          {{ item.tipo.descripcionLarga }}
+        </p>
+
+        <div class="module-list__item-box" *cdkDragPreview>
+          <img
+            class="module-list__img"
+            src="./assets/img/modulo/modulo-{{ item.tipo.codigo }}.png"
+            [alt]="item.tipo.descripcionLarga" />
+          <p class="module-list__item-box-title">
+            {{ item.tipo.descripcionCorta }}
+          </p>
+          <p class="module-list__item-box-title bold">{{ item.tipo.descripcionLarga }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  [hidden]="hasIslandModule"
+  cdkDropList
+  id="baldasFrom"
+  [cdkDropListData]="supportsList"
+  class="module-list"
+  cdkDropListSortingDisabled
+  [cdkDropListConnectedTo]="dragDropService.dropLists"
+  [cdkDropListEnterPredicate]="dragDropService.allowDropPredicate">
+  <h2 class="module-list__title">{{ 'planogramas.nuevo_pl_previsualizar_soportes_title' | mTranslate }}</h2>
+  <div class="module-list__item-box-container">
+    <div *ngFor="let item of supportsList; trackBy: trackByFnBaldas" class="module-list__item-ghost">
+      <div
+        class="module-list__item-box"
+        cdkDrag
+        [cdkDragData]="item"
+        (cdkDragReleased)="dragDropService.dragReleased($event)"
+        (cdkDragMoved)="dragDropService.dragMoved($event)">
+        <img class="module-list__img" src="./assets/img/soporte/soporte-{{ item?.tipoSoporte }}.png" />
+        <p class="module-list__item-box-title support">{{ item.descripcion | mTranslate }}</p>
+        <div class="module-list__item-box" *cdkDragPreview>
+          <img class="module-list__img" src="./assets/img/soporte/soporte-{{ item?.tipoSoporte }}.png" />
+          <p class="module-list__item-box-title support">{{ item.descripcion | mTranslate }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 [hidden]="!hasIslandModule" class="module-list__title">
+  {{ 'planogramas.nuevo_pl_previsualizar_separadores_title' | mTranslate }}
+</h2>
+<div class="module-list__item-box-container">
+  <div
+    [hidden]="!hasIslandModule"
+    cdkDropList
+    id="verticalSeparatorFrom"
+    [cdkDropListData]="verticlaSeparator"
+    class="module-list__item-ghost"
+    cdkDropListSortingDisabled
+    [cdkDropListConnectedTo]="dragDropService.dropLists"
+    [cdkDropListEnterPredicate]="dragDropService.allowDropPredicate">
+    <div style="height: 100%">
+      <div
+        *ngFor="let item of verticlaSeparator; trackBy: trackByFnBaldas"
+        class="module-list__item-box"
+        style="height: 100%">
+        <div
+          class="module-list__item-box-img isla-separador-vert"
+          cdkDrag
+          [cdkDragData]="item"
+          (cdkDragReleased)="dragDropService.dragReleased($event)"
+          (cdkDragMoved)="dragDropService.dragMoved($event)">
+          <img class="module-list__img" src="./assets/img/separador/separador.png" />
+
+          <p class="module-list__item-box-title support">{{ item.descripcion | mTranslate }}</p>
+
+          <div class="module-list__item-box" *cdkDragPreview>
+            <img class="module-list__img" src="./assets/img/separador/separador.png" />
+
+            <p class="module-list__item-box-title support">{{ item.descripcion | mTranslate }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    [hidden]="!hasIslandModule"
+    cdkDropList
+    id="horizontalSeparatorFrom"
+    [cdkDropListData]="horizontalSeparator"
+    class="module-list__item-ghost"
+    cdkDropListSortingDisabled
+    [cdkDropListConnectedTo]="dragDropService.dropLists"
+    [cdkDropListEnterPredicate]="dragDropService.allowDropPredicate">
+    <div style="height: 100%">
+      <div *ngFor="let item of horizontalSeparator; trackBy: trackByFnHorztSeparator" class="module-list__item-box">
+        <div
+          class="module-list__item-box-img"
+          cdkDrag
+          [cdkDragData]="item"
+          (cdkDragReleased)="dragDropService.dragReleased($event)"
+          (cdkDragMoved)="dragDropService.dragMoved($event)">
+          <!-- eslint-disable-next-line @angular-eslint/template/no-call-expression -->
+          <img class="module-list__img" src="./assets/img/separador/separador.png" />
+          <!-- eslint-disable-next-line @angular-eslint/template/no-call-expression -->
+          <p class="module-list__item-box-title support">
+            {{ 'planogramas.soporte_separador_horizontal' | mTranslate }}
+          </p>
+
+          <div class="module-list__item-box" *cdkDragPreview>
+            <!-- eslint-disable-next-line @angular-eslint/template/no-call-expression -->
+            <img class="module-list__img" src="./assets/img/separador/separador.png" />
+            <!-- eslint-disable-next-line @angular-eslint/template/no-call-expression -->
+            <p class="module-list__item-box-title support">
+              {{ 'planogramas.soporte_separador_horizontal' | mTranslate }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

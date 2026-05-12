@@ -1,0 +1,192 @@
+<div class="row">
+  <div class="col-12">
+    <h2 class="new-planogram-stepper__step-title">
+      {{ (isEditMode ? 'planogramas.editar_planograma' : 'planogramas.crear_nuevo_planograma') | mTranslate }}
+    </h2>
+  </div>
+  <div class="col-12">
+    <div class="row">
+      <div class="col-12 col-md-6">
+        <div class="row">
+          <div class="col-12">
+            <h3 class="new-planogram-stepper__step-two-title">
+              {{ 'planogramas.geografia_estructura_familia' | mTranslate }}
+            </h3>
+          </div>
+
+          <div class="col-12 col-md-5">
+            <m-form-field class="" [label]="'planogramas.menu_estructura' | mTranslate">
+              <m-select
+                class="m-selcet-custom"
+                [options]="structuresList"
+                [multiple]="true"
+                [disabled]="disabledEdition"
+                [valueKey]="'codigoEstructura'"
+                [labelKey]="'descripcionEstructura'"
+                [search]="false"
+                [(ngModel)]="structurs"
+                [placeholder]="'planogramas.placeholder_estructura' | mTranslate"
+                (ngModelChange)="selectEstructuras($event)">
+              </m-select>
+            </m-form-field>
+          </div>
+          <div class="col-12 col-md-7">
+            <m-form-field class="" [label]="'planogramas.menu_familias' | mTranslate">
+              <m-select
+                [options]="familiesList"
+                [multiple]="true"
+                [valueKey]="'clave'"
+                [disabled]="disabledEdition"
+                [labelKey]="'descripcionFamilia'"
+                [search]="true"
+                [(ngModel)]="familiesCode"
+                [placeholder]="'planogramas.placeholder_familias' | mTranslate"
+                (ngModelChange)="selectFamilias($event)">
+              </m-select>
+            </m-form-field>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-5 offset-md-1">
+        <div class="row">
+          <div class="col-12">
+            <h3 class="new-planogram-stepper__step-two-title">
+              {{ 'planogramas.geografia_tipo_de_planograma' | mTranslate }}
+            </h3>
+          </div>
+
+          <div class="new-planogram-stepper__step-two-conversion col-12">
+            <m-form-field *ngIf="!familiesSelectedIsMMFF" class="" [label]="'planogramas.menu_types' | mTranslate">
+              <m-select
+                [options]="planogramConversionTypesList"
+                [valueKey]="'codigo'"
+                [labelKey]="'descripcion'"
+                [disabled]="disabledEdition"
+                [search]="false"
+                [multiple]="false"
+                [(ngModel)]="planogramConversionType"
+                [placeholder]="'planogramas.placeholder_types' | mTranslate"
+                (ngModelChange)="selectPlanogramConversionType($event)">
+              </m-select>
+            </m-form-field>
+            <m-switch class="" [(ngModel)]="typeEightStore" (valueChange)="updateTypeEightStore($event)"
+              >Planograma 8*
+            </m-switch>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-12">
+    <div class="row">
+      <div class="col-12">
+        <h3 class="new-planogram-stepper__step-two-title new-planogram-stepper__step-two-title--second">
+          {{ 'planogramas.geografia_incluidas_excluidas' | mTranslate }}
+        </h3>
+      </div>
+      <div class="col-12">
+        <div class="row">
+          <div class="col-6">
+            <div class="box-title">
+              <h4 class="box-title__h">{{ 'planogramas.geografia_incluidas' | mTranslate }}</h4>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="box-title">
+              <h4 class="box-title__h">{{ 'planogramas.geografia_excluidas' | mTranslate }}</h4>
+            </div>
+          </div>
+        </div>
+        <div class="row" *ngFor="let geographyRule of geographicRules; let i = index; trackBy: trackByFn">
+          <div class="col-12">
+            <div class="row">
+              <div class="col-6 ui-border-bottom box-title__container">
+                <div class="new-planogram-stepper__tag-list">
+                  <button class="new-planogram-stepper__delete-tags" (click)="deleteRule(i)">
+                    <m-icon iconName="removeBoldSvg"></m-icon>
+                  </button>
+                  <div class="new-planogram-stepper__tag-list-type" *ngIf="geographyRule.tiposAmbitosInclusion.length">
+                    <app-chips-box
+                      [inclusionScopeType]="geographyRule.tiposAmbitosInclusion[0]"
+                      [hasExclusion]="geographyRule.tiposAmbitosExclusion?.length"
+                      [ruleType]="'I'"
+                      (editRule)="editRule($event, geographicRules, templateAddGeographies, i, 0)"
+                      (deleteTag)="deleteTag($event, i, 0)">
+                    </app-chips-box>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 ui-border-bottom box-title__container">
+                <div class="new-planogram-stepper__tag-list">
+                  <div
+                    class="new-planogram-stepper__tag-list-type"
+                    *ngFor="
+                      let tipoAmbitoExclusiones of geographyRule.tiposAmbitosExclusion;
+                      let iex = index;
+                      trackBy: trackByFn
+                    ">
+                    <app-chips-box
+                      [exclusionScopeType]="tipoAmbitoExclusiones"
+                      [ruleType]="'E'"
+                      (editRule)="editRule($event, geographicRules, templateAddGeographies, i, iex)"
+                      (deleteTag)="deleteTag($event, i, iex)"></app-chips-box>
+                  </div>
+                </div>
+                <button
+                  class="new-planogram-stepper__add-tags"
+                  [disabled]="
+                    (isPT && geographyRule.tiposAmbitosInclusion.length === 7) ||
+                    (!isPT && geographyRule.tiposAmbitosExclusion?.length === 4)
+                  "
+                  (click)="addNewExclusion(geographicRules, templateAddGeographies, i)">
+                  <m-icon iconName="addBoldSvg"></m-icon> {{ 'planogramas.geografia_anadir_exclusion' | mTranslate }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-6">
+            <div class="new-planogram-stepper__step-two-geography">
+              <button (click)="addGeography(templateAddGeographies)" [disabled]="disbaleBtn">
+                <m-icon iconName="addCircleBoldSvg"></m-icon>
+                {{ 'planogramas.geografia_anadir_geografia' | mTranslate }}
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <div class="summary-text">
+              <m-form-field [label]="'planogramas.menu_resumen' | mTranslate">
+                <textarea
+                  m-input
+                  [placeholder]="'planogramas.placeholder_resumen' | mTranslate"
+                  [(ngModel)]="geographicRuleSummary"
+                  (ngModelChange)="geographicRuleSummaryEdit($event)"></textarea>
+              </m-form-field>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #templateAddGeographies let-ref="dialogRef">
+  <m-dialog-card [dialogRef]="ref" [dialogTitle]="dialogTitle | mTranslate" [subtitle]="subtitle | mTranslate">
+    <m-dialog-card-close-icon>
+      <m-icon iconName="removeBoldSvg"></m-icon>
+    </m-dialog-card-close-icon>
+    <app-geography-selection-modal
+      [(inclusionSelected)]="inclusionSelected"
+      [geographyRuleSelected]="modalGeographicLimitData"
+      [geographyRules]="geographicRules"
+      [inclusionEditable]="inclusionEditable"
+      [action]="action"
+      [ruleIndex]="idxRule"
+      [exclusionIndex]="idxExc"
+      (closeModal)="ref.close($event)">
+    </app-geography-selection-modal>
+  </m-dialog-card>
+</ng-template>

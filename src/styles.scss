@@ -1,0 +1,179 @@
+@import '~@mercadona/styles/sass/mixins';
+@import 'scss/theme/all';
+@import 'scss/base/all';
+@import 'scss/components/all';
+@import 'scss/theme/_base-small';
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background-color: var(--field02);
+
+  @media (max-height: 739px) {
+    font-size: 12px;
+  }
+  @include screen-xs {
+    font-size: 12px;
+
+    th,
+    td {
+      padding: 4px !important;
+    }
+
+    .m-tab-label {
+      .m-tab-label-content {
+        padding: 8px 12px !important;
+      }
+    }
+  }
+  @include screen-md {
+    font-size: 12px;
+    th,
+    td {
+      padding: 4px !important;
+    }
+
+    .m-tab-label {
+      .m-tab-label-content {
+        padding: 8px 12px !important;
+      }
+    }
+  }
+  @include screen-lg {
+    font-size: 12px;
+    th,
+    td {
+      padding: 4px !important;
+    }
+
+    .m-tab-label {
+      .m-tab-label-content {
+        padding: 8px 12px !important;
+      }
+    }
+  }
+  @include screen-xl {
+    font-size: 12px;
+
+    th,
+    td {
+      padding: 4px !important;
+    }
+
+    .m-tab-label {
+      .m-tab-label-content {
+        padding: 8px 12px !important;
+      }
+    }
+  }
+}
+
+.m-tab-body-wrapper {
+  height: 100%;
+  margin-top: 9px;
+  padding: 0 11px;
+
+  .m-tab-body-content {
+    overflow: hidden !important;
+  }
+}
+
+// .cdk-drop-list-dragging {
+//   background: #f1f6f3;
+// }
+
+// .cdk-drop-list.drop-container-elements.cdk-drop-list-dragging {
+//   height: 100% !important;
+//   padding: 40px;
+//   background-color: orange !important;
+// }
+
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: 4px;
+  // box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
+}
+
+cdk-virtual-scroll-viewport {
+  height: 100%;
+  min-height: 24vh; //37
+  @media (max-height: 739px) {
+    min-height: 26.5vh !important;
+  }
+  @include screen-xs {
+    min-height: 31vh !important;
+  }
+  @include screen-md {
+    min-height: 31vh !important;
+  }
+  @include screen-lg {
+    min-height: 31vh !important;
+  }
+  @include screen-xl {
+    min-height: 31vh !important;
+  }
+
+  &.reset {
+    .cdk-virtual-scroll-content-wrapper {
+      transform: translateY(0px) !important;
+    }
+  }
+  .cdk-virtual-scroll-spacer {
+    height: 0 !important;
+  }
+}
+
+.m-dialog-container {
+  padding: 0 !important;
+}
+
+// TODO: Ordenar
+app-drag-drop.dd-container-elements {
+  width: 100%;
+  align-items: center;
+}
+
+.base-container--completo-medio-o-cuarto-pale {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0px 0px;
+  grid-template-areas: '.';
+}
+
+.base-container--dos-medio-pale {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0px 0px;
+  grid-template-areas: '. .';
+}
+
+.base-container--cuarto-pale-medio-pale {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0px 0px;
+  grid-template-areas: '. .';
+}
+
+.base-container--medio-pale-cuarto-pale {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0px 0px;
+  grid-template-areas: '. .';
+}
+
+.base-container--tres-cuarto-pale {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0px 0px;
+  grid-template-areas: '. . .';
+}
+
+.btn-logout {
+  position: absolute;
+  top: 15px;
+  right: 180px;
+  z-index: 110;
+  cursor: pointer;
+  display: none;
+}

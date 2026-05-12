@@ -1,0 +1,343 @@
+// ============================================================================
+//
+//    STEPPER
+//
+// ============================================================================
+
+.new-planogram-stepper {
+  background-color: var(--ui04);
+  // padding: 32px 16px 130px;
+  // margin: 32px 0;
+  // min-height: calc(100vh - 70px);
+
+  &__title {
+    text-align: center;
+    color: var(--text02);
+    @include font-heading05-semibold;
+  }
+
+  &__step-title {
+    color: var(--text02);
+    margin-top: -16px;
+  }
+
+  &__type {
+    display: flex;
+    justify-content: center;
+
+    img {
+      max-width: 148px;
+      margin-bottom: 16px;
+    }
+  }
+
+  &__type-btn {
+    background-color: transparent;
+    border: 0;
+  }
+
+  &__type-box {
+    width: 440px;
+    padding: 42px;
+    margin: 42px 8px;
+    border-radius: 4px;
+    background-color: var(--ui05);
+    box-shadow: var(--lightShadow01);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    &:hover,
+    &.selected {
+      background-color: #e9f2ff;
+    }
+  }
+
+  &__type-title {
+    color: var(--text02);
+    @include font-heading05-semibold;
+    margin: 32px 0 8px 0;
+  }
+
+  &__type-description {
+    min-height: 45px;
+    text-align: center;
+    @include font-body02-regular;
+  }
+
+  // paso 2
+
+  &__step-two {
+    position: relative;
+    .container-map {
+      height: 70vh !important;
+    }
+  }
+
+  &__step-two-title {
+    @include font-heading06-semibold;
+    color: #707070;
+    font-size: 20px;
+    padding-bottom: 8px;
+    margin: 42px 0 28px 0;
+    border-bottom: 1px solid var(--activeUi);
+
+    &--no-border {
+      border: 0;
+    }
+
+    &--second {
+      margin: 12px 0 16px 0;
+    }
+  }
+
+  &__step-two-conversion {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    m-form-field {
+      min-width: 280px;
+      margin-right: 42px;
+    }
+  }
+
+  &__step-two-geography {
+    button {
+      color: var(--interactive01);
+      padding: 8px 0;
+      cursor: pointer;
+      &:disabled {
+        color: var(--text03);
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  // estilos a aplicar al componente link para pintar las etiquetas
+
+  &__tag-list {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-content: flex-start;
+    min-height: 32px;
+    margin-bottom: 20px;
+    text-align: left;
+
+    a {
+      &:hover span {
+        text-decoration: none !important;
+        border: 0 !important;
+      }
+    }
+
+    m-chip {
+      flex-direction: row-reverse;
+    }
+  }
+
+  &__tag-list-type {
+    width: 95%;
+    max-height: 280px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    // margin-bottom: 28px;
+  }
+
+  &__tag-list-exclusion {
+    margin-right: 16px;
+    margin-top: 2px;
+    @media screen and (min-width: $xLargeScreen) {
+      margin-top: 0px;
+    }
+    m-icon {
+      width: 16px;
+      svg {
+        fill: var(--destructive01) !important;
+      }
+    }
+  }
+
+  &__tag-list-exclusion-detail {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  &__tag-list-exclusion-detail-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center !important;
+    white-space: nowrap;
+    font-weight: 400;
+    margin-right: 24px;
+    margin-bottom: 12px;
+
+    &:hover span {
+      text-decoration: none !important;
+      border: 0 !important;
+    }
+
+    m-icon {
+      width: 10px !important;
+      height: 10px !important;
+      display: flex;
+    }
+  }
+
+  &__delete-tags {
+    width: 4%;
+    display: flex;
+    align-items: flex-start;
+    background-color: transparent;
+    border: 0;
+    margin-top: 2px;
+    cursor: pointer;
+
+    margin-right: 4px;
+    margin-left: -22px;
+
+    @media screen and (min-width: $xLargeScreen) {
+      margin-top: 3px;
+      margin-right: 20px;
+      margin-left: -64px;
+    }
+    svg {
+      fill: var(--icon01) !important;
+    }
+  }
+
+  &__add-tags {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    align-self: flex-end;
+    padding: 8px 0;
+    background-color: transparent;
+    border: 0;
+    color: var(--interactive01);
+    cursor: pointer;
+
+    m-icon {
+      padding-right: 24px;
+    }
+  }
+
+  &__step-two-buttons {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #fff;
+    padding: 24px;
+    margin-top: 42px;
+    display: flex;
+    justify-content: flex-end;
+
+    button {
+      min-width: 140px;
+      text-align: center;
+      justify-content: center;
+      display: flex;
+      &:first-child {
+        margin-right: 28px;
+      }
+    }
+  }
+
+  &__map-legend {
+    background-color: #fff;
+    padding: 24px;
+    margin-top: 8px;
+    p {
+      font-size: 12px;
+      color: var(--text01);
+      margin-bottom: 8px;
+    }
+  }
+}
+
+.new-planogram-step-one__back-btn {
+  background-color: var(--ui04);
+  display: flex;
+  justify-content: flex-end;
+  padding: 16px 16px 0 16px;
+  height: 42px;
+}
+
+.new-planogram-geographies {
+  .m-select-global-checkbox-container {
+    display: none !important;
+  }
+  // Este css fuerza que el marcar todos en el segundo combo sí se muestre
+  // .m-select-search-container ~ div .m-select-global-checkbox-container {
+  //   display: block !important;
+  // }
+}
+
+.new-planogram {
+  .m-dialog-container {
+    padding: 0 !important;
+  }
+}
+
+body > app-root > app-new-planogram-stepper > m-stepper > div > m-stepper-actions > div {
+  display: none !important;
+}
+
+app-new-planogram-geographies {
+  max-width: 1542px;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 120px;
+}
+
+// Paginador
+
+.pagination {
+  display: flex;
+  margin-top: 18px;
+  &__item-box {
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid var(--activeUi);
+
+    @include font-body01-semibold;
+    text-align: center;
+    color: var(--text02);
+
+    &--current {
+      background-color: var(--activeUi);
+    }
+  }
+}
+
+// Filtros en seleccion de trajes
+
+.suits-filter {
+  &__field {
+    width: 100%;
+    max-width: 282px;
+    margin-top: 24px;
+    margin-right: 24px;
+  }
+}
+
+.summary-text {
+  background-color: var(--field01);
+  padding: 16px;
+  margin-top: 24px;
+  textarea {
+    min-height: 90px !important;
+    font-size: 12px !important;
+  }
+}
+
+.planogram-table__title-suits {
+  margin-top: -16px;
+}

@@ -1,0 +1,40 @@
+<m-chip
+  [class]="isTableView ? 'm-chip--custom' : ''"
+  [size]="isTableView ? 'small' : 'normal'"
+  chipType="outline"
+  *ngIf="state === publicationStatusEnum.DRAFT"
+  color="base">
+  Borrador
+</m-chip>
+<m-chip
+  [class]="isTableView ? 'm-chip--custom' : ''"
+  [size]="isTableView ? 'small' : 'normal'"
+  chipType="outline"
+  *ngIf="state === publicationStatusEnum.PUBLISHED"
+  color="main">
+  Publicado
+</m-chip>
+<m-chip
+  [class]="isTableView ? 'm-chip--custom' : ''"
+  [size]="isTableView ? 'small' : 'normal'"
+  chipType="outline"
+  *ngIf="state === publicationStatusEnum.PUBLISHED_CHANGE"
+  color="warning">
+  Cambios sin publicar
+</m-chip>
+<m-chip
+  [class]="isTableView ? 'm-chip--custom' : ''"
+  [size]="isTableView ? 'small' : 'normal'"
+  chipType="outline"
+  *ngIf="state === publicationStatusEnum.HISTORICAL"
+  color="base">
+  Histórico
+</m-chip>
+<m-chip
+  [class]="isTableView ? 'm-chip--custom' : ''"
+  [size]="isTableView ? 'small' : 'normal'"
+  chipType="outline"
+  *ngIf="state === publicationStatusEnum.HISTORICAL_CHANGE"
+  color="base">
+  Histórico con cambios
+</m-chip>

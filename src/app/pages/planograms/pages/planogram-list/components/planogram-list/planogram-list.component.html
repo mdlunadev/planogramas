@@ -1,0 +1,37 @@
+<app-planogram-menu [modulesLits]="modulesLits" [role]="(role$ | async)!"> </app-planogram-menu>
+<div class="container-fluid planogram-list">
+  <div class="col-12 planograma" *ngIf="datasource.length">
+    <app-planogram-shelving
+      (dialagoContextMenuAction)="openDialagoAction($event)"
+      (dialogVersiones)="openDialogVersiones($event, modalVersion)"
+      [hidden]="showStructure !== showStructureList.SHELVING"
+      [planograms]="datasource">
+    </app-planogram-shelving>
+    <app-planogram-table
+      (dialagoContextMenuAction)="openDialagoAction($event)"
+      (dialogVersiones)="openDialogVersiones($event, modalVersion)"
+      [hidden]="showStructure !== showStructureList.TABLE"
+      [planograms]="datasource">
+    </app-planogram-table>
+  </div>
+  <div class="col-12 planograma-no-results" *ngIf="!datasource.length">
+    <img class="planograma-no-results__image" src="./assets/img/home-not-data.png" role="presentation" alt="" />
+    <p class="planograma-no-results__msg">
+      {{ 'planogramas.litsa_sin_resultados' | mTranslate }}
+    </p>
+  </div>
+</div>
+<ng-template #modalVersion let-ref="dialogRef">
+  <m-dialog-card
+    [dialogRef]="ref"
+    dialogTitle="Otras versiones - {{ familiesSelected | formatPlanogramName: 'estructura' }}"
+    subtitle="Selecciona la versión que quieras consultar, eliminar o restaurar">
+    <m-dialog-card-close-icon>
+      <m-icon iconName="removeBoldSvg"></m-icon>
+    </m-dialog-card-close-icon>
+    <app-planogram-version-modal
+      [families]="familiesSelected | formatPlanogramName: 'familia'"
+      [planogramId]="codPlanograma">
+    </app-planogram-version-modal>
+  </m-dialog-card>
+</ng-template>

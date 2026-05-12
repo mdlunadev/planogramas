@@ -1,0 +1,12 @@
+# Build
+/dist
+
+# API autogenerada
+/src/app/api
+
+# VS Code plugins
+/.history
+
+# Tools
+/documentation
+/coverage

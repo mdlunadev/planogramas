@@ -1,0 +1,258 @@
+// ============================================================================
+//
+//    CUSTOM GENERAL STYLES
+//
+// ============================================================================
+// grid breakpoints
+
+$planogram-grid-breakpoints: (
+  // Mobile en portrait o landscape.
+  xs: 0,
+  // Tablet en portrait.
+  sm: 48em,
+  // Tablets en landscape como iPad Pro en portrait.
+  md: 64em,
+  // iPad Pro en landscape y todos los portátiles pequeños.
+  lg: 81em,
+  // Todos los desktop y pantallas grandes.
+  xl: 119em,
+  // Televisiones 4K
+  xxl: 227.5em
+);
+
+$container-max-widths: (
+  sm: 45em,
+  md: 61em,
+  lg: 82em,
+  xl: 117em,
+  xxl: 224.5em
+);
+
+$smallScreen: map-get($planogram-grid-breakpoints, sm);
+$mediumScreen: map-get($planogram-grid-breakpoints, md);
+$largeScreen: map-get($planogram-grid-breakpoints, lg);
+$xLargeScreen: map-get($planogram-grid-breakpoints, xl);
+$xxLargeScreen: map-get($planogram-grid-breakpoints, xxl);
+
+$smallMaxWidth: map-get($container-max-widths, sm);
+$mediumMaxWidth: map-get($container-max-widths, md);
+$largeMaxWidth: map-get($container-max-widths, lg);
+$xLargeMaxWidth: map-get($container-max-widths, xl);
+$xxLargeMaxWidth: map-get($container-max-widths, xxl);
+
+// RESET
+
+a {
+  text-decoration: none;
+}
+
+button {
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+p {
+  margin-block-start: 0px;
+  margin-block-end: 0px;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+}
+
+// UTILIDADES
+
+.no-padding {
+  padding: 0 !important;
+}
+
+.no-padding-left {
+  padding-left: 8px !important;
+}
+
+.no-padding-right {
+  padding-right: 0 !important;
+}
+
+.box-title {
+  background-color: var(--field01);
+  padding: 10px 24px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+
+  &__container {
+    margin: 0 -16px 16px 0px;
+    padding-right: 32px;
+
+    &:first-child {
+      margin: 0 -16px 16px 16px;
+    }
+  }
+  &__h {
+    @include font-body02-regular;
+    font-size: 1rem;
+    margin: 0;
+  }
+}
+
+.ui-border-top {
+  border-top: 1px solid var(--activeUi);
+}
+
+.ui-border-bottom {
+  border-bottom: 1px solid var(--activeUi);
+}
+
+.ui-border-top-bottom {
+  border-top: 1px solid var(--activeUi);
+  border-bottom: 1px solid var(--activeUi);
+}
+
+// RESET COMPONENTES MERCADONA
+
+.m-chip--custom {
+  background-color: var(--field01) !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  text-align: center;
+  margin: 0 auto;
+  padding: 0 4px !important;
+  // width: 100%;
+  height: auto !important;
+
+  @media screen and (max-width: $xLargeScreen) {
+    font-size: 8px !important;
+    border: 1px solid var(--interactive02) !important;
+  }
+}
+
+.icon-success {
+  svg {
+    fill: var(--interactive01) !important;
+  }
+}
+
+.icon-warning {
+  svg {
+    fill: var(--destructive01) !important;
+  }
+}
+
+// app-planogram {
+//   overflow: hidden;
+// }
+
+app-planogram-menu {
+  background-color: var(--field01);
+  position: fixed;
+  top: 0px;
+  right: 0;
+  left: 0;
+  z-index: 101;
+}
+
+app-work-filter {
+  background-color: var(--field01);
+  position: fixed;
+  top: 0px;
+  right: 0;
+  left: 0;
+  z-index: 101;
+}
+
+app-planograms-header {
+  position: fixed;
+  top: 84px;
+  right: 0;
+  left: 0;
+  z-index: 5;
+}
+
+app-new-planogram-stepper {
+  display: block;
+  height: calc(100vh - 53px);
+}
+
+app-new-planogram {
+  display: block;
+  background-color: var(--ui05);
+  padding: 0 4px;
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+
+  @media screen and (min-width: $xLargeScreen) {
+    padding: 8px 32px;
+  }
+
+  .container-fluid,
+  .row,
+  .new-planogram__shelves-list-tabs,
+  .new-planogram__shelves-list,
+  .m-tab-group-base,
+  .m-tab-body-wrapper {
+    height: 100%;
+  }
+}
+
+// .new-planogram__modules-height-controler {
+//   height: auto;
+//   min-height: calc(100vh - 146px);
+// }
+
+.new-planogram__modules {
+  // height: 100%;
+}
+
+app-drag-drop {
+  width: 100%;
+  height: 100%;
+}
+
+.drop-container-modules {
+  padding: 0 10px 0 0;
+  // min-height: calc(100vh - 120px);
+  width: 100%;
+  display: flex;
+
+  // @media screen and (min-width: 1366px) {
+  //   min-height: calc(100vh - 122px);
+  // }
+
+  // @media screen and (min-width: 1530px) {
+  //   min-height: calc(100vh - 186px);
+  // }
+
+  // @media screen and (min-width: $xLargeScreen) {
+  //   min-height: calc(100vh - 156px);
+  // }
+  &.cdk-drop-list-dragging {
+    background-color: #eeeeee;
+  }
+}
+
+app-new-planogram-suits {
+  display: block;
+  margin-bottom: 120px;
+}
+
+.planogram-section {
+  // height: calc(100vh - 230px);
+  // overflow-y: auto;
+  // padding-bottom: 16px;
+}
+
+app-new-study {
+  // display: block;
+  // min-height: calc(100vh - 72px);
+  //padding: 16px;
+}
+
+.font-body03-regular {
+  @include font-body03-regular;
+}
+
+.font-caption-regular {
+  @include font-caption-regular;
+}

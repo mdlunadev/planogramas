@@ -1,0 +1,540 @@
+<!-- eslint-disable @angular-eslint/template/no-call-expression -->
+<div *ngIf="showError">
+  <div class="d-flex flex-column justify-content-center align-content-center align-items-center" style="height: 500px">
+    <p>{{ 'planogramas.pagina_error_mensaje' | mTranslate }}</p>
+    <div class="p-3">
+      <button m-button (click)="goToList()" buttonType="outline" color="main">
+        {{ 'planogramas.pagina_error_btn' | mTranslate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="showCratePlanogram && !showError" class="container-fluid">
+  <app-new-planogram-menu
+    [planogramSelected]="planogram"
+    [disabledSave]="disabledSave"
+    (planogramSave)="updatdePlangraSave($event)"
+    (goToList)="goToList()">
+  </app-new-planogram-menu>
+
+  <div class="row">
+    <div class="new-planogram__shelves-list-container col-sm-3">
+      <div class="new-planogram__shelves-list">
+        <div class="new-planogram__shelves-list-tabs">
+          <m-tab-group
+            color="base"
+            position="center"
+            borderless="borderless"
+            [selectedIndex]="selectedTabIndex"
+            (selectedIndexChange)="selectedTabIndexChange($event)">
+            <m-tab [label]="'planogramas.nuevo_pl_tab_mobiliario' | mTranslate">
+              <div class="new-planogram__shelves-list-content">
+                <app-new-planogram-shelveslist
+                  [modulos]="planogram.modulos"
+                  [hasMmFfModule]="hasMmFfModule"
+                  [hasDoorModule]="hasDoorModule"
+                  [hasIslandModule]="hasIslandModule"
+                  [publicationStatus]="planogram.estado"></app-new-planogram-shelveslist>
+              </div>
+            </m-tab>
+
+            <m-tab [label]="'planogramas.nuevo_pl_tab_tornillo' | mTranslate">
+              <div class="new-planogram__shelves-list-content">
+                <app-new-planogram-productslist
+                  [codPlanogram]="planogram.codigo"
+                  [familiesList]="familiesList"
+                  [hasIslandModule]="hasIslandModule"
+                  [tornillosPl]="tronillosPl"
+                  (loadProductList)="loadProductList = $event">
+                </app-new-planogram-productslist>
+              </div>
+            </m-tab>
+          </m-tab-group>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-9 new-planogram__modules-container">
+      <app-new-planogram-header
+        [structursName]="structursName"
+        [conversionName]="conversionName"
+        [typeEightStore]="typeEightStore"
+        [familiesName]="familiesName"
+        [planogramConversionType]="planogramConversionType"
+        [publicationStatus]="publicationStatus"
+        [geographicRuleName]="geographicRuleName"
+        (goToAddInfo)="goToAddInfo()"></app-new-planogram-header>
+
+      <div class="new-planogram-comment">
+        <app-drag-drop
+          id="planogram-comment"
+          cdkDropListClass="drop-planogram-comment"
+          cdkDragClass="drop-planogram-comment__items"
+          [data]="planogram.comentarios"
+          (dropEvent)="dropPalnogramComment($event)">
+          <ng-template let-comment>
+            <input type="text" maxlength="160" [(ngModel)]="comment.comentario" />
+          </ng-template>
+        </app-drag-drop>
+      </div>
+
+      <!-- CDKDROPLIST MODULOS -->
+      <!-- (scroll)="checkSliderItemsInView()" -->
+      <div class="new-planogram__modules" #main id="main">
+        <app-drag-drop
+          cdkScrollable
+          #dragDrop
+          id="racks-list"
+          cdkDropListClass="drop-container-modules"
+          cdkDragClass="drop-container-modules__items"
+          [cdkDragBoundary]="true"
+          [hasIsla]="hasIslandModule"
+          [data]="planogram.modulos"
+          [isRack]="true"
+          (dropEvent)="dropRacks($event)"
+          [cdkDragDisabled]="planogram.modulos.length === 1 || !isEditMode"
+          lockAxis="x"
+          [previewConfig]="{ active: true, elementPreview: 'racks-item' }">
+          <ng-template let-modulo let-idxModulo="index">
+            <ng-container *ngIf="modulo.tipo.codigo !== rackTypeEnum.ISLA; else moduloIsla">
+              <!-- MODULE HEADER -->
+              <app-module-header
+                id="{{ modulo.codigo }}"
+                class="drop-container-modules__items-header"
+                [modulo]="modulo"
+                [publicationStatus]="publicationStatus.codigo"
+                [idxModulo]="idxModulo"
+                [isEditMode]="isEditMode"
+                (deleteModulo)="deleteModulo(idxModulo)"
+                (doubleModulo)="doubleModulo(idxModulo)"
+                (color)="colorPickerComponent.showPanel()">
+                <ng-container colorPickerContent>
+                  <m-colorpicker
+                    #colorPickerComponent
+                    (valueChange)="setModuleColor($event, idxModulo)"></m-colorpicker>
+                </ng-container>
+              </app-module-header>
+              <!-- MODULE BODY -->
+              <div
+                [class]="
+                  modulo.agujeros.length && modulo.agujeros.length < 6
+                    ? 'shelves-container shelves-container--' + modulo.agujeros.length
+                    : 'shelves-container'
+                ">
+                <!-- MODULE CONFIGURATION -->
+                <div class="drop-container-baldas__module-configuration-container">
+                  <app-module-configuration
+                    [class]="modulo.agujeros.length ? 'drop-container-baldas__item-header' : 'd-none'"
+                    [modulo]="modulo"
+                    [isEditMode]="isEditMode"
+                    (addLibres)="addLibres(idxModulo)"
+                    (showCentimeter)="showCentimeter(idxModulo, $event)"
+                    (deleteLibre)="deleteLibre(idxModulo)">
+                  </app-module-configuration>
+                </div>
+
+                <!-- CDKDROPLIST SUPPORTS -->
+
+                <!-- CDKDROPLIST SUPPORTS -->
+                <app-drag-drop
+                  id="support-list-{{ idxModulo }}"
+                  cdkDropListClass="drop-container-baldas"
+                  cdkDragClass="drop-container-baldas__items"
+                  orientation="vertical"
+                  [data]="modulo.agujeros"
+                  (dropEvent)="dropSupports($event, idxModulo)"
+                  [cdkDragDisabled]="!isEditMode"
+                  [isSupport]="true"
+                  [previewConfig]="{ active: true, elementPreview: 'support-item' }">
+                  <app-placeholder
+                    class="cdk-drag-placeholder placeholder-default-support-list"
+                    [title]="'planogramas.nuevo_pl_modulos_placeholder_title' | mTranslate"
+                    [text]="'planogramas.nuevo_pl_modulos_placeholder_text' | mTranslate"
+                    image="./assets/img/empty-module.png"
+                    [hidden]="modulo.agujeros.length">
+                  </app-placeholder>
+
+                  <ng-template let-support let-idxSupport="index">
+                    <!-- Barra de soporte que contiene la descripcion, btn para eliminar y el contenedor de comentario-->
+                    <app-support-header
+                      #supportInd
+                      [support]="support"
+                      [isEditMode]="isEditMode"
+                      [idxModulo]="idxModulo"
+                      [idxSupport]="idxSupport"
+                      (deleteSupport)="deleteSupport(idxModulo, idxSupport)">
+                      <ng-container colorPickerContent>
+                        <m-colorpicker
+                          #suppCPicker
+                          [ngClass]="queryClassSuppCPickers"
+                          [(value)]="support.colorBalda"
+                          (valueChange)="
+                            setIndividualSupportColor($event, supportInd, idxSupport, idxModulo)
+                          "></m-colorpicker>
+                      </ng-container>
+                    </app-support-header>
+
+                    <!-- CDKDROPLIST POSITIONS -->
+                    <!-- class drop-container-positions__items -->
+                    <div id="positions-container-{{ idxModulo }}-{{ idxSupport }}" class="drop-container-positions">
+                      <ng-container
+                        *ngFor="
+                          let posicion of support.posiciones;
+                          let idxPosition = index;
+                          trackBy: trackByFnPosiciones
+                        ">
+                        <div
+                          [class]="
+                            !support.esBase && posicion.elementos.length === 0
+                              ? 'drop-container-positions__items support-empty'
+                              : 'drop-container-positions__items'
+                          ">
+                          <app-drag-drop
+                            id="elements-list-{{ idxModulo }}-{{ idxSupport }}-{{ idxPosition }}"
+                            class="dd-container-elements"
+                            [data]="posicion.elementos"
+                            cdkDropListClass="drop-container-elements"
+                            cdkDragClass="drop-container-elements__items"
+                            (dropEvent)="dropElementos($event, idxModulo, idxSupport, idxPosition)"
+                            [previewConfig]="{ active: true, elementPreview: 'element-item' }">
+                            <ng-template let-elemento let-idxElemento="index">
+                              <!-- Elementos ¿que se puede hacer con el elemento? -->
+                              <app-product-item
+                                *ngIf="elemento.tornillo && loadProductList"
+                                [esFuerza]="support.esFuerza"
+                                id="tornillo"
+                                [style]="isEditMode ? 'display:none' : 'display:flex'"
+                                [indices]="[idxModulo, idxSupport, idxPosition]"
+                                [product]="elemento.tornillo"
+                                (deleteProduct)="deleteProduct($event, idxModulo, idxSupport, idxPosition, idxElemento)"
+                                (duplicateProduct)="
+                                  duplicateProduct($event, idxModulo, idxSupport, idxPosition, idxElemento)
+                                "
+                                (dropEventProduct)="
+                                  dropGroupItems($event, idxModulo, idxSupport, idxPosition, idxElemento)
+                                ">
+                                <!-- (mouseenter)="setImage(elemento.tornillo)" -->
+                              </app-product-item>
+
+                              <app-comments
+                                *ngIf="elemento.comentarios && loadProductList"
+                                [esFuerza]="support.esFuerza"
+                                [style]="isEditMode ? 'display:none' : 'display:flex'"
+                                [comentario]="elemento.comentarios"
+                                (deleteComment)="deleteComment(idxModulo, idxSupport, idxPosition, idxElemento)"
+                                (dropEventComment)="
+                                  dropGroupItems($event, idxModulo, idxSupport, idxPosition, idxElemento)
+                                ">
+                              </app-comments>
+
+                              <app-drag-drop
+                                *ngIf="elemento.grupoTornillos && loadProductList"
+                                [style]="isEditMode ? 'display:none' : 'display:flex'"
+                                id="altura-list-{{ idxModulo }}-{{ idxSupport }}-{{ idxPosition }}-{{ idxElemento }}"
+                                [data]="elemento.grupoTornillos.alturas"
+                                cdkDropListClass="drop-container-height"
+                                cdkDragClass="drop-container-height__items"
+                                (dropEvent)="dropGroup($event, idxModulo, idxSupport, idxPosition, idxElemento)">
+                                <ng-template let-altura let-idxAltura="index">
+                                  <div class="drop-container-elements__items-height-container">
+                                    <!-- Altura  -->
+                                    <!-- {{ altura.codigo }} -->
+
+                                    <app-drag-drop
+                                      *ngIf="altura.posiciones"
+                                      id="position-groups-list-{{ idxModulo }}-{{ idxSupport }}-{{ idxPosition }}-{{
+                                        idxElemento
+                                      }}-{{ idxAltura }}"
+                                      [data]="altura.posiciones"
+                                      (dropEvent)="
+                                        dropGroupPosition(
+                                          $event,
+                                          idxModulo,
+                                          idxSupport,
+                                          idxPosition,
+                                          idxElemento,
+                                          idxAltura
+                                        )
+                                      "
+                                      cdkDropListClass="drop-container-elements__items-height-list"
+                                      cdkDragClass="drop-container-elements__items-height-list-box">
+                                      <ng-template let-alturaPosicion let-idxGroupPosition="index">
+                                        <!-- Posicion  -->
+                                        <!-- {{ alturaPosicion.codigo }} -->
+                                        <div class="drop-container-elements__items-height-position">
+                                          <app-drag-drop
+                                            *ngIf="alturaPosicion.elementos"
+                                            id="element-groups-list-{{ idxModulo }}-{{ idxSupport }}-{{
+                                              idxPosition
+                                            }}-{{ idxElemento }}-{{ idxAltura }}-{{ idxGroupPosition }}"
+                                            [data]="alturaPosicion.elementos"
+                                            cdkDropListClass="drop-container-elements__items-height-position-list"
+                                            cdkDragClass="drop-container-elements__items-height-position-list-box"
+                                            [previewConfig]="{ active: true, elementPreview: 'element-item' }"
+                                            (dropEvent)="
+                                              dropGroupElement(
+                                                $event,
+                                                idxModulo,
+                                                idxSupport,
+                                                idxPosition,
+                                                idxElemento,
+                                                idxAltura,
+                                                idxGroupPosition
+                                              )
+                                            ">
+                                            <ng-template let-posicionElemento let-idxPosicionElemento="index">
+                                              <!-- Elementos -->
+                                              <div class="drop-container-elements__items-elements">
+                                                <app-product-item
+                                                  *ngIf="posicionElemento.tornillo"
+                                                  [indices]="[
+                                                    idxModulo,
+                                                    idxSupport,
+                                                    idxPosition,
+                                                    idxElemento,
+                                                    idxAltura,
+                                                    idxGroupPosition,
+                                                    idxPosicionElemento
+                                                  ]"
+                                                  [product]="posicionElemento.tornillo"
+                                                  [isGroup]="true"
+                                                  (deleteProduct)="
+                                                    deleteProductInGroup(
+                                                      $event,
+                                                      idxModulo,
+                                                      idxSupport,
+                                                      idxPosition,
+                                                      idxElemento,
+                                                      idxAltura,
+                                                      idxGroupPosition,
+                                                      idxPosicionElemento
+                                                    )
+                                                  "
+                                                  (duplicateProduct)="
+                                                    duplicateProductInGroup(
+                                                      $event,
+                                                      idxModulo,
+                                                      idxSupport,
+                                                      idxPosition,
+                                                      idxElemento,
+                                                      idxAltura,
+                                                      idxGroupPosition,
+                                                      idxPosicionElemento
+                                                    )
+                                                  ">
+                                                </app-product-item>
+                                              </div>
+                                              <app-comments
+                                                *ngIf="posicionElemento.comentarios"
+                                                [comentario]="posicionElemento.comentarios"
+                                                [isGroup]="true"
+                                                (deleteComment)="
+                                                  deleteGroupItemComment(
+                                                    idxModulo,
+                                                    idxSupport,
+                                                    idxPosition,
+                                                    idxElemento,
+                                                    idxAltura,
+                                                    idxGroupPosition,
+                                                    idxPosicionElemento
+                                                  )
+                                                ">
+                                              </app-comments>
+                                            </ng-template>
+                                          </app-drag-drop>
+                                        </div>
+                                      </ng-template>
+                                    </app-drag-drop>
+                                  </div>
+                                </ng-template>
+                              </app-drag-drop>
+
+                              <!-- <app-drag-drop
+                                id="e-{{ idxModulo }}-{{ idxSupport }}-{{ idxPosition }}-{{ idxElemento }}"
+                                [data]="posicion.elementos"
+                                [connectedTo]="conectPositions"
+                                cdkDropListClass="drop-container-elements"
+                                cdkDragClass="drop-container-elements__items"
+
+                                (dropEvent)="dropElementos($event)">
+                                <ng-template let-elemento let-idxElemento="index">
+                                  <div style="width: 100px; height: 100px; background: red">Elementos</div>
+                                </ng-template>
+                              </app-drag-drop> -->
+
+                              <!-- <app-product-item
+                                [indices]="[idxModulo, idxSupport, idxPosition]"
+                                [product]="elemento.tornillo"
+                                [connectedToComments]="conectComments"
+                                (deleteProduct)="deleteProduct(idxModulo, idxSupport, idxPosition, idxElemento)">
+                              </app-product-item> -->
+                            </ng-template>
+                          </app-drag-drop>
+                        </div>
+                      </ng-container>
+                    </div>
+                    <!-- SUPPORTS CONFIGURATION -->
+                    <app-support-configuration
+                      styleClass="drop-container-baldas__item-agujeros"
+                      [modulo]="modulo"
+                      [idxSupport]="idxSupport"
+                      [isEditMode]="isEditMode">
+                    </app-support-configuration>
+                  </ng-template>
+                  <div
+                    *ngIf="modulo.agujeros.length && modulo.agujeros[modulo.agujeros.length - 1]?.esFuerza"
+                    class="drop-container-baldas__items support-base-hidden">
+                    <div class="drop-container-positions"></div>
+                    <app-support-configuration
+                      styleClass="drop-container-baldas__item-agujeros drop-container-baldas__item-agujeros--barra-fuerza-base"
+                      [modulo]="modulo"
+                      [idxSupport]="modulo.agujeros.length"
+                      [hasBarraFuerzaBase]="true"
+                      [isEditMode]="isEditMode">
+                    </app-support-configuration>
+                  </div>
+                </app-drag-drop>
+              </div>
+              <!-- MODULE FOOTER -->
+              <app-module-footer
+                *ngIf="modulo"
+                class="drop-container-modules__items-footer"
+                [modulo]="modulo"
+                [idxModulo]="idxModulo"
+                [isEditMode]="isEditMode"
+                (changeBase)="changeBase($event, idxModulo)">
+              </app-module-footer>
+            </ng-container>
+            <ng-template #moduloIsla>
+              <app-new-planogram-island
+                [modulo]="modulo"
+                [idxModulo]="idxModulo"
+                [isEditMode]="isEditMode"
+                [loadProductList]="loadProductList"
+                [publicationStatus]="publicationStatus"
+                (handledWidthState)="handledWidthState()"
+                (deleteModulo)="deleteModulo(idxModulo)"
+                (deleteVerticalSeparator)="deleteSupport($event.idxModulo, $event.idxVerticalSeparator)"
+                (dropElementos)="
+                  dropElementos($event.dropEvent, $event.idxModulo, $event.idxVerticalSeparator, $event.idxPosition)
+                "
+                (doubleModulo)="doubleModulo(idxModulo)"
+                (duplicateProduct)="
+                  duplicateProduct(
+                    $event.tornillo,
+                    $event.idxModulo,
+                    $event.idxVerticalSeparator,
+                    $event.idxPosition,
+                    $event.idxElemento
+                  )
+                "
+                (dropGroupItems)="
+                  dropGroupItems(
+                    $event.dropEvent,
+                    $event.idxModulo,
+                    $event.idxVerticalSeparator,
+                    $event.idxPosition,
+                    $event.idxElemento
+                  )
+                "
+                (deleteProduct)="
+                  deleteProduct(
+                    $event.tornillo,
+                    $event.idxModulo,
+                    $event.idxVerticalSeparator,
+                    $event.idxPosition,
+                    $event.idxElemento
+                  )
+                "
+                (deleteComment)="
+                  deleteComment($event.idxModulo, $event.idxVerticalSeparator, $event.idxPosition, $event.idxElemento)
+                "
+                (dropGroupPosition)="
+                  dropGroupPosition(
+                    $event.dropEvent,
+                    $event.idxModulo,
+                    $event.idxVerticalSeparator,
+                    $event.idxPosition,
+                    $event.idxElement,
+                    $event.idxAltura,
+                    $event.idxGrupoPosicion,
+                    $event.idxGroupElement
+                  )
+                "
+                (dropGroupElement)="
+                  dropGroupElement(
+                    $event.dropEvent,
+                    $event.idxModulo,
+                    $event.idxVerticalSeparator,
+                    $event.idxPosition,
+                    $event.idxElement,
+                    $event.idxAltura,
+                    $event.idxGrupoPosicion
+                  )
+                "
+                (duplicateProductInGroup)="
+                  duplicateProductInGroup(
+                    $event.tornillo,
+                    $event.idxModulo,
+                    $event.idxVerticalSeparator,
+                    $event.idxPosition,
+                    $event.idxElemento,
+                    $event.idxAltura,
+                    $event.idxGrupoPosicion,
+                    $event.idxGroupElement
+                  )
+                "
+                (deleteProductInGroup)="
+                  deleteProductInGroup(
+                    $event.tornillo,
+                    $event.idxModulo,
+                    $event.idxVerticalSeparator,
+                    $event.idxPosition,
+                    $event.idxElemento,
+                    $event.idxAltura,
+                    $event.idxGrupoPosicion,
+                    $event.idxGroupElement
+                  )
+                "
+                (deleteGroupItemComment)="
+                  deleteGroupItemComment(
+                    $event.idxModulo,
+                    $event.idxVerticalSeparator,
+                    $event.idxPosition,
+                    $event.idxElemento,
+                    $event.idxAltura,
+                    $event.idxGrupoPosicion,
+                    $event.idxGroupElement
+                  )
+                "
+                [(planogram)]="planogram">
+              </app-new-planogram-island>
+            </ng-template>
+          </ng-template>
+
+          <app-placeholder
+            class="cdk-drag-placeholder placeholder-default-module"
+            [title]="'planogramas.nuevo_pl_planograma_placeholder_title' | mTranslate"
+            [text]="'planogramas.nuevo_pl_planograma_placeholder_text' | mTranslate"
+            image="./assets/img/empty-panogram.png"
+            *ngIf="!planogram?.modulos?.length">
+          </app-placeholder>
+        </app-drag-drop>
+
+        <div class="new-planogram__modules__footer">
+          <app-rack-paginator
+            [itemInView]="itemInView"
+            (scrollPagination)="scrollToId($event)"
+            [modulosContainer]="planogram.modulos">
+          </app-rack-paginator>
+
+          <div class="new-planogram__modules__preview-btn">
+            <button m-button color="base" size="small" disabled>
+              {{ 'planogramas.nuevo_pl_previsualizar_btn' | mTranslate }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

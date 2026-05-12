@@ -1,0 +1,97 @@
+<m-menu>
+  <div class="custom-menu-item">
+    <m-menu-item selected>{{ 'planogramas.menu_btn_inicio' | mTranslate }}</m-menu-item>
+  </div>
+  <m-menu-item (click)="goToWorkTable()">{{ 'planogramas.menu_btn_mesa_trabajo' | mTranslate }}</m-menu-item>
+</m-menu>
+
+<div class="planograma__header container-fluid">
+  <div class="row">
+    <div class="col-md-6 col-lg-5 planograma__header-filters-container">
+      <div class="planograma__header-filters">
+        <m-form-field [label]="'planogramas.menu_estructura' | mTranslate" *ngIf="role !== planogramRoleEnum.READER">
+          <m-select
+            [options]="structuresList"
+            [multiple]="true"
+            [valueKey]="'codigoEstructura'"
+            [labelKey]="'descripcionEstructura'"
+            [search]="true"
+            [(ngModel)]="structurs"
+            [placeholder]="'planogramas.placeholder_estructura' | mTranslate"
+            (ngModelChange)="selectEstructuras($event)">
+          </m-select>
+        </m-form-field>
+        <m-form-field class="main-form-field" [label]="'planogramas.menu_familias' | mTranslate">
+          <m-select
+            [options]="familiesList"
+            [multiple]="true"
+            [valueKey]="'clave'"
+            labelKey="descripcionFamilia"
+            [search]="true"
+            [(ngModel)]="familiesCode"
+            [placeholder]="'planogramas.placeholder_familias' | mTranslate"
+            (ngModelChange)="selectFamilias($event)">
+          </m-select>
+        </m-form-field>
+        <m-form-field [label]="'planogramas.menu_modulos' | mTranslate" *ngIf="role !== planogramRoleEnum.READER">
+          <m-select
+            [options]="modulesLits"
+            [multiple]="true"
+            [valueKey]="'id'"
+            [labelKey]="'name'"
+            [search]="true"
+            [(ngModel)]="modulos"
+            [placeholder]="'planogramas.placeholder_modulos' | mTranslate"
+            (ngModelChange)="selectModulos($event)">
+          </m-select>
+        </m-form-field>
+      </div>
+    </div>
+    <div *ngIf="role !== planogramRoleEnum.READER" class="col-md-6 col-lg-7 planograma__header-actions-container">
+      <div class="planograma__header-actions">
+        <div class="planograma__header-actions-toggle">
+          <!-- ***** COMPONENTE TOGGLE ****** -->
+          <m-button-toggle-group
+            [(ngModel)]="publicationStatus"
+            (valueChange)="changePublicationStatus($event)"
+            [required]="true">
+            <m-button-toggle [value]="publicationStatusList.PUBLISHED"
+              >{{ 'planogramas.menu_publicado' | mTranslate }}
+            </m-button-toggle>
+            <m-button-toggle [value]="publicationStatusList.DRAFT"
+              >{{ 'planogramas.menu_borrador' | mTranslate }}
+            </m-button-toggle>
+            <m-button-toggle [value]="publicationStatusList.HISTORICAL">{{
+              'planogramas.menu_historicos' | mTranslate
+            }}</m-button-toggle>
+          </m-button-toggle-group>
+        </div>
+        <div class="planograma__header-actions-list-type">
+          <m-button-toggle-group
+            [(ngModel)]="showStructure"
+            (valueChange)="changeShowStructure($event)"
+            [required]="true">
+            <m-button-toggle [value]="showStructureList.SHELVING">
+              <m-icon iconName="layoutModule1Svg" class="icon"></m-icon>
+            </m-button-toggle>
+            <m-button-toggle [value]="showStructureList.TABLE">
+              <m-icon iconName="listBulletsSvg" class="icon"></m-icon>
+            </m-button-toggle>
+          </m-button-toggle-group>
+        </div>
+        <div class="planograma__header-actions-list-buttons">
+          <!-- <button m-button buttonType="ghost" color="main" [disabled]="true">
+            <m-icon iconName="commonFileDownloadSvg" class="icon"></m-icon>
+            <span class="export-btn-text-01">
+              {{ 'planogramas.menu_exportar_listado' | mTranslate }}
+            </span>
+          </button> -->
+          <button class="ms-1" m-button (click)="goToNewPlanogram()">
+            <m-icon iconName="addBoldSvg" class="icon"></m-icon>
+            {{ 'planogramas.menu_nuevo_planograma' | mTranslate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<div class="drop-container-modules__items-header-icon">
+  <m-icon iconName="dragAndDropSvg"></m-icon>
+</div>
+<div class="drop-container-modules__items-header-title">
+  <p>
+    {{ modulo.tipo.codigo > rackTypeEnum.NO_PALETIZADO_MEDIO ? modulo.tipo.descripcionLarga : 'Módulo' }}
+    {{ idxModulo + 1 }}
+  </p>
+</div>
+<app-drag-drop
+  id="module-comment-{{ idxModulo }}"
+  cdkDropListClass="drop-planogram-comment"
+  cdkDragClass="drop-planogram-comment__items"
+  [data]="modulo.comentarios"
+  (dropEvent)="dropModuleComment($event)">
+  <ng-template let-comment>
+    <input type="text" maxlength="80" [(ngModel)]="comment.comentario" />
+  </ng-template>
+</app-drag-drop>
+<button m-button buttonType="icon" [m-context-menu-trigger-for]="contextMenu">
+  <m-icon iconName="navigationMenuVerticalBoldSvg"></m-icon>
+</button>
+<m-context-menu #contextMenu>
+  <m-context-menu-item (click)="deleteModulo.emit()" [disabled]="publicationStatus !== publicationStatusEnum.DRAFT">
+    Eliminar
+    <m-icon iconName="binSvg"></m-icon>
+  </m-context-menu-item>
+
+  <m-context-menu-item (click)="doubleModulo.emit()" [disabled]="publicationStatus !== publicationStatusEnum.DRAFT">
+    Duplicar
+    <m-icon iconName="commonFileDouble2Svg"></m-icon>
+  </m-context-menu-item>
+  <m-context-menu-item *ngIf="!isEditMode" (click)="color.emit()">
+    <span class="menu-item-color-piker">
+      <ng-content select="[colorPickerContent]"></ng-content>
+      Colorear
+    </span>
+  </m-context-menu-item>
+</m-context-menu>

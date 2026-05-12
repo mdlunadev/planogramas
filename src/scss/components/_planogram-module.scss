@@ -1,0 +1,827 @@
+// ============================================================================
+//
+//    PLANOGRAM MODULE
+//
+// ============================================================================
+// Estilos modulos planogramas
+
+app-drag-drop.drop-container-modules {
+  height: 93%;
+}
+
+.new-planogram {
+  // contenedor general
+
+  &__modules {
+    background-color: var(--ui04);
+    height: 90%;
+    display: flex;
+    flex-direction: column;
+    padding-right: 8px;
+
+    @media screen and (min-width: 1366px) {
+    }
+
+    @media screen and (min-width: 1530px) {
+    }
+
+    //fullhd
+    @media screen and (min-width: $xLargeScreen) {
+      // height: 93% !important;
+    }
+
+    .shelves-container {
+      height: 89%;
+      min-height: 89%;
+      position: relative;
+      // para el modificador de altura cuando hay mas de 5 baldas
+      // height: fit-content;
+    }
+
+    > app-drag-drop {
+      overflow: auto;
+
+      &::-webkit-scrollbar {
+        width: 0.9rem !important;
+        height: 0.9rem !important;
+      }
+    }
+
+    &--empty {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      &-title {
+        @include font-heading05-semibold;
+        text-align: center;
+        opacity: 0.6;
+      }
+
+      &-text {
+        max-width: 300px;
+        @include font-body02-regular;
+        text-align: center;
+        opacity: 0.6;
+      }
+    }
+
+    &__preview-btn {
+      margin-right: 4px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    &__footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+
+      .pagination {
+        margin: 0;
+      }
+
+      .pagination__item-box {
+        padding: 8px;
+        transition: all ease 0.4s;
+
+        /* TODO: Cambiar estilos paginador */
+        &.active {
+          background: var(--field04);
+          border-left: 1px solid var(--field05);
+          transition: all ease 0.4s;
+        }
+      }
+    }
+  }
+}
+
+// Estilos modulo
+
+.drop-container-elements {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 15px;
+  // overflow: hidden;
+  background-color: transparent;
+
+  &.cdk-drop-list-dragging {
+    background-color: var(--field03);
+    border: 2px dashed var(--activeUi);
+    margin: -2px;
+    /* padding-top: 15px;
+    padding-bottom: 15px; */
+  }
+
+  &__ghost {
+    min-width: 100px;
+    height: 100%;
+    min-height: 80px;
+    background-color: transparent;
+
+    // @media screen and (min-width: $largeScreen) {
+    //   min-width: 120px;
+    //   min-height: 112px;
+    // }
+
+    // @media screen and (min-width: $xLargeScreen) {
+    //   min-width: 140px;
+    //   min-height: 130px;
+    // }
+  }
+
+  &__items-height-list {
+    height: 100%;
+  }
+
+  &__items-height-list-box {
+    height: 100%;
+  }
+
+  &__items-elements {
+    height: 100%;
+  }
+
+  &__items {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0px 6px;
+
+    @media screen and (min-width: 1366px) {
+    }
+
+    @media screen and (min-width: 1530px) {
+    }
+
+    //fullhd
+    @media screen and (min-width: $xLargeScreen) {
+    }
+  }
+
+  // grupo de tornillos
+  &__items-height-container {
+    height: 98%;
+    max-height: 180px;
+    border: 1.5px dashed var(--field06);
+    margin: 1px 4px;
+
+    @media screen and (min-width: 1530px) {
+      border: 2px dashed var(--field06);
+      margin: 0 6px;
+      padding: 0 6px;
+    }
+  }
+
+  &__items-height-position {
+    display: flex;
+    justify-content: center;
+    height: 100%;
+  }
+
+  &__items-height-position-list-box {
+    display: flex;
+    align-items: flex-start;
+    height: 100%;
+    &.cdk-drag-preview {
+      app-comments {
+        height: 100%;
+        position: relative;
+        align-items: center;
+        .product-item__menu-container {
+          justify-content: flex-end;
+        }
+        .product-item__description {
+          textarea {
+            position: relative;
+            width: 100%;
+            height: 72px;
+            border: 0;
+            background-color: transparent;
+            font-size: 12px;
+            resize: none;
+            z-index: 5;
+            margin-top: 8px;
+            &:focus {
+              outline: 0;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &__items-height-position-list {
+    display: flex;
+    height: 100%;
+
+    &.cdk-drop-list-dragging {
+      background-color: var(--supportBack03);
+      opacity: 0.5;
+      // margin: 0px 16px;
+    }
+  }
+
+  &__handler {
+  }
+}
+
+.cdk-drag.drop-container-baldas__items.ng-star-inserted.cdk-drag-disabled {
+}
+
+app-drag-drop.drop-container-baldas__items[ng-reflect-cdk-drag-disabled='true'] {
+  height: 70%;
+}
+
+// .drop-container-baldas {
+//   height: 50%;
+// }
+
+.drop-container-modules {
+  background-color: transparent;
+  margin-bottom: 4px;
+  min-height: 99%;
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  &__items-height-list {
+    height: 100%;
+  }
+
+  &__items {
+    position: relative;
+    width: fit-content;
+    max-width: none;
+    padding: 0px;
+    margin: 8px 0 0 16px;
+
+    @media screen and (min-width: $xLargeScreen) {
+      margin: 16px 10px 0 32px;
+    }
+
+    &--empty {
+      position: relative;
+      width: fit-content;
+      max-width: none;
+      padding: 0px;
+      margin: 8px 0 0 16px;
+      max-width: none;
+      //min-width: 30%; Cambio realizado para adaptar drop-container-modules
+      min-width: 422px;
+
+      @media screen and (min-width: $xLargeScreen) {
+        margin: 16px 10px 0 32px;
+        //min-width: 22%; Cambio realizado para adaptar drop-container-modules
+        min-width: 422px;
+      }
+    }
+
+    &--furniture {
+      position: relative;
+      width: fit-content;
+      max-width: none;
+      padding: 0px;
+      margin: 8px 0 0 16px;
+      max-width: none;
+
+      @media screen and (min-width: $xLargeScreen) {
+        margin: 16px 10px 0 32px;
+      }
+      .drop-container-baldas__items {
+        // &.base {
+        //   min-height: 100px;
+        //   @media screen and (min-width: $largeScreen) {
+        //     min-height: 160px;
+        //   }
+        // }
+      }
+    }
+
+    &--screw {
+      position: relative;
+      width: fit-content;
+      max-width: none;
+      padding: 0px;
+      margin: 8px 0 0 16px;
+      max-width: none;
+
+      @media screen and (min-width: $xLargeScreen) {
+        margin: 16px 10px 0 32px;
+      }
+
+      .drop-container-baldas__items {
+        min-height: 80px;
+
+        &.base {
+          // min-height: 100px;
+          // @media screen and (min-width: $largeScreen) {
+          //   min-height: 160px;
+          // }
+        }
+
+        @media screen and (min-width: 1366px) {
+        }
+
+        @media screen and (min-width: 1530px) {
+          min-height: 100px;
+        }
+
+        //fullhd
+        @media screen and (min-width: $xLargeScreen) {
+        }
+      }
+    }
+
+    &--full {
+      position: relative;
+      width: fit-content;
+      max-width: none;
+      padding: 0px;
+      margin: 8px;
+      min-width: 99%;
+
+      @media screen and (min-width: $xLargeScreen) {
+        margin: 16px 10px 0 32px;
+      }
+    }
+  }
+
+  &__items-header,
+  &__items-footer {
+    background-color: var(--activeUi);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    m-icon {
+      color: var(--icon01);
+    }
+  }
+
+  &__items-header {
+    height: 48px;
+
+    @media screen and (max-width: $xLargeScreen) {
+      height: 32px;
+    }
+
+    p {
+      width: 100%;
+      @include font-body03-semibold;
+      font-size: 14px;
+      color: var(--text03);
+      padding: 0 16px 0 8px;
+    }
+
+    app-drag-drop {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  &__items-header-icon {
+    font-size: 18px;
+    padding: 8px;
+  }
+
+  &__items-header-title {
+    white-space: nowrap;
+  }
+
+  &__items-footer {
+    height: 24px;
+
+    @media screen and (min-width: $xLargeScreen) {
+      height: 32px;
+    }
+
+    &__positions-name {
+      display: flex;
+      width: 85%;
+      &.footer-isla {
+        width: 100%;
+      }
+    }
+
+    &__positions-menu {
+      display: flex;
+      justify-content: flex-end;
+      flex-grow: 1;
+
+      button {
+        z-index: 10;
+        height: 10px;
+      }
+    }
+
+    p {
+      width: 100%;
+      flex-grow: 1;
+      @include font-caption-regular;
+      font-size: 12px;
+      color: var(--text03);
+      text-align: center;
+      padding-left: 24px;
+    }
+  }
+}
+
+.drop-container-modules__items--big-furniture {
+  position: relative;
+  width: fit-content;
+  max-width: none;
+  padding: 0px;
+  margin: 8px 0 0 16px;
+
+  @media screen and (min-width: $xLargeScreen) {
+    margin: 16px 10px 0 32px;
+  }
+
+  .shelves-container {
+    position: relative;
+    height: 100%;
+    background: #fff;
+  }
+
+  .drop-container-baldas__items {
+    min-height: 110px;
+    // &.base {
+    //   min-height: 100px;
+    //   @media screen and (min-width: $largeScreen) {
+    //     min-height: 160px;
+    //   }
+    // }
+  }
+}
+
+.drop-container-modules__items--big-furniture--screw {
+  position: relative;
+  width: fit-content;
+  max-width: none;
+  padding: 0px;
+  margin: 8px 0 0 16px;
+
+  @media screen and (min-width: $xLargeScreen) {
+    margin: 16px 10px 0 32px;
+  }
+
+  .shelves-container {
+    position: relative;
+    height: 100%;
+    background: #fff;
+  }
+
+  .drop-container-baldas__items {
+    min-height: 130px;
+
+    // &.base {
+    //   min-height: 100px;
+    //   @media screen and (min-width: $largeScreen) {
+    //     min-height: 160px;
+    //   }
+    // }
+  }
+}
+
+// CSS COMENTARIO A NIVEL DE CABECERA DE MODULO
+
+.drop-module-comment {
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+
+  &__items {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text04);
+    font-size: 14px;
+    background: var(--field03);
+    border: 2px dashed #b9bfc7;
+    text-align: center;
+  }
+}
+
+.drop-support-comment {
+  width: calc(100% - 148px);
+  margin-left: 4px;
+  height: 18px;
+  justify-content: center;
+  align-items: center;
+
+  &__items {
+    height: 100%;
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text02);
+    font-size: 14px;
+    background: transparent;
+
+    border-radius: 2px;
+    text-align: center;
+
+    &:focus-within {
+      border: 1px solid #b9bfc7;
+    }
+
+    input[type='text'] {
+      width: 100%;
+      font-size: 12px;
+      text-align: center;
+      color: var(--text02);
+      border: none;
+      background-color: transparent;
+
+      &:focus {
+        border: none;
+        outline: 0;
+      }
+    }
+  }
+}
+
+.cdk-drop-list-dragging {
+  &.drop-support-comment {
+    border: 2px dashed #b9bfc7;
+    background: var(--field03);
+    width: 100%;
+    height: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+// Estructura anidada módulo-balda-posicion-elemento-tornillo
+
+.drop-container-baldas {
+  padding: 0px;
+  height: 100%;
+  background-color: var(--field01);
+  display: flex;
+  flex-direction: column;
+  // solo necesario para modulo vacio
+  justify-content: center;
+  // overflow: hidden;
+
+  &.cdk-drop-list-dragging {
+    background-color: #dce9ff;
+  }
+
+  // Baldas
+  &__items {
+    position: relative;
+    height: 50%;
+    min-height: 80px;
+    border-bottom: 6px solid var(--ui04);
+    display: flex;
+    flex-grow: 1;
+    min-width: 510px;
+
+    @media screen and (min-width: 1366px) {
+      min-width: 585px;
+    }
+
+    @media screen and (min-width: 1530px) {
+    }
+
+    //fullhd
+    @media screen and (min-width: $xLargeScreen) {
+      min-width: 685px;
+      border-bottom: 8px solid var(--ui04);
+    }
+
+    @media screen and (min-width: 2200px) {
+      min-width: 885px;
+    }
+
+    &--w-comment {
+      border-bottom: 18px solid var(--ui03);
+      // min-height: 130px;
+    }
+  }
+
+  &__item-delete-button {
+    // width: 28px;
+  }
+
+  &__item-delete-description {
+    white-space: nowrap;
+    padding-left: 4px;
+  }
+
+  &__item-delete {
+    position: absolute;
+    bottom: -10px;
+    width: 100%;
+    height: 10px;
+    display: flex;
+    align-items: center;
+    @include font-helper-regular;
+    font-size: 10px;
+    z-index: 4;
+
+    m-icon {
+      color: var(--destructive01);
+      font-size: 16px;
+      margin-right: 8px;
+    }
+
+    &--w-comment {
+      bottom: -18px;
+      height: 18px;
+    }
+  }
+
+  .cdk-drag-placeholder {
+    .new-planogram__modules--empty {
+      background-color: var(--field01);
+      height: 100%;
+      padding: 32px;
+
+      .new-planogram__modules--empty-title {
+        font-size: 14px;
+      }
+
+      .new-planogram__modules--empty-text {
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+// **** CSS ASOCIADO A LA BARRA DE FUERZA ****
+.drop-container-baldas__items {
+  &.barra-fuerza {
+    border-top: 8px solid var(--ui04);
+    border-bottom: 0;
+    margin-top: 24px;
+    margin-bottom: 2px;
+    box-shadow: 0px -24px 0px 0 #e9ecf1;
+    // min-height: 228px;
+
+    &.drop-container-baldas__items--w-comment {
+      border-bottom: 0;
+      border-top: 18px solid var(--ui03);
+    }
+    .drop-container-baldas__item-delete--w-comment {
+      top: -17px !important;
+    }
+
+    &.no-centimetros {
+      margin-top: 48px;
+      box-shadow: 0px -48px 0px 0 #e9ecf1;
+    }
+  }
+}
+
+// margen superior cuando la barra de fuerza es la primera
+.drop-container-baldas {
+  .barra-fuerza:first-of-type {
+    margin-top: 0;
+    box-shadow: none;
+    position: relative;
+    z-index: 1;
+    .drop-container-baldas__item-agujeros-division {
+      display: none;
+    }
+  }
+
+  // si a continuacion tiene otra barra de fuerza, quitamos el espacio superior reservado
+  .barra-fuerza:first-of-type + .no-centimetros {
+    margin-top: 0;
+    box-shadow: none;
+  }
+}
+
+// Balda debajo de barra de fuerza
+.barra-fuerza + .drop-container-baldas__items:not(.barra-fuerza) {
+}
+
+// control del espacio superior en barra de fuerza cuando tiene encima una balda
+.barra-fuerza + .barra-fuerza {
+  margin-top: 0;
+  box-shadow: none;
+  flex-direction: column-reverse;
+  padding-right: 100px;
+  position: relative;
+  // z-index: 1;
+}
+
+.no-centimetros + .no-centimetros {
+  margin-top: 0 !important;
+  box-shadow: none !important;
+}
+
+// modificacion primera balda para configuraciones en barra de fuerza base
+
+.drop-container-baldas__items:first-of-type:not(.barra-fuerza) {
+  .drop-container-baldas__item-agujeros-container {
+    display: none;
+  }
+}
+
+// **** FIN CSS ASOCIADO A LA BARRA DE FUERZA ****
+
+// POSICIONES
+.drop-container-positions {
+  // width: 100%;
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  flex-grow: 1;
+  // border-right: 1px solid var(--activeUi);
+
+  // version Marcos
+  // height: 100px;
+  // min-height: 100%;
+
+  &.cdk-drop-list-dragging {
+    background-color: var(--field03);
+  }
+
+  &__items {
+    min-height: 100%;
+    width: 100%;
+    border-left: 1px solid var(--activeUi);
+    text-align: center;
+    display: flex;
+    justify-content: center;
+
+    &.support-empty {
+      width: 100%;
+    }
+    &--wrapper {
+      // width: 100%; //CLASE PARA SONIA
+    }
+
+    &:first-child {
+      border: 0;
+    }
+  }
+
+  &__handler {
+    flex-grow: 1;
+    justify-content: center;
+    // app-drag-drop {
+    //   width: auto;
+    //   display: flex;
+    //   align-items: center;
+    //   justify-content: center;
+    // }
+  }
+}
+
+.drop-container-height {
+  height: 100%;
+  display: flex;
+
+  &__items {
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+}
+
+// efectos drag&drop
+
+// arrastrar tornillo a posicion
+// .cdk-drop-list.drop-container-positions.cdk-drop-list-dragging {
+//   height: 100% !important;
+//   background-color: var(--field03) !important;
+// }
+
+// agrupar
+// .cdk-drop-list.drop-container-elements.cdk-drop-list-dragging {
+//   height: 80% !important;
+//   margin-top: 8px;
+//   padding: 0 8px;
+//   background-color: var(--field03) !important;
+//   border: 2px dashed#e2e7ee;
+//   transition: all 0.4s ease;
+// }
+
+// // mover posicion en grupo
+// .cdk-drop-list.drop-container-elements__items-height-position-list.cdk-drop-list-dragging {
+//   height: 100% !important;
+//   padding: 8px;
+//   background-color: var(--disabled02) !important;
+//   transition: all 0.4s ease;
+// }
+
+.drop-container-modules__items--empty {
+  .drop-container-baldas__module-configuration-container {
+    border-left-width: 0 !important;
+  }
+}

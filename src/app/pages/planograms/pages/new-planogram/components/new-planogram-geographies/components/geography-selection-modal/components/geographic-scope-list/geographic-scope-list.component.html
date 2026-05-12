@@ -1,0 +1,13 @@
+<ul class="geography-selection-modal__list" *ngIf="geographicScopeList$ | async as geographicScopeList">
+  <ng-container *ngFor="let geographicScope of geographicScopeList; trackBy: trackByFn">
+    <li
+      class="geography-selection-modal__list-btn-container"
+      [ngClass]="{ selected: geographicScope.codigoOrdenAmbito === geographicOrderScopeSelected }"
+      (click)="!disablesEdition ? selectScope(geographicScope) : ''">
+      {{ geographicScope.descripcionPlurales }}
+      <button m-button buttonType="icon">
+        <m-icon iconName="arrowRight1Svg"></m-icon>
+      </button>
+    </li>
+  </ng-container>
+</ul>

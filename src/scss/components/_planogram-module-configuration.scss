@@ -1,0 +1,413 @@
+// ============================================================================
+//
+//    PLANOGRAM MODULE CONFIGURATION
+//
+// ============================================================================
+
+// Configuracion de módulos
+
+// Encabezado de baldas
+
+.drop-container-baldas {
+  position: relative;
+
+  &__module-configuration-container {
+    display: flex;
+    justify-content: flex-end;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    z-index: 4;
+    border-left: 1px solid var(--activeUi) !important;
+  }
+
+  &__item-header-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: calc(100% - 36px);
+    width: 100px;
+
+    > div {
+      width: 100%;
+      flex-grow: 1;
+
+      &:first-child {
+        border-right: 1px solid var(--activeUi) !important;
+      }
+    }
+
+    input {
+    }
+  }
+
+  //Titulo "agujeros"
+  &__item-header-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    @include font-helper-regular;
+    font-size: 10px;
+    text-align: center;
+    background-color: var(--field01);
+    padding: 6px 1px;
+    border-bottom: 1px solid var(--activeUi);
+
+    @media screen and (min-width: $xLargeScreen) {
+      padding: 2px;
+    }
+  }
+
+  &__item-header-title-icon {
+    font-size: 16px;
+    padding-left: 4px;
+    cursor: pointer;
+
+    m-icon {
+      color: var(--interactive01);
+    }
+  }
+
+  &__item-agujeros-division {
+    .m-form-field-label {
+      margin: 0 !important;
+    }
+  }
+
+  &__item-agujeros-division-input {
+    position: relative;
+    z-index: 10;
+    font-size: 8px;
+    border: 0 !important;
+    padding: 0 0 2px 2px !important;
+    width: 100%;
+    background-color: var(--field03);
+    min-height: 22px !important;
+    text-align: center !important;
+    min-height: 16px !important;
+    max-height: 16px !important;
+    margin-top: 0;
+
+    @media screen and (max-width: $xLargeScreen) {
+      min-height: 0 !important;
+    }
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none !important;
+      margin: 0 !important;
+    }
+
+    div#spin {
+      display: none;
+    }
+
+    &::placeholder {
+      font-size: 8px !important;
+    }
+
+    &--header {
+      @media screen and (max-width: $xLargeScreen) {
+        max-height: none !important;
+        height: 23px;
+      }
+    }
+  }
+
+  &__item-header-division {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  &__item-header-division-text {
+    @include font-body03-regular;
+    font-size: 9px;
+    letter-spacing: -0.5px;
+    text-align: center;
+    width: 100%;
+    max-width: 92px;
+    padding: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &.two-column {
+      max-width: 50px;
+    }
+  }
+
+  &__libres-config-add-button {
+    color: var(--interactive01);
+    font-size: 16px;
+    z-index: 5;
+  }
+
+  &__libres-config-add-button-container {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  &__libres-config-add-button-background {
+    width: 80%;
+    // background-color: var(--field01); Comentamosporque se ve una sombra entraña cuando ha comentario en la base
+    margin: 0 auto;
+    // border-radius: 30%; // Comentamos porque se ve una sombra entraña cuando ha comentario en la base
+    padding: 4px;
+
+    m-icon {
+      // Agregamos porque se ve una sombra entraña cuando ha comentario en la base
+      background-color: var(--field01);
+      border-radius: 50%;
+    }
+  }
+
+  &__libres-config-delete-button {
+    width: 100%;
+    text-align: center;
+    color: var(--destructive01);
+    font-size: 16px;
+    padding-top: 2px;
+    cursor: pointer;
+  }
+}
+
+.drop-container-baldas {
+  &__item-agujeros {
+    height: 100%;
+    width: 100px;
+    align-self: center;
+  }
+
+  &__item-agujeros-container {
+    height: 100%;
+    display: flex;
+  }
+
+  &__item-agujeros-title {
+    @include font-helper-regular;
+    font-size: 12px;
+    text-align: center;
+    padding: 8px;
+    background-color: var(--field01);
+  }
+
+  &__item-agujeros-division {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    width: 50%;
+    padding: 4px;
+    text-align: center;
+    font-size: 14px;
+    // z-index: 6;
+    position: relative;
+
+    .m-form-field-flex {
+      height: auto !important;
+      min-height: 0px !important;
+      margin: 0 !important;
+    }
+
+    .m-form-field-subscript-wrapper {
+      height: 0;
+      min-height: 0 !important;
+    }
+
+    m-form-field {
+      max-width: 80px !important;
+      margin: 0 auto;
+    }
+
+    .m-form-field-infix {
+      min-height: 12px !important;
+    }
+  }
+}
+
+// Posicion inputs en barra de fuerza
+
+// Soporte ficticio - solo existe para poder mostrar los inputs asociados
+.support-base-hidden {
+  border-bottom: 0;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  align-items: flex-end;
+  height: auto;
+  min-height: 0 !important;
+
+  .drop-container-baldas__item-agujeros--barra-fuerza-base {
+    height: 100%;
+  }
+
+  .drop-container-positions {
+    display: none;
+  }
+  .drop-container-baldas__item-agujeros--barra-fuerza-base {
+  }
+}
+
+// caso genérico
+
+.drop-container-baldas__items {
+  &.barra-fuerza {
+    &.no-centimetros {
+      // agujeros
+      .drop-container-baldas__item-agujeros-container {
+        margin-top: -59%;
+      }
+      .m-form-field-container {
+        min-height: 20px !important;
+        max-height: 20px !important;
+      }
+    }
+
+    // Agujeros
+    .drop-container-baldas__item-agujeros-container {
+      margin-top: -37%;
+      p {
+        margin-top: 4px;
+      }
+    }
+    .drop-container-baldas__item-delete {
+      top: -14px;
+      bottom: inherit;
+    }
+
+    .drop-container-baldas__item-agujeros-division {
+      justify-content: flex-start;
+    }
+    .drop-container-baldas__item-agujeros {
+      align-self: flex-end;
+    }
+
+    .drop-container-elements__items,
+    .drop-container-height__items {
+      align-items: flex-start;
+    }
+  }
+}
+
+// Balda debajo de barra de fuerza
+.barra-fuerza + .drop-container-baldas__items:not(.barra-fuerza) {
+  // agujeros
+  .drop-container-baldas__item-agujeros-division {
+    justify-content: flex-start;
+    margin-top: -30px;
+  }
+}
+
+// inputs barra de fuerza cuando solo hay una en el módulo
+.drop-container-baldas {
+  .barra-fuerza:first-of-type {
+    // base hidden con inputs
+    + app-placeholder + .support-base-hidden {
+      position: absolute;
+      min-height: 0 !important;
+      height: 100% !important;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      display: inline-block;
+
+      .drop-container-baldas__item-agujeros--barra-fuerza-base {
+        height: 60%;
+        margin-top: 20%;
+        position: absolute;
+        right: 0;
+        // z-index: 5;
+      }
+    }
+  }
+}
+
+// barra de fuerza cuando tiene encima una balda o barra
+.barra-fuerza + .barra-fuerza {
+  // base hidden con inputs
+  + app-placeholder + .support-base-hidden {
+    min-height: 0 !important;
+    height: 0 !important;
+    display: inline-block;
+
+    .drop-container-baldas__item-agujeros--barra-fuerza-base {
+      height: 50%;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      top: 0;
+    }
+  }
+  // agujeros
+  .drop-container-baldas__item-agujeros-container {
+    justify-content: center;
+    width: 100px;
+    position: absolute;
+    top: -100%;
+    left: calc(100% - 100px);
+  }
+  .drop-container-baldas__item-agujeros-division {
+    justify-content: center;
+  }
+  .m-form-field-container {
+    min-height: auto !important;
+    max-height: none !important;
+  }
+  .drop-container-baldas__item-agujeros-container {
+    margin-top: initial !important;
+  }
+}
+
+.shelves-container--2 {
+  .barra-fuerza:first-of-type {
+    // base hidden con inputs
+    + app-placeholder + .support-base-hidden {
+      display: none;
+    }
+  }
+
+  .support-base-hidden .drop-container-baldas__item-agujeros--barra-fuerza-base {
+    margin-top: -180px;
+  }
+
+  .barra-fuerza
+    + .barra-fuerza
+    + app-placeholder
+    + .support-base-hidden
+    .drop-container-baldas__item-agujeros--barra-fuerza-base {
+    top: 0;
+  }
+}
+
+.shelves-container--3 {
+  .support-base-hidden .drop-container-baldas__item-agujeros--barra-fuerza-base {
+    margin-top: -128px;
+  }
+}
+
+.shelves-container--4 {
+  .support-base-hidden .drop-container-baldas__item-agujeros--barra-fuerza-base {
+    margin-top: -100px;
+  }
+}
+
+.shelves-container--5 {
+  .support-base-hidden .drop-container-baldas__item-agujeros--barra-fuerza-base {
+    margin-top: -80px;
+  }
+}
+
+.drop-container-modules__items--big-furniture--screw {
+  .support-base-hidden .drop-container-baldas__item-agujeros--barra-fuerza-base {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    top: -80px !important;
+  }
+}

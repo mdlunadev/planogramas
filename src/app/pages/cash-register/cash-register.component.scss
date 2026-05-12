@@ -1,0 +1,13 @@
+@import 'scss/theme/_base-small';
+
+:host {
+  width: 100%;
+  height: calc(100vh - 84px);
+  background-color: var(--field02);
+
+  .short-breadcrumb {
+    background-color: var(--field02);
+    padding: 8px 28px 0 28px;
+    height: 30px;
+  }
+}

@@ -1,0 +1,150 @@
+.planograma {
+  background-color: var(--ui04);
+  // min-height: 75vh;
+
+  &__shelving {
+    &__header {
+      border: 1px solid var(--activeUi);
+      padding: 15px;
+    }
+  }
+  &__card {
+    width: 293px;
+    border: 1px solid var(--activeUi);
+    // margin: 5px;
+    padding: 15px;
+    &__product {
+      border-bottom: 1px solid var(--activeUi);
+      img {
+        width: 65px;
+      }
+      &__description {
+        margin-left: 15px;
+        p {
+          &.product-title {
+            font-weight: bold;
+          }
+          &.module {
+            font-size: 12px;
+          }
+        }
+      }
+    }
+    &__info {
+      padding-top: 10px;
+      p {
+        margin-block-start: 0;
+        margin-block-end: 5px;
+        font-size: 12px;
+        &.bold {
+          font-weight: bold;
+        }
+        &.italic {
+          font-style: italic;
+        }
+      }
+    }
+  }
+}
+
+.planograma-no-results {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 5%;
+
+  &__image {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  &__msg {
+    text-align: center;
+    @include font-body02-regular;
+    color: var(--text03);
+    padding: 28px;
+    max-width: 300px;
+  }
+}
+
+app-planogram-landing {
+  height: 100%;
+}
+
+// custom radios
+
+.custom-radio-button {
+  input[type='radio'] {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+  }
+}
+
+.custom-radio-button {
+  input[type='radio'] {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 0;
+    background-color: transparent;
+    background-image: none;
+    background-clip: padding-box;
+    border-width: 0;
+    height: 0px;
+    border-radius: 0;
+    -webkit-appearance: none;
+    span {
+      display: flex;
+    }
+  }
+
+  [type='radio'] + span:before {
+    content: '';
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px var(--ui03);
+    transition: 0.5s ease all;
+  }
+
+  [type='radio']:checked + span:before {
+    background: var(--interactive01);
+    box-shadow: 0 0 0 2px var(--interactive01);
+  }
+
+  [type='radio']:hover + span:before {
+    box-shadow: 0 0 0 2px var(--interactive01);
+    cursor: pointer;
+  }
+
+  [type='radio']:focus + span:before {
+    box-shadow: 0 0 0 2px var(--interactive01);
+    background: var(--interactive01);
+  }
+}
+
+app-planogram-shelving {
+  padding: 8px 32px;
+}
+
+.planogram-list {
+  margin-top: 150px;
+  padding: 0 !important;
+
+  @media screen and (min-width: $xLargeScreen) {
+    margin-top: 200px;
+  }
+}

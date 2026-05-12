@@ -1,0 +1,33 @@
+.send-works-modal-ctn {
+  height: 625px;
+  width: 762px;
+  max-width: 100%;
+  max-height: 100vh;
+
+  .send-works-content {
+    // height: 400px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    th {
+      text-align: left;
+      border-right: 1px solid var(--ui03) !important;
+
+      &:last-child {
+        border-right: none !important;
+      }
+    }
+
+    .m-column-exit {
+      width: 15%;
+    }
+  }
+
+  m-dialog-card-actions {
+    margin-top: 26px;
+    button {
+      margin-left: 10px;
+    }
+  }
+}

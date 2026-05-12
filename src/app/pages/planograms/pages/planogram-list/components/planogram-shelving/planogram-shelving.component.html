@@ -1,0 +1,86 @@
+<section class="planogram-section">
+  <div
+    class="planograma-shelving"
+    *ngFor="let planogramsGroupBy of planogramsGroupByList; index as i; trackBy: trackByFnModules">
+    <div class="planograma-shelving__header">{{ planogramsGroupBy.numeroModulos }} módulos</div>
+    <div
+      class="planograma-shelving__row"
+      *ngFor="let planogram of planogramsGroupBy.planogramas; trackBy: trackByFnGroupBy">
+      <m-card
+        class="shelving-card-custom d-flex"
+        [type]="'custom'"
+        colorBar="var(--ui05)"
+        *ngFor="let planogram of planogram.items; trackBy: trackByFnPlanograms"
+        isClickable="true"
+        (click)="clickPlanogramCard(planogram)">
+        <div class="shelving-card-custom__content">
+          <div class="shelving-card-custom__content-header">
+            <div class="shelving-card-custom__content-family">
+              <div class="shelving-card-custom__content-image">
+                <img
+                  class="products-list__img"
+                  [src]="planogram.familias[0].pictograma"
+                  [alt]="planogram.familias[0].descripcionFamilia"
+                  (error)="onErrorImgLoad(planogram.familias[0])" />
+              </div>
+              <div class="shelving-card-custom__content-info">
+                <h3 class="shelving-card-custom__content-title">
+                  {{
+                    role !== roleList.READER
+                      ? planogram.descripcionConcatenada
+                      : planogram.familias[0].descripcionFamilia
+                  }}
+                </h3>
+              </div>
+              <ng-container *ngIf="role !== roleList.READER">
+                <button
+                  class="shelving-card-custom__menu-btn"
+                  m-button
+                  buttonType="icon"
+                  [m-context-menu-trigger-for]="contextMenu"
+                  (click)="handleBtnStopPropagation($event)">
+                  <m-icon iconName="navigationMenuVerticalBoldSvg"></m-icon>
+                </button>
+                <m-context-menu #contextMenu>
+                  <m-context-menu-item
+                    *ngFor="let itemMenu of planogramActionMenu; trackBy: trackByFn"
+                    [disabled]="
+                      (itemMenu.codigo === planogramActionMenuEnum.PUBLISH &&
+                        planogram.estado === publicationStatusEnum.PUBLISHED) ||
+                      (itemMenu.codigo === planogramActionMenuEnum.UNPUBLISH &&
+                        planogram.estado !== publicationStatusEnum.PUBLISHED) ||
+                      (itemMenu.codigo === planogramActionMenuEnum.RESTORE &&
+                        planogram.estado !== publicationStatusEnum.PUBLISHED_CHANGE &&
+                        planogram.estado !== publicationStatusEnum.HISTORICAL_CHANGE)
+                    "
+                    (click)="dialagoContextMenuAction.emit({ action: itemMenu.codigo, planogram: planogram })">
+                    {{ itemMenu.nombre }}
+                    <m-icon [iconName]="itemMenu.icon"></m-icon>
+                  </m-context-menu-item>
+                </m-context-menu>
+              </ng-container>
+            </div>
+            <div class="shelving-card-custom__content-modules">
+              <p>{{ planogram.numeroModulos }} módulos</p>
+              <app-planogram-chips-states
+                *ngIf="role !== roleList.READER"
+                [state]="planogram.estado"></app-planogram-chips-states>
+            </div>
+          </div>
+          <div class="shelving-card-custom__content-body">
+            <p>{{ planogram.geografia }}</p>
+          </div>
+          <div class="shelving-card-custom__content-footer">
+            <div class="shelving-card-custom__content-footer-data">
+              <p *ngIf="role !== roleList.READER">{{ planogram.usuario }}</p>
+              <p>{{ planogram.fecha | date: 'dd/MM/yy' }}</p>
+            </div>
+            <!-- <div [hidden]="!planogram.otrasVersiones" class="shelving-card-custom__content-footer-version">
+                <a [href]="" (click)="dialogVersiones.emit(planogram)">Versiones</a>
+              </div> -->
+          </div>
+        </div>
+      </m-card>
+    </div>
+  </div>
+</section>

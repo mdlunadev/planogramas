@@ -1,0 +1,51 @@
+<!-- eslint-disable -->
+<div class="reduction-params-main">
+  <form class="reduction-params-table-form" [formGroup]="reductionParamsForm" #scrollableCtn>
+    <table class="reduction-params-table" m-table [dataSource]="dataSource">
+      <tr m-header-row *m-header-row-def="mainDisplayedColumns; sticky: true"></tr>
+      <tr m-header-row *m-header-row-def="displayedColumns; sticky: true"></tr>
+
+      <tr m-row *m-row-def="let element; columns: displayedColumns"></tr>
+
+      <ng-container m-column-def="cajas-header">
+        <th m-header-cell *m-header-cell-def [m-table-rowspan]="[{ rowIndex: 2, value: 2 }]">Cajas</th>
+      </ng-container>
+
+      <ng-container m-column-def="lin-ticket-header">
+        <th class="first-table-header" m-header-cell *m-header-cell-def [m-table-colspan]="12">Linea / Ticket</th>
+      </ng-container>
+
+      <ng-container *ngFor="let column of columns; index as i; trackBy: trackByParam" [m-column-def]="column.columnDef">
+        <th m-header-cell *m-header-cell-def [style.display]="column.header === 'cajas' ? 'none' : ''">
+          <span *ngIf="column.header !== 'cajas'">{{ column.header }}</span>
+        </th>
+        <td m-cell *m-cell-def="let element" m-cell-editable>
+          <input
+            m-input
+            maxlength="2"
+            autocomplete="off"
+            [formControlName]="column.formControlName(element)"
+            [readonly]="column.header === 'cajas' ? true : false" />
+        </td>
+      </ng-container>
+    </table>
+  </form>
+  <m-table-bottombar class="m-table-bottombar">
+    <ng-container>
+      <button m-button buttonType="icon" [disabled]="reductionParamsForm.invalid" (click)="onAddRow()">
+        Añadir fila
+        <m-icon iconName="addBoldSvg"></m-icon>
+      </button>
+    </ng-container>
+  </m-table-bottombar>
+  <div class="reduction-params-actions">
+    <button
+      m-button
+      buttonType="outline"
+      class="new-study-save-btn justify-content-center"
+      [disabled]="reductionParamsForm.invalid"
+      (click)="onSaveReductionParams()">
+      Guardar
+    </button>
+  </div>
+</div>

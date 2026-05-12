@@ -1,0 +1,32 @@
+<div [class]="styleClass">
+  <div
+    *ngIf="(idxSupport !== 0 && modulo.agujeros[idxSupport + 1] !== null) || hasBarraFuerzaBase"
+    class="drop-container-baldas__item-agujeros-container">
+    <div
+      class="drop-container-baldas__item-agujeros-division"
+      *ngFor="let libre of modulo.agujeros[idxSupport - 1].libres; trackBy: trackByFnLibre">
+      <div>
+        <m-form-field *ngIf="isEditMode" label="">
+          <input
+            m-input
+            class="drop-container-baldas__item-agujeros-division-input"
+            [(ngModel)]="libre.numeroAgujeros"
+            type="number"
+            [placeholder]="'planogramas.modulo_config_agujeros' | mTranslate" />
+        </m-form-field>
+        <m-form-field *ngIf="modulo.libresConfig?.enCentimetros && isEditMode" label="">
+          <input
+            m-input
+            class="drop-container-baldas__item-agujeros-division-input"
+            [(ngModel)]="libre.numeroCentimetros"
+            type="number"
+            [placeholder]="'planogramas.modulo_config_centimetros' | mTranslate" />
+        </m-form-field>
+      </div>
+      <p *ngIf="!isEditMode" [title]="'planogramas.modulo_config_agujeros' | mTranslate">{{ libre.numeroAgujeros }}</p>
+      <p *ngIf="libre.esCentimetros && !isEditMode" [title]="'planogramas.modulo_config_centimetros' | mTranslate">
+        {{ libre.numeroCentimetros }}
+      </p>
+    </div>
+  </div>
+</div>

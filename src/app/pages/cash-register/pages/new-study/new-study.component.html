@@ -1,0 +1,166 @@
+<!-- eslint-disable -->
+<div class="new-study-main">
+  <div class="new-study-header">
+    <div class="new-study-header-title-ctn">
+      <span *ngIf="!isPreviousStudy" class="new-study-title">Nuevo estudio</span>
+      <span *ngIf="isPreviousStudy" class="new-study-title">Estudio</span>
+      <span *ngIf="currentCenterInfoTitle !== ''" class="new-study-center-title"> / {{ currentCenterInfoTitle }}</span>
+      <span *ngIf="isPreviousStudy && modificationDate !== ''" class="new-study-center-title">
+        / Último cálculo: {{ modificationDate }}
+      </span>
+      <span *ngIf="isPreviousStudy && modificationDate === ''" class="new-study-center-title">
+        / Último cálculo: {{ creationDate }}
+      </span>
+      <span *ngIf="isPreviousStudy" [ngSwitch]="studyStatusCode">
+        <m-chip class="study-status-chip" *ngSwitchCase="0" color="base">
+          {{ studyStatusDescription }}
+        </m-chip>
+        <m-chip class="study-status-chip" *ngSwitchCase="1" color="warning">
+          {{ studyStatusDescription }}
+        </m-chip>
+        <m-chip class="study-status-chip" *ngSwitchCase="2" color="main">
+          {{ studyStatusDescription }}
+        </m-chip>
+      </span>
+    </div>
+    <div class="new-study-header-actions">
+      <button class="export-detail-btn" disabled m-button buttonType="ghost">
+        Exportar detalle
+        <m-icon iconName="commonFileDownloadSvg"></m-icon>
+      </button>
+    </div>
+  </div>
+  <app-alert-masivo
+    *ngIf="isMasivo"
+    [peticionResultado]="this.peticionMasivo"
+    [userName]="this.userName"
+    (emitirRefreshMasivePetitionDeleted)="getMasiveCalculation()"></app-alert-masivo>
+
+  <app-study-search
+    [previousCalculationParams]="previousStudyRequestParams"
+    (calculationTypeChanged)="calculationTypeSelected = $event"
+    (calculationRequestCode)="setCalculationRequestCode($event)"
+    (selectedCenterInfo)="setSelectedCenterInfo($event)"
+    (onSearchPreviousCalculation)="onRequestPreviousCalculation($event)"
+    (emitirRefreshMasivePetition)="getMasiveCalculation()">
+  </app-study-search>
+
+  <div class="row m-0 group-tables" *ngIf="showDataContainer">
+    <div class="new-study-tabs col-12 col-md-6 p-0">
+      <m-tab-group
+        (selectedIndexChange)="changeTab($event)"
+        [(selectedIndex)]="selectedTabIndex"
+        color="base"
+        borderless="true"
+        class="group-container">
+        <m-tab>
+          <ng-template m-tab-label>
+            {{ 'cajas.propuesta' | mTranslate }}
+            <m-icon *ngIf="isProposalSend" class="works-response-icon" iconName="signBadgeCircleBoldSvg"></m-icon>
+          </ng-template>
+          <div class="proposal-tab-content">
+            <app-proposal-table
+              [tableData]="proposalData"
+              [isPreviousCalculation]="isPreviousStudy"
+              [proposalToRestore]="lastProposalEditedUpdated"
+              [currentTable]="reductionOrderUpdate"
+              [studyStatus]="studyStatusCode"
+              (editedProposal)="onEditedProposal($event)"
+              (proposalValueChanged)="onProposalValueChanged($event)">
+            </app-proposal-table>
+            <div class="observations-form-ctn">
+              <form [formGroup]="studyCommentForm">
+                <m-form-field label="Observaciones:">
+                  <textarea class="observations-textarea" formControlName="comment" m-input noResize></textarea>
+                </m-form-field>
+              </form>
+            </div>
+          </div>
+        </m-tab>
+        <m-tab>
+          <ng-template m-tab-label>
+            {{ 'cajas.orden_reduccion' | mTranslate }}
+            <m-icon *ngIf="isReductionOrderSend" class="works-response-icon" iconName="signBadgeCircleBoldSvg"></m-icon>
+          </ng-template>
+          <div class="reduction-order-tab-content">
+            <app-reduction-order-table
+              [tableData]="reductionOrderData"
+              [currentTable]="reductionOrderUpdate"
+              [studyStatus]="studyStatusCode"
+              (editedReductionOrder)="onEditOrder($event)">
+            </app-reduction-order-table>
+          </div>
+        </m-tab>
+        <m-tab>
+          <ng-template m-tab-label>
+            {{ 'cajas.orden_caja_cesta' | mTranslate }}
+            <m-icon *ngIf="isBasketOrderSend" class="works-response-icon" iconName="signBadgeCircleBoldSvg"></m-icon>
+          </ng-template>
+          <div class="basket-order-tab-content">
+            <app-basket-order-table
+              [tableData]="basketOrderData"
+              [currentTable]="reductionOrderUpdate"
+              [studyStatus]="studyStatusCode"
+              (editedBasketOrder)="onEditOrder($event)">
+            </app-basket-order-table>
+          </div>
+        </m-tab>
+      </m-tab-group>
+    </div>
+
+    <div class="new-study-needs col-12 mt-1 ps-0 pe-0 col-md-6 ps-md-1 pe-md-0 mt-md-0">
+      <app-needs
+        class="table-needs"
+        [calculationCode]="calculationResponseCode"
+        [needSummary]="needSummaryData"
+        [needDetail]="needDetailData"></app-needs>
+    </div>
+  </div>
+</div>
+
+<div class="page-footer">
+  <div class="row m-0 container-footer justify-content-between">
+    <div class="col-sm-auto p-0">
+      <div class="row">
+        <div class="col-sm-auto">
+          <m-icon class="OrderSend" iconName="signBadgeCircleBoldSvg"></m-icon>
+          <span>{{ 'cajas.leyenda.mca_orden_enviado' | mTranslate }}</span>
+        </div>
+
+        <div class="col-sm-auto">
+          <m-icon class="ProposalChange" iconName="signBadgeCircleBoldSvg"></m-icon>
+          <span>{{ 'cajas.leyenda.mca_propuesta_editada' | mTranslate }}</span>
+        </div>
+
+        <div class="col-sm-auto">
+          <m-icon class="OptimalUse" iconName="signBadgeCircleBoldSvg"></m-icon>
+          <span>{{ 'cajas.leyenda.mca_uso_optimo' | mTranslate }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-auto p-0">
+      <div class="row">
+        <div class="col-sm-auto p-0">
+          <button
+            m-button
+            class="new-study-send-btn justify-content-center col-12"
+            color="base"
+            [disabled]="saveBtnDisabled"
+            (click)="onSaveStudy()">
+            {{ 'cajas.acciones.guardar' | mTranslate }}
+          </button>
+        </div>
+
+        <div class="col-sm-auto p-0">
+          <button
+            m-button
+            class="new-study-save-btn justify-content-center col-12"
+            [disabled]="sendWorksBtnDisabled"
+            (click)="onOpenSendWorksModal()">
+            {{ 'cajas.acciones.enviar_estudio' | mTranslate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

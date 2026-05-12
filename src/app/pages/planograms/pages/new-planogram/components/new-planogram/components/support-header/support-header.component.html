@@ -1,0 +1,30 @@
+<div
+  [class]="
+    support.comentarios.length
+      ? 'drop-container-baldas__item-delete drop-container-baldas__item-delete--w-comment'
+      : 'drop-container-baldas__item-delete'
+  "
+  [style.background-color]="bgColor || support.colorBalda">
+  <div class="drop-container-baldas__item-delete-button">
+    <button *ngIf="!support.esBase && isEditMode" (click)="deleteSupport.emit()">
+      <m-icon iconName="delete1Svg"></m-icon>
+    </button>
+  </div>
+
+  <div [hidden]="support.esBase" class="drop-container-baldas__item-delete-description">
+    {{ support.descripcion | mTranslate }}
+  </div>
+  <app-drag-drop
+    id="support-comment-{{ idxModulo }}-{{ idxSupport }}"
+    cdkDropListClass="drop-support-comment"
+    cdkDragClass="drop-support-comment__items"
+    [data]="support.comentarios"
+    (dropEvent)="dropSupportComment($event)">
+    <ng-template let-comment>
+      <input type="text" maxlength="80" [(ngModel)]="comment.comentario" />
+    </ng-template>
+  </app-drag-drop>
+  <div class="color-picker-custom" *ngIf="!isEditMode">
+    <ng-content select="[colorPickerContent]"></ng-content>
+  </div>
+</div>

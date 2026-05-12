@@ -1,0 +1,5 @@
+dependencies:
+  - name: angular-app
+    version: 1.2.0
+    repository: https://artifactory.gcp.mercadona.com/artifactory/virtual-helm/
+    alias: angular-app

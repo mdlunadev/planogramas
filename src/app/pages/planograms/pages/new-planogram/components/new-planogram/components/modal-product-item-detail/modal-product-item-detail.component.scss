@@ -1,0 +1,89 @@
+@import '~@mercadona/styles/sass/mixins';
+
+.itemModal {
+  width: 882px;
+  height: 658px;
+  justify-content: center;
+
+  .itemContent {
+    width: auto;
+    height: max-content;
+
+    background: #f2f4f8;
+
+    .itemDescription {
+      padding-top: 13px;
+
+      .itemTitile {
+        @include font-heading03-regular;
+      }
+      .itemSubtitle {
+        @include font-heading05-regular;
+      }
+    }
+    .itemImage img {
+      position: relative;
+      width: 222px;
+      height: 217px;
+    }
+    .itemDetail {
+      margin-top: 16px;
+    }
+    .itemDetail .row {
+      margin-bottom: 8px;
+    }
+    .itemDetail .itemTitle {
+      @include font-body02-regular;
+    }
+    .itemDetail .itemValue {
+      text-align: end;
+      @include font-body02-semibold;
+    }
+    .itemAlternatives {
+      padding-top: 13px;
+
+      .itemAlternativesTitile {
+        @include font-body02-regular;
+        border-bottom: 1px solid var(--activeUi);
+        margin-bottom: 16px;
+      }
+      .boxLogisticVariable {
+        margin-right: 2px;
+        margin-bottom: 25px;
+        width: 189px;
+        height: 186px;
+        background-color: #ffff;
+      }
+      .boxLogisticVariableTitle {
+        margin-top: 13px;
+        height: 28px;
+        border-bottom: 1px solid var(--activeUi);
+        margin-left: 12px;
+        margin-right: 12px;
+
+        span {
+          @include font-body03-regular;
+        }
+      }
+
+      img {
+        align-self: center;
+        width: 19px;
+        height: 19px;
+      }
+
+      .boxLogisticVariableContent {
+        .row {
+          padding-top: 16px;
+        }
+        .title {
+          @include font-helper-regular;
+        }
+        .value {
+          text-align: end;
+          @include font-helper-semibold;
+        }
+      }
+    }
+  }
+}

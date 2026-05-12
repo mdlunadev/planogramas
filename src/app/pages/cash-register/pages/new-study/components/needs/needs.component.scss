@@ -1,0 +1,127 @@
+@import '~@mercadona/styles/sass/mixins';
+@import 'scss/theme/_base-small';
+
+:host {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: white;
+  padding: 6px; //11px;
+}
+
+.table-container-needs {
+  height: 100% !important;
+  overflow: hidden;
+}
+
+//aqui no
+.data-and-needs-ctn {
+  width: 100%;
+  background-color: var(--field03);
+  padding: 10px 9px 5px 9px;
+  overflow-y: auto;
+  max-height: 116px;
+
+  .data-and-needs-title {
+    @include font-body01-semibold;
+    //margin-bottom: 8px;
+    margin-bottom: 4px;
+    color: var(--text03);
+  }
+
+  .data-and-needs-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead {
+      @include font-body03-semibold;
+      color: var(--text02);
+    }
+
+    tbody {
+      @include font-body03-regular; //Angular/
+      color: var(--text01);
+    }
+
+    .table-row {
+      &:last-child {
+        td {
+          padding-bottom: 0 !important;
+        }
+      }
+    }
+  }
+}
+
+.needs-ctn {
+  height: calc(100% - 116px);
+  background-color: white;
+  margin-top: 4px;
+
+  @media (max-height: 739px) {
+    height: calc(100% - 90px);
+  }
+
+  /* ----------- iPad Pro 10.5" ----------- */
+  /* ----------- iPad Pro 12.9" ----------- */
+  @include screen-lg {
+    height: calc(100% - 102px);
+  }
+
+  @include screen-xl {
+    height: calc(100% - 102px);
+  }
+
+  th.m-header-cell:not(:last-of-type) {
+    border-right: 1px solid var(--ui03) !important;
+    text-align: left;
+  }
+
+  .needs-table {
+    table-layout: fixed;
+    border-left: solid 1px var(--field02);
+
+    .m-column-need {
+      .highlight-positive {
+        color: green;
+      }
+
+      .highlight-negative {
+        color: red;
+      }
+    }
+
+    .m-column-sections {
+      .alert-dot {
+        height: 14px;
+        width: 14px;
+        background-color: #fab433;
+        border-radius: 50%;
+        display: inline-block;
+      }
+    }
+
+    .m-column-action {
+      width: 38.12px;
+      text-align: center;
+      padding: 0;
+    }
+
+    // .need-nodata-ctn {
+    //   height: 280px;
+    // }
+
+    .status-content {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .status-testing {
+        color: var(--support03);
+      }
+    }
+  }
+}

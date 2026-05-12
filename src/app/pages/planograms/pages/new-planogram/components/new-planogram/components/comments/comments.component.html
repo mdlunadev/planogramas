@@ -1,0 +1,27 @@
+<div class="product-item product-item--comment">
+  <div class="product-item__menu-container">
+    <div class="product-item__menu">
+      <button m-button buttonType="icon" [m-context-menu-trigger-for]="contextMenu">
+        <m-icon iconName="navigationMenuVerticalBoldSvg"></m-icon>
+      </button>
+      <m-context-menu #contextMenu>
+        <m-context-menu-item (click)="deleteComment.emit()">
+          {{ 'planogramas.tornillo_mcontextual_eliminar' | mTranslate }}
+          <m-icon iconName="binSvg"></m-icon>
+        </m-context-menu-item>
+      </m-context-menu>
+    </div>
+  </div>
+  <div class="product-item__description">
+    <div>
+      <textarea type="text" rows="4" maxlength="140" [(ngModel)]="comentario[0].comentario"></textarea>
+    </div>
+    <app-drag-drop
+      *ngIf="!isGroup"
+      id="element-group-product-{{ idRandom }}"
+      cdkDropListClass="product-item__element-group-list"
+      (dropEvent)="onDropEventComment($event)">
+      <ng-template let-comment> </ng-template>
+    </app-drag-drop>
+  </div>
+</div>

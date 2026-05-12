@@ -1,0 +1,18 @@
+<div class="pagination">
+  <div class="pagination__item-box" *ngIf="modulosContainer.length > 2">
+    <button (click)="scrollPagination.emit('racks-list-0')"><m-icon iconName="arrowLeft1BoldSvg"></m-icon></button>
+  </div>
+  <div
+    class="pagination__item-box"
+    ngClass="{{ itemInView[idxModulo] ? 'active' : '' }}"
+    *ngFor="let rackIte of modulosContainer; let idxModulo = index; trackBy: trackByFnModule">
+    <button (click)="scrollPagination.emit('racks-list-' + idxModulo)">
+      {{ idxModulo + 1 }}
+    </button>
+  </div>
+  <div class="pagination__item-box" *ngIf="modulosContainer.length > 2">
+    <button (click)="scrollPagination.emit('racks-list-' + (modulosContainer.length - 1))">
+      <m-icon iconName="arrowRight1BoldSvg"></m-icon>
+    </button>
+  </div>
+</div>

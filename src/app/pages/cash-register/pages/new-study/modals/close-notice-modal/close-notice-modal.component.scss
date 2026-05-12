@@ -1,0 +1,108 @@
+.closing-notice-custom {
+  &__title {
+    font-size: 16px;
+    line-height: 22px;
+    color: var(--text02);
+    margin-bottom: 10px;
+  }
+
+  &__alert {
+    display: flex;
+    flex-direction: row;
+
+    &__icon {
+      width: 40px;
+      color: var(--textWarning);
+    }
+
+    &__text {
+      max-width: 650px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 24px;
+    }
+  }
+
+  &__content-info {
+    font-size: 16px;
+    line-height: 22px;
+    color: var(--text02);
+    margin-bottom: 10px;
+  }
+
+  &__center-search-form-ctn {
+    display: flex;
+    justify-content: flex-end;
+    .center-search-form {
+      width: 267px;
+    }
+  }
+
+  &__table-ctn {
+    max-height: 38vh;
+
+    &.hidden {
+      display: none;
+    }
+
+    .m-column-selectable {
+      width: 5%;
+      text-align: center;
+    }
+
+    .m-column-center {
+      width: 25%;
+      text-align: left;
+    }
+
+    .m-column-saleCondition {
+      width: 20%;
+      text-align: left;
+    }
+
+    .m-column-openingDate {
+      width: 20%;
+      text-align: left;
+    }
+
+    .m-column-closingDate {
+      width: 20%;
+      text-align: left;
+    }
+
+    .m-column-distance {
+      width: 10%;
+      text-align: left;
+    }
+
+    .no-data-msg {
+      padding: 20px 0px 20px 0px;
+      width: 600px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-self: flex-end;
+    flex-direction: row-reverse;
+    margin-top: 16px;
+
+    button {
+      margin-left: 20px;
+    }
+  }
+
+  &__no-data-msg {
+    font-weight: 600;
+    text-align: center;
+    padding: 20px 0px 30px 0px;
+  }
+
+  cdk-virtual-scroll-viewport::ng-deep {
+    min-height: 38vh;
+    .cdk-virtual-scroll-content-wrapper {
+      border: 1px solid var(--activeUi) !important;
+    }
+  }
+}

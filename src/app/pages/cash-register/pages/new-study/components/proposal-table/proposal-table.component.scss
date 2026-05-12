@@ -1,0 +1,109 @@
+@import 'scss/theme/_base-small';
+:host {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+
+  @media (max-height: 739px) {
+    min-height: 26.5vh !important;
+  }
+  @include screen-xs {
+    min-height: 31vh !important;
+  }
+  @include screen-md {
+    min-height: 31vh !important;
+  }
+  @include screen-lg {
+    min-height: 31vh !important;
+  }
+  @include screen-xl {
+    min-height: 31vh !important;
+  }
+}
+.proposal-table-ctn {
+  border: solid 1px var(--field02);
+  //overflow: auto;
+  height: 100%;
+
+  table {
+    table-layout: fixed;
+    border-left: solid 1px var(--field02);
+  }
+
+  th {
+    border-right: 1px solid var(--ui03) !important;
+
+    &:last-child {
+      border-right: none !important;
+    }
+  }
+
+  td {
+    &.editable {
+      background-color: var(--field03) !important;
+
+      input {
+        background-color: transparent !important;
+        border-color: transparent !important;
+        outline: transparent !important;
+      }
+    }
+
+    &.editable.m-cell-editable-not-saved {
+      //background-color: var(--supportBack03) !important;
+
+      input {
+        background-color: transparent !important;
+        border-color: transparent !important;
+        outline: transparent !important;
+      }
+    }
+
+    &.editable.edited {
+      background-color: var(--supportBack03) !important;
+    }
+  }
+
+  .m-column-exit,
+  .m-column-furnitureType,
+  .m-column-eac,
+  .m-column-proposal .m-column-efc {
+    text-align: left;
+
+    &:nth-child(1) {
+      width: 20%;
+    }
+
+    &:nth-child(2) {
+      width: 32%;
+    }
+
+    &:nth-child(3) {
+      width: 14%;
+    }
+
+    &:nth-child(4) {
+      width: 20%;
+    }
+    &:nth-child(5) {
+      width: 14%;
+    }
+  }
+}
+
+.proposal-cell-ctn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.proposal-input {
+  max-width: 75% !important;
+}
+
+m-icon.proposal-updated {
+  color: var(--support04);
+}

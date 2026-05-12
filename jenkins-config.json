@@ -1,0 +1,31 @@
+{
+  "global": {
+    "appName": "cetp-front-cetp",
+    "appDomain": "dpet/espacio-en-tienda",
+    "appNotification": "juvillen@mercadona.es"
+  },
+  "node": {
+    "packageJsonPath": "./package.json",
+    "packageLockJsonPath": "./package-lock.json",
+    "buildDirPath": "./dist",
+    "registryTargetName": "producto-npm-release"
+  },
+  "docker": {
+    "dockerfilePath": "./Dockerfile",
+    "registryTargetName": "producto-docker-release"
+  },
+  "helm": {
+    "chartDirPath": "charts/cetp-front-cetp",
+    "repositoryTargetName": "producto-helm-release",
+    "devEnvValuesPath": "charts/env/values-dev.yaml",
+    "devNamespace": "cetp-front"
+  },
+  "checkmarx": {
+    "presetType": "ANGULAR",
+    "team": "cetp-front",
+    "includePatterns": "*.zip, *.war, *.ear, *.tgz"
+  },
+  "jira": {
+    "issuePrefix": "FWKA"
+  }
+}

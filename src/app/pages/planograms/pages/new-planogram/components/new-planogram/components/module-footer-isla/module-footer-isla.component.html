@@ -1,0 +1,12 @@
+<div class="drop-container-modules__items-footer__positions-name footer-isla">
+  <app-drag-drop
+    id="module-commentBase-{{ idxModulo }}"
+    cdkDropListClass="drop-planogram-comment"
+    cdkDragClass="drop-planogram-comment__items"
+    [data]="modulo.comentariosBase"
+    (dropEvent)="dropModuleComment($event)">
+    <ng-template let-comment>
+      <input type="text" [(ngModel)]="comment.comentario" />
+    </ng-template>
+  </app-drag-drop>
+</div>

@@ -1,0 +1,136 @@
+:host {
+  background-color: var(--field02);
+  height: calc(100vh - 72px);
+}
+
+.group-tables {
+  @media (max-width: 63em) {
+    height: auto !important;
+  }
+}
+
+.sales-detail-main {
+  padding: 0 25px 96px 25px;
+  background-color: var(--field02);
+
+  @media (max-width: 63em) {
+    padding-bottom: 6rem !important;
+  }
+
+  .sales-detail-header {
+    display: flex;
+    padding-top: 8px;
+
+    .sales-detail-header-title-ctn {
+      flex: 1;
+
+      span.sales-detail-title {
+        font-weight: 600;
+        font-size: 24px;
+        line-height: 33px;
+        margin-left: 13px;
+      }
+
+      span.sales-detail-center-title {
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 27px;
+      }
+    }
+
+    .sales-detail-header-actions {
+      flex: 1;
+      .export-detail-btn {
+        float: right;
+      }
+    }
+  }
+}
+
+.sales-detail-content {
+  height: 70vh !important;
+  background-color: white;
+}
+
+.sales-detail-chart {
+  width: 90%;
+}
+
+.sales-detail-total-label {
+  width: 6%;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.m-chart-legend-container {
+  align-items: center !important;
+  justify-content: center !important;
+  display: flex !important;
+}
+
+.footer-buttons {
+  padding: 0 32px 24px 32px;
+  background-color: var(--field02);
+}
+
+//aqui no
+.container-sales-detail-search {
+  width: 100%;
+  background-color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.sales-detail-content {
+  height: 80%; //66%;//70%;80%
+
+  .container-table-buttons {
+    height: 100%;
+    flex-direction: column;
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.group-container {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-footer {
+  position: fixed;
+  z-index: 101;
+  bottom: 0px;
+  width: 100%;
+  min-height: 74px;
+  padding: 13px 32px;
+  background-color: white;
+
+  div {
+    width: 144px;
+
+    @media (max-width: 375px) {
+      width: 100%;
+    }
+
+    button {
+      width: 144px;
+      height: 48px;
+
+      &.sales-detail-save-btn {
+        margin-left: 16px;
+      }
+
+      @media (max-width: 375px) {
+        width: 100%;
+
+        &.sales-detail-save-btn {
+          margin-left: 0;
+          margin-top: 6px;
+        }
+      }
+    }
+  }
+}

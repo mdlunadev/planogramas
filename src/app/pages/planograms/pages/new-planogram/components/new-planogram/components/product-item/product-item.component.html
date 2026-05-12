@@ -1,0 +1,72 @@
+<div [class]="product.comentarios.length ? 'product-item product-item--w-comment' : 'product-item'">
+  <app-drag-drop
+    *ngIf="!isGroup"
+    id="element-group-product-{{ product.codigo }}"
+    orientation="vertical"
+    cdkDropListClass="product-item__element-group-list"
+    (dropEvent)="dropEventProduct.emit($event)">
+    <ng-template let-comment> </ng-template>
+  </app-drag-drop>
+  <div class="product-item__info-container">
+    <div class="product-item__menu-container">
+      <p class="product-item__detail">{{ product.utd | mDecimal: '1.0-1':'en' }} UTD</p>
+      <div class="product-item__menu">
+        <button m-button buttonType="icon" [m-context-menu-trigger-for]="contextMenu">
+          <m-icon iconName="navigationMenuVerticalBoldSvg"></m-icon>
+        </button>
+        <m-context-menu #contextMenu>
+          <m-context-menu-item (click)="deleteProduct.emit(product)">
+            {{ 'planogramas.tornillo_mcontextual_eliminar' | mTranslate }}
+            <m-icon iconName="binSvg"></m-icon>
+          </m-context-menu-item>
+          <m-context-menu-item (click)="duplicateProduct.emit(product)">
+            {{ 'planogramas.tornillo_mcontextual_duplicar' | mTranslate }}
+            <m-icon iconName="commonFileDouble2Svg"></m-icon>
+          </m-context-menu-item>
+          <m-context-menu-item (click)="showProductDetailDialog(product)" [disabled]="product.estado === 'S'">
+            {{ 'planogramas.tornillo_mcontextual_informacion' | mTranslate }}
+            <m-icon iconName="informationCircleSvg"></m-icon>
+          </m-context-menu-item>
+        </m-context-menu>
+      </div>
+    </div>
+
+    <div class="product-item__img-container">
+      <img
+        class="product-item__img"
+        [src]="product.imgFile ? (product.imgFile | imgBase64) : './assets/img/img-empty.png'"
+        [alt]="product.descripcion" />
+    </div>
+    <div class="product-item__description-text">
+      <p class="product-item__item-box-title">
+        <span>{{ product.codigo | changeProductCode }}</span>
+      </p>
+      <p class="product-item__item-box-title">{{ product.descripcion }}</p>
+      <div class="products-list__status-container">
+        <app-product-status [isDuplicate]="product.esDuplicado" [status]="product.estado"></app-product-status>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  id="product-comment-{{ product.codigo }}"
+  cdkDropList
+  [cdkDropListData]="product.comentarios"
+  [class]="product.comentarios.length === 0 ? 'product-item__box-comment empty' : 'product-item__box-comment'"
+  [cdkDropListConnectedTo]="dragDropService.dropLists"
+  [cdkDropListEnterPredicate]="dragDropService.allowDropPredicate"
+  (cdkDropListDropped)="dropProductComment($event)"
+  [cdkDropListOrientation]="'vertical'"
+  cdkDropListSortingDisabled>
+  <div
+    *ngFor="let item of product.comentarios; trackBy: trackByFn"
+    [class]="
+      item.comentario.length > 21 ? 'product-item__box-comment__item big-comment' : 'product-item__box-comment__item'
+    "
+    cdkDrag
+    (cdkDragMoved)="dragDropService.dragMoved($event)"
+    (cdkDragReleased)="dragDropService.dragReleased($event)">
+    <textarea type="text" rows="2" maxlength="38" placeholder="Comentario" [(ngModel)]="item.comentario"></textarea>
+  </div>
+</div>

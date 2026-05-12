@@ -1,0 +1,133 @@
+<!-- <div class="row m-0 align-items-center study-search-ctn border-1"> -->
+<form
+  [formGroup]="studySearchForm"
+  style="padding-left: 8px; padding-right: 8px"
+  class="row row-cols-sm-3 mx-auto m-0 pb-2 pb-sm-0 pb-md-0 align-items-center study-search-ctn border-1">
+  <div class="col-auto order-sm-1 p-0">
+    <m-radio-group formControlName="selectionType" alignment="vertical" size="small">
+      <m-radio-button [value]="'A'"> {{ 'cajas.seleccion.periodo' | mTranslate }} </m-radio-button>
+      <m-radio-button [value]="'P'"> {{ 'cajas.seleccion.fechas' | mTranslate }} </m-radio-button>
+    </m-radio-group>
+  </div>
+  <div class="col-12 col-md-9 mx-auto order-sm-3 p-0">
+    <div class="row" [ngClass]="{ 'row-cols-sm-5': !anchorSelection, 'row-cols-sm-6': anchorSelection }">
+      <div class="col-xs-12 pe-md-1">
+        <m-form-field size="small" [label]="'cajas.centro' | mTranslate">
+          <input
+            m-input
+            m-spinner
+            placeholder="Buscar"
+            autocomplete="off"
+            #tooltip="m-tooltip"
+            [m-tooltip]="centerSelectedDescription"
+            formControlName="center"
+            maxlength="4"
+            (keyup.enter)="onRequestPreviousStudy()" />
+          <button m-button buttonType="flat" size="small" (click)="onRequestPreviousStudy()">
+            <m-icon iconName="search1BoldSvg"></m-icon>
+          </button>
+        </m-form-field>
+      </div>
+      <div class="col-xs-12 ps-md-1 pe-md-1">
+        <m-form-field
+          size="small"
+          id="calculationType"
+          class="study-search-input"
+          [label]="'cajas.tipo_calculo_label' | mTranslate">
+          <m-select
+            [options]="calculationType"
+            [valueKey]="'id'"
+            [labelKey]="'name'"
+            [placeholder]="'Seleccionar'"
+            formControlName="calculationType"
+            optionsContainerMaxHeight="13.875rem">
+          </m-select>
+        </m-form-field>
+      </div>
+      <div class="col-xs-12 ps-md-1 pe-md-1">
+        <m-form-field
+          size="small"
+          id="bestSellingDays"
+          class="study-search-input"
+          [label]="'cajas.dias_mas_venta_label' | mTranslate">
+          <m-select
+            [options]="bestSellingDays"
+            [placeholder]="'Seleccionar'"
+            formControlName="bestSellingDays"
+            optionsContainerMaxHeight="13.875rem">
+          </m-select>
+        </m-form-field>
+      </div>
+      <div *ngIf="anchorSelection" class="col-xs-12 ps-md-1 pe-md-1">
+        <m-form-field size="small" id="from" class="study-search-input" [label]="'cajas.ancla_desde' | mTranslate">
+          <m-select
+            [options]="dateFromOptions"
+            [valueKey]="'date'"
+            [labelKey]="'description'"
+            [placeholder]="'Seleccionar'"
+            formControlName="from"
+            value="08-20"
+            optionsContainerMaxHeight="13.875rem">
+          </m-select>
+        </m-form-field>
+      </div>
+      <div *ngIf="anchorSelection" class="col-xs-12 ps-md-1 pe-md-1">
+        <m-form-field size="small" id="to" class="study-search-input" [label]="'cajas.ancla_hasta' | mTranslate">
+          <m-select
+            [options]="dateToOptions"
+            [valueKey]="'date'"
+            [labelKey]="'description'"
+            [placeholder]="'Seleccionar'"
+            formControlName="to"
+            optionsContainerMaxHeight="13.875rem">
+          </m-select>
+        </m-form-field>
+      </div>
+      <div *ngIf="!anchorSelection" class="col-xs-12 ps-md-1 pe-md-1">
+        <m-form-field size="small" id="dates" class="study-search-input" [label]="'cajas.fechas_label' | mTranslate">
+          <m-select
+            [options]="dateSelectionOptions"
+            [valueKey]="'date'"
+            [labelKey]="'description'"
+            [multiple]="true"
+            [placeholder]="'Seleccionar'"
+            formControlName="dates"
+            optionsContainerMaxHeight="13.875rem">
+          </m-select>
+        </m-form-field>
+      </div>
+      <div class="col-xs-12 ps-md-1">
+        <m-form-field size="small" class="study-search-input" [label]="'cajas.incremento' | mTranslate">
+          <input m-input formControlName="increase" placeholder="%" maxlength="6" autocomplete="off" />
+        </m-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="order-sm-2 order-md-3 col-xs-12 ms-sm-auto col-md-1 mx-md-auto me-0 me-md-0 ms-md-0 p-0 ps-md-0 pe-md-0">
+    <button
+      class="calc-study-btn col-12 justify-content-center"
+      m-button
+      size="small"
+      buttonType="outline"
+      [disabled]="calculateButtonDisabled"
+      (click)="onOpenCloseCentersModal(templateTest1)">
+      {{ 'cajas.acciones.calcular' | mTranslate }}
+    </button>
+  </div>
+</form>
+<!-- </div> -->
+
+<!-- Close Notice Modal -->
+<ng-template #templateTest1 let-data let-ref="dialogRef">
+  <m-dialog-card [dialogRef]="ref">
+    <m-dialog-card-close-icon>
+      <m-icon iconName="removeBoldSvg"></m-icon>
+    </m-dialog-card-close-icon>
+    <app-close-notice-modal
+      [calculationRequestParams]="formSelection"
+      [closeCenters]="closeCenters"
+      [modalRef]="ref"
+      (calculationRequestCodeEmitted)="setCalculationRequestCode($event)">
+    </app-close-notice-modal>
+  </m-dialog-card>
+</ng-template>

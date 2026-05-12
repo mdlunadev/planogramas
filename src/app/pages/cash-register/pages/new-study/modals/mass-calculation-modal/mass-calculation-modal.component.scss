@@ -1,0 +1,141 @@
+.mass-calculation-modal-ctn.mass-all {
+  height: 267px;
+  width: 937px;
+}
+
+.mass-calculation-modal-ctn.mass-selectable-close {
+  height: 942px;
+  width: 1369px;
+  max-height: 100vh;
+}
+
+.mass-calculation-modal-ctn.mass-selectable-open {
+  height: 1153px;
+  width: 1369px;
+  max-height: 100vh;
+}
+
+.mass-calculation-modal-ctn {
+  max-width: 100%;
+
+  .mass-calculation-selection {
+    display: flex;
+    flex-direction: row;
+
+    .mass-calculation-selection-info {
+      flex: 1;
+    }
+
+    form {
+      min-width: 308px;
+    }
+  }
+
+  .mass-calculation-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    .add-centers-ctn {
+      height: 100%;
+      display: flex;
+      flex: 1;
+      flex-direction: row;
+      max-height: 670px;
+
+      .add-centers-list {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        max-height: 649px;
+        background-color: var(--field02);
+        margin-right: 8px;
+        padding-bottom: 15px;
+        padding-left: 9px;
+        padding-right: 9px;
+
+        .centers-to-add-header {
+          height: 58px;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+
+          .centers-to-add-title {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 22px;
+          }
+
+          .centers-to-add-search {
+            flex: 1;
+            .centers-to-add-search-input {
+              margin-top: 10px;
+            }
+          }
+        }
+
+        .centers-to-add-list-ctn {
+          flex: 1;
+
+          m-list {
+            m-list-advanced-item {
+              height: 48px !important;
+            }
+          }
+        }
+      }
+
+      .added-centers-list {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        max-height: 649px;
+        background-color: var(--field02);
+        margin-left: 8px;
+        padding-bottom: 15px;
+        padding-left: 9px;
+        padding-right: 9px;
+
+        .added-centers-list-header {
+          box-sizing: border-box;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          height: 58px;
+          font-size: 16px;
+          font-weight: 600;
+          line-height: 22px;
+        }
+
+        .added-centers-list-ctn {
+          flex: 1;
+
+          m-list {
+            m-list-advanced-item {
+              height: 48px !important;
+            }
+          }
+        }
+      }
+    }
+
+    .actions-textarea-ctn {
+      margin-top: 5px;
+      margin-bottom: 25px;
+    }
+
+    // .add-centers-textarea-ctn{
+    //   .observations-textarea{
+    //     height: 116px;
+    //   }
+    // }
+  }
+
+  m-dialog-card-actions {
+    margin-top: 26px;
+    button {
+      margin-left: 10px;
+    }
+  }
+}

@@ -1,0 +1,79 @@
+<form
+  [formGroup]="historicalSearchForm"
+  style="padding-left: 8px; padding-right: 8px"
+  class="row row-cols-sm-2 mx-auto m-0 pb-2 pb-sm-0 pb-md-0 align-items-center historical-search-form border-1">
+  <div class="col-12 col-md-10">
+    <div class="row row-cols-sm-5">
+      <div class="col-xs-12">
+        <m-form-field size="small" [label]="'cajas.centro_label' | mTranslate">
+          <input
+            m-input
+            m-spinner
+            placeholder="Buscar"
+            autocomplete="off"
+            [m-tooltip]="searchedCenterDescription"
+            formControlName="center"
+            maxlength="4" />
+          <button m-button buttonType="flat" size="small">
+            <m-icon iconName="search1BoldSvg"></m-icon>
+          </button>
+        </m-form-field>
+      </div>
+      <div class="col-xs-12">
+        <m-form-field size="small" id="calculationType" [label]="'cajas.tipo_estudio' | mTranslate">
+          <m-select
+            [options]="calculationType"
+            [valueKey]="'id'"
+            [labelKey]="'name'"
+            [placeholder]="'Seleccionar'"
+            formControlName="calculationType"
+            optionsContainerMaxHeight="13.875rem"
+            ngDefaultControl>
+          </m-select>
+        </m-form-field>
+      </div>
+      <div class="col-xs-12">
+        <m-form-field size="small" id="calculationStatus" [label]="'cajas.estado' | mTranslate">
+          <m-select
+            [options]="calculationStatus"
+            [valueKey]="'id'"
+            [labelKey]="'name'"
+            [placeholder]="'Seleccionar'"
+            formControlName="calculationStatus"
+            optionsContainerMaxHeight="13.875rem"
+            ngDefaultControl>
+          </m-select>
+        </m-form-field>
+      </div>
+      <div class="col-xs-12">
+        <m-form-field size="small" id="dateRangeFrom" [label]="'cajas.fecha_desde' | mTranslate">
+          <m-month-year-picker
+            formControlName="dateRangeFrom"
+            (ngModelChange)="monthYearSelectionChange()"
+            ngDefaultControl>
+          </m-month-year-picker>
+        </m-form-field>
+      </div>
+      <div class="col-xs-12">
+        <m-form-field size="small" id="dateRangeTo" [label]="'cajas.fecha_hasta' | mTranslate">
+          <m-month-year-picker
+            formControlName="dateRangeTo"
+            (ngModelChange)="monthYearSelectionChange()"
+            ngDefaultControl>
+          </m-month-year-picker>
+        </m-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 col-md-2 justify-content-end d-flex">
+    <button
+      class="filter-search-btn justify-content-center"
+      m-button
+      size="small"
+      buttonType="outline"
+      [disabled]="isFilterBtnDisabled"
+      (click)="sendSearchParamsToHistorical()">
+      {{ 'cajas.acciones.visualizar' | mTranslate }}
+    </button>
+  </div>
+</form>
