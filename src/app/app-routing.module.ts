@@ -3,7 +3,6 @@ import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 import { MPageNotFoundComponent } from '@mercadona/core-ui/page-not-found';
 import { UnauthorizedComponent } from './core/components/unauthorized/unauthorized.component';
 import { RouterMenu } from './core/config/router';
-import { PlanogramPermissionsGuard } from './core/guards/planogram-permissions.guard';
 
 // IMPORTANT: Do not use the "error" route as it will be overwritten by the Core module. More info:
 // https://mus.mercadona.com/39eafa15b/p/014302-page-error/b/44f1f3
@@ -22,7 +21,7 @@ const routes: Routes = [
   },
   {
     path: RouterMenu.CASH_REGISTER,
-    loadChildren: () => import('./pages/cash-register/cash-regisnvter.module').then((m) => m.CashRegisterModule),
+    loadChildren: () => import('./pages/cash-register/cash-register.module').then((m) => m.CashRegisterModule),
     data: { breadcrumb: 'cajas.breadcrumb.home' }
   },
   {

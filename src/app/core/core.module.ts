@@ -13,7 +13,7 @@ import { HeaderComponent } from './components/header/header.component';
 import { LoadingComponent } from './components/loading/loading.component';
 import { HeaderInterceptor } from './interceptor/header.interceptor';
 import { LoadingInterceptor } from './interceptor/loading.interceptor';
-// import { MocksInterceptor } from './interceptor/mocks.interceptor';
+import { MocksInterceptor } from './interceptor/mocks.interceptor';
 
 const MERCADONA_MODULES = [
   MSpinnerModule,
@@ -28,9 +28,9 @@ const COMPONENTS = [HeaderComponent, LoadingComponent];
 const MODULES = [CommonModule, RouterModule];
 const PROVIDERS = [
   { provide: LOCALE_ID, useValue: 'es-ES' },
+  { provide: HTTP_INTERCEPTORS, useClass: MocksInterceptor, multi: true },
   { provide: HTTP_INTERCEPTORS, useClass: LoadingInterceptor, multi: true },
   { provide: HTTP_INTERCEPTORS, useClass: HeaderInterceptor, multi: true }
-  // { provide: HTTP_INTERCEPTORS, useClass: MocksInterceptor, multi: true }
 ];
 
 @NgModule({

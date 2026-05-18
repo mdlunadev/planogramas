@@ -11,25 +11,21 @@ import { MIconService } from '@mercadona/icons';
 import { addBoldSvg, removeBoldSvg } from '@mercadona/icons/svg';
 import { FAMILIES_PICTOGRAM } from '@pages/planograms/config/pictograms-families';
 import { PlanogramCreateStateEnum } from '@pages/planograms/config/planogrma-create-state';
-import { PlanogramActionMenuEnum, PlanogramActionMenuType, PLANOGRAM_ACTION_MENU } from '@pages/planograms/model';
+import { PLANOGRAM_ACTION_MENU, PlanogramActionMenuEnum, PlanogramActionMenuType } from '@pages/planograms/model';
 import { PublicationStatusEnum, PublicationStatusType } from '@pages/planograms/model/publication-status';
 import { ShowStructure } from '@pages/planograms/model/show-structure';
 import { NewPlanogramService } from '@pages/planograms/service/new-planogram.service';
 import { PlanogramService } from '@pages/planograms/service/planogram.service';
 import {
   FamiliasSummary,
-  FamiliesCheckAnchorBase,
-  FamiliesCheckAnchorDatosResponse,
-  FamiliesCheckAnchorRequest,
   Planograma,
   PlanogramsSummary,
   PlanogramsSummaryItem
 } from 'app/api/models';
-import { FamiliesApiService } from 'app/api/services/families/families-api.service';
 import { RouterMenu } from 'app/core/config/router';
 import { AuthenticationService } from 'app/core/service/auth/autentication.service';
 import { Observable, Subscription } from 'rxjs';
-import { filter, map, mergeMap, tap } from 'rxjs/operators';
+import { map, tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-planogram-list',
@@ -49,9 +45,6 @@ export class PlanogramListComponent implements OnInit, OnDestroy {
   private subs = new Subscription();
   role$ = this.authenticationService.role$;
 
-  familiesSelectedAnchor: FamiliesCheckAnchorBase[] = [];
-  familias: FamiliesCheckAnchorRequest;
-
   constructor(
     mIconService: MIconService,
     private planogramService: PlanogramService,
@@ -59,8 +52,7 @@ export class PlanogramListComponent implements OnInit, OnDestroy {
     private mSnackbarService: MSnackbarService,
     private newPlanogramService: NewPlanogramService,
     private router: Router,
-    private authenticationService: AuthenticationService,
-    private familiesApiService: FamiliesApiService
+    private authenticationService: AuthenticationService
   ) {
     mIconService.registerIcon(removeBoldSvg, addBoldSvg);
   }
@@ -184,21 +176,12 @@ export class PlanogramListComponent implements OnInit, OnDestroy {
     }
   }
   doublePlanogram(planogram: PlanogramsSummaryItem) {
-    // eslint-disable-next-line @typescript-eslint/no-shadow
-    this.checkFamiliesAnchor(planogram).subscribe((checkFamiliesAnchorResponse) => {
-      if (checkFamiliesAnchorResponse.anclaDistinta) {
-        this.dialagoAlertDistinctAnchor();
-      } else if (!checkFamiliesAnchorResponse.anclaCalculada) {
-        this.dialagoAlertCalculatingAnchor();
-      } else {
-        this.planogramService.getPlanogramById(planogram.codigo).subscribe((rs: Planograma) => {
-          const planogramClean = this.planogramService.cleanCodePlanogram(rs);
-          planogramClean.action = PlanogramCreateStateEnum.DOUBLE;
-          planogramClean.estado = PublicationStatusEnum.DRAFT;
-          this.planogramService.setPalongramSelected(planogramClean);
-          this.router.navigate([RouterMenu.PLANOGRAMS, RouterMenu.NEW_PLANOGRAMS, RouterMenu.NEW_PLANOGRAMS_CREATE]);
-        });
-      }
+    this.planogramService.getPlanogramById(planogram.codigo).subscribe((rs: Planograma) => {
+      const planogramClean = this.planogramService.cleanCodePlanogram(rs);
+      planogramClean.action = PlanogramCreateStateEnum.DOUBLE;
+      planogramClean.estado = PublicationStatusEnum.DRAFT;
+      this.planogramService.setPalongramSelected(planogramClean);
+      this.router.navigate([RouterMenu.PLANOGRAMS, RouterMenu.NEW_PLANOGRAMS, RouterMenu.NEW_PLANOGRAMS_CREATE]);
     });
   }
 
@@ -260,20 +243,8 @@ export class PlanogramListComponent implements OnInit, OnDestroy {
   };
 
   editPlanogram(planogram: PlanogramsSummaryItem) {
-    // eslint-disable-next-line @typescript-eslint/no-shadow
-    this.checkFamiliesAnchor(planogram)
+    this.planogramService.getPlanogramById(planogram.codigo)
       .pipe(
-        tap((checkFamiliesAnchorResponse) => {
-          if (checkFamiliesAnchorResponse.anclaDistinta) {
-            this.dialagoAlertDistinctAnchor();
-          } else if (!checkFamiliesAnchorResponse.anclaCalculada) {
-            this.dialagoAlertCalculatingAnchor();
-          }
-        }),
-        filter((checkFamiliesAnchorResponse) =>
-          !checkFamiliesAnchorResponse.anclaDistinta && checkFamiliesAnchorResponse.anclaCalculada ? true : false
-        ),
-        mergeMap(() => this.planogramService.getPlanogramById(planogram.codigo)),
         tap((planograma: Planograma) => {
           planograma.action = PlanogramCreateStateEnum.EDIT;
           this.planogramService.setPalongramSelected(planograma);
@@ -332,39 +303,5 @@ export class PlanogramListComponent implements OnInit, OnDestroy {
       maxHeight: '80%'
     });
     ref.afterClosed().subscribe(() => {});
-  }
-
-  checkFamiliesAnchor = (planogram: PlanogramsSummaryItem): Observable<FamiliesCheckAnchorDatosResponse> => {
-    this.familiesSelectedAnchor = [];
-    planogram.familias.forEach((value, index) => {
-      this.familiesSelectedAnchor[index] = {
-        codigoFamilia: value.codigoFamilia,
-        codigoEstructura: value.estructura.codigoEstructura,
-        versionFamilia: value.versionFamilia,
-        esFamiliaBorrada: value.esFamiliaBorrada,
-        esFamiliaMMFF: value.esFamiliaMMFF
-      };
-    });
-    this.familias = { familias: this.familiesSelectedAnchor };
-
-    return this.familiesApiService.checkFamiliesAnchor(this.familias);
-  };
-
-  dialagoAlertDistinctAnchor() {
-    const dialogAlertData: MDialogAlertData = {
-      message: `El Planograma tiene familias con diferentes anclas. Unifica el ancla para poder calcular las UTD.`,
-      infoLabel: `Información`,
-      buttonLabel: 'Cerrar'
-    };
-    this.dialogService.openAlert(dialogAlertData);
-  }
-
-  dialagoAlertCalculatingAnchor() {
-    const dialogAlertData: MDialogAlertData = {
-      message: `Se están calculando las UTD de las familias del Planograma. Intenténtelo de nuevo en unos instantes.`,
-      infoLabel: `Información`,
-      buttonLabel: 'Cerrar'
-    };
-    this.dialogService.openAlert(dialogAlertData);
   }
 }

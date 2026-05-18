@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, isDevMode } from '@angular/core';
 import { environment } from '@environment';
 import { MAuthTokenService, MAuthTokenUser, MToken } from '@mercadona/core/auth-token';
 import { OperationGroup, PlanogramRoleEnum } from '@pages/planograms/config/planogram-role';
@@ -50,6 +50,14 @@ export class AuthenticationService {
   }
 
   private isAuthenticatedFn = () => {
+    // En modo desarrollo, establecemos directamente el rol sin autenticación
+    if (isDevMode()) {
+      this.isAuthenticatedSource = true;
+      this.hasPersmissonSource = true;
+      this.roleSource.next(PlanogramRoleEnum.MANAGER);
+      return;
+    }
+
     this.authTokenService.isAuthenticated$.subscribe((isAuthenticated) => {
       if (isAuthenticated) {
         this.isAuthenticatedSource = isAuthenticated;

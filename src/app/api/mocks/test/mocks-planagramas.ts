@@ -1,4 +1,5 @@
 import { PlanogramsSummaryResponse } from "app/api/models";
+import { PublicationStatusEnum } from "app/pages/planograms/model/publication-status";
 
 export const MocksPlanogramas: PlanogramsSummaryResponse =  {
   datos: {
@@ -44,7 +45,7 @@ export const MocksPlanogramas: PlanogramsSummaryResponse =  {
               }
             }],
             geografia: "Comunidades Autónomas de: Catalunya, Comunidad De Madrid, Comunitat Valenciana\n y \nComunidades Autónomas de: Andalucía, Extremadura",
-            estado: "B",
+            estado: PublicationStatusEnum.DRAFT,
             otrasVersiones: true,
             fecha: "2021-12-02",
             usuario: "Alicia García"
@@ -70,7 +71,7 @@ export const MocksPlanogramas: PlanogramsSummaryResponse =  {
               }
             }],
             geografia: "Comunidades Autónomas de: Catalunya, Comunidad De Madrid, Comunitat Valenciana\n y \nComunidades Autónomas de: Andalucía, Extremadura",
-            estado: "P",
+            estado: PublicationStatusEnum.PUBLISHED,
             otrasVersiones: true,
             fecha: "2021-12-02",
             usuario: "Alicia García"
@@ -101,7 +102,7 @@ export const MocksPlanogramas: PlanogramsSummaryResponse =  {
               }
             }],
             geografia: "Catalunya, Comunidad De Madrid, Comunitat Valenciana\n y \nComunidades Autónomas de: Andalucía, Extremadura",
-            estado: "M",
+            estado: PublicationStatusEnum.PUBLISHED_CHANGE,
             otrasVersiones: true,
             fecha: "2021-12-02",
             usuario: "Alicia García"
@@ -127,7 +128,7 @@ export const MocksPlanogramas: PlanogramsSummaryResponse =  {
               }
             }],
             geografia: "Comunidades Autónomas de: Catalunya, Comunidad De Madrid, Comunitat Valenciana\n y \nComunidades Autónomas de: Andalucía, Extremadura",
-            estado: "H",
+            estado: PublicationStatusEnum.HISTORICAL,
             otrasVersiones: true,
             fecha: "2021-12-02",
             usuario: "Alicia García"
@@ -153,7 +154,7 @@ export const MocksPlanogramas: PlanogramsSummaryResponse =  {
               }
             }],
             geografia: "Comunitat Valenciana y Comunidades Autónomas de: Andalucía, Extremadura",
-            estado: "M",
+            estado: PublicationStatusEnum.PUBLISHED_CHANGE,
             otrasVersiones: true,
             fecha: "2021-12-02",
             usuario: "Alicia García"
@@ -179,7 +180,7 @@ export const MocksPlanogramas: PlanogramsSummaryResponse =  {
               }
             }],
             geografia: "Catalunya, Comunidad De Madrid, Comunitat Valenciana\n y \nComunidades Autónomas de: Andalucía, Extremadura",
-            estado: "P",
+            estado: PublicationStatusEnum.PUBLISHED,
             otrasVersiones: true,
             fecha: "2021-12-02",
             usuario: "Alicia García"
@@ -205,7 +206,7 @@ export const MocksPlanogramas: PlanogramsSummaryResponse =  {
               }
             }],
             geografia: "Catalunya, Comunidad De Madrid y Comunidades Autónomas de: Andalucía, Extremadura",
-            estado: "P",
+            estado: "P" as PublicationStatusEnum,
             otrasVersiones: true,
             fecha: "2021-12-02",
             usuario: "Alicia García"
@@ -231,7 +232,7 @@ export const MocksPlanogramas: PlanogramsSummaryResponse =  {
               }
             }],
             geografia: "Comunidades Autónomas de: Catalunya, Comunidad De Madrid, Comunitat Valenciana\n y \nComunidades Autónomas de: Andalucía, Extremadura",
-            estado: "P",
+            estado: PublicationStatusEnum.PUBLISHED,
             otrasVersiones: true,
             fecha: "2021-12-02",
             usuario: "Alicia García"
@@ -257,7 +258,7 @@ export const MocksPlanogramas: PlanogramsSummaryResponse =  {
               }
             }],
             geografia: "Comunidad De Madrid",
-            estado: "P",
+            estado: PublicationStatusEnum.PUBLISHED,
             otrasVersiones: true,
             fecha: "2021-12-02",
             usuario: "Alicia García"
@@ -283,7 +284,7 @@ export const MocksPlanogramas: PlanogramsSummaryResponse =  {
               }
             }],
             geografia: "Comunidades Autónomas de: Catalunya, Comunidad De Madrid, Comunitat Valenciana\n y \nComunidades Autónomas de: Andalucía, Extremadura",
-            estado: "P",
+            estado: PublicationStatusEnum.PUBLISHED,
             otrasVersiones: true,
             fecha: "2021-12-02",
             usuario: "Alicia García"
@@ -373,7 +374,7 @@ export const MocksPlanogramVersion = {
       usuarioCreacion: 'Malvamor',
       cambios: ['Se eliminaron 3 módulos', 'Cambio de Geografía', 'Esto es una parrafada para que se concidere el elipsis, "en un lugar de la mancha de cuyo nombre no quiero acordarme".'],
       esVersionActual: true,
-      estado: 'D'
+      estado: PublicationStatusEnum.DRAFT
     },
     {
       version: 2,

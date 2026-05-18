@@ -39,8 +39,9 @@ import { appReducers } from './core/store/app.reducer';
     }),
     MPageNotFoundModule,
     MPageErrorModule.forRoot(),
+    // Deshabilitado temporalmente para builds locales/CI sin autenticación real.
     MAuthTokenModule.forRoot({
-      authOnAppStart: true,
+      authOnAppStart: false,
       clientId: environment.configToken.clientId,
       stsServer: environment.configToken.stsServer,
       resource: environment.configToken.resource,
