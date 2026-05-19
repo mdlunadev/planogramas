@@ -16,10 +16,11 @@ import { PlanogramRoleEnum, PlanogramRoleType } from '@pages/planograms/config/p
 import { PublicationStatusEnum, PublicationStatusType } from '@pages/planograms/model/publication-status';
 import { ShowStructure, ShowStructureType } from '@pages/planograms/model/show-structure';
 import { PlanogramService } from '@pages/planograms/service/planogram.service';
-import { FamiliasSummary } from 'app/api/models';
+import { FamiliasSummary, Planograma } from 'app/api/models';
 import { Structures } from 'app/api/models/structures.interface';
 import { RouterMenu } from 'app/core/config/router';
 import { DictionaryService } from 'app/core/service/dictionary/dictionary.service';
+import { PLANOGRAM_DB_STORES, PlanogramIndexDbService } from 'app/core/service/planogram-indexdb.service';
 import { of, Subscription, zip } from 'rxjs';
 import { filter, first, map, mergeMap, pluck, tap } from 'rxjs/operators';
 
@@ -37,7 +38,7 @@ export class PlanogramMenuComponent implements OnInit, OnChanges, OnDestroy {
   showStructureList = ShowStructure;
   showStructure!: ShowStructureType;
   publicationStatusList = PublicationStatusEnum;
-  publicationStatus!: PublicationStatusType;
+  publicationStatus: PublicationStatusType | null = null;
   structurs: number[] = [];
   familiesCode: number[] = [];
   modulos: number[] = [];
@@ -54,7 +55,8 @@ export class PlanogramMenuComponent implements OnInit, OnChanges, OnDestroy {
     private planogramaService: PlanogramService,
     private dictionaryService: DictionaryService,
     private planogramService: PlanogramService,
-    private router: Router
+    private router: Router,
+    private planogramIndexDbService: PlanogramIndexDbService
   ) {
     iconService.registerIcon(addCircleSvg, commonFileDownloadSvg, listBulletsSvg, layoutModule1Svg);
   }
@@ -106,7 +108,13 @@ export class PlanogramMenuComponent implements OnInit, OnChanges, OnDestroy {
         .subscribe(({ showStruture, publicationStatus }) => {
           this.showStructure = showStruture;
           this.publicationStatus = publicationStatus;
+          this.refreshFamiliesList();
         })
+    );
+    this.subs.add(
+      this.planogramaService.publicationStatus$
+        .pipe(tap((publicationStatus) => (this.publicationStatus = publicationStatus)))
+        .subscribe(() => this.refreshFamiliesList())
     );
     this.subs.add(
       zip(this.planogramaService.structurs$, this.planogramaService.familiesSelected$)
@@ -115,18 +123,10 @@ export class PlanogramMenuComponent implements OnInit, OnChanges, OnDestroy {
           map(([structurs, families]) => ({ structurs, families }))
         )
         .subscribe(({ structurs, families }) => {
-          if (structurs.length) {
-            this.structurs = structurs;
-            this.families = families;
-            this.familiesCode = families.map((m) => m.clave);
-            this.dictionaryService.getFamilies(structurs, true, true).subscribe((familiesList) => {
-              if (this.structurs.length < 2) {
-                this.familiesList = this.planogramService.handledDescriptionFamilies(familiesList, false);
-              } else {
-                this.familiesList = this.planogramService.handledDescriptionFamilies(familiesList, true);
-              }
-            });
-          }
+          this.structurs = structurs;
+          this.families = families;
+          this.familiesCode = families.map((m) => m.clave);
+          this.refreshFamiliesList();
         })
     );
   }
@@ -142,31 +142,27 @@ export class PlanogramMenuComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   selectEstructuras = ($event: number[]): void => {
-    if ($event?.length) {
-      this.getFamilesList($event);
-    } else {
-      this.familiesCode = [];
-      this.familiesSelected = [];
-      this.modulos = [];
-      this.familiesList = [];
-      this.modulesLits = [];
-
-      this.planogramaService.setFamilies(this.familiesSelected);
-      this.planogramaService.setRacks(this.modulos);
-      this.planogramaService.setFamiliesList(this.familiesList);
-    }
+    this.structurs = $event || [];
     this.planogramaService.setStructurs($event);
   };
 
-  private getFamilesList = (structures: number[]) => {
-    // eslint-disable-next-line complexity
-    this.subs.add(
-      this.dictionaryService.getFamilies(structures, true, true).subscribe((familiesList) => {
-        const isMultiStructure = this.structurs.length > 1;
+  private refreshFamiliesList = (): void => {
+    this.getFamiliesFromPlanograms()
+      .then((familiesList) => {
+        const isMultiStructure =
+          new Set(
+            familiesList.map((family) => family.estructura?.codigoEstructura).filter((code) => code !== undefined)
+          ).size > 1;
+
         this.familiesList = this.planogramService.handledDescriptionFamilies(familiesList, isMultiStructure);
-        this.familiesSelected = familiesList.filter((f) => this.familiesCode.includes(f.clave));
+        this.familiesSelected = this.familiesList.filter((family) =>
+          this.familiesSelected.some(
+            (selectedFamily) => this.buildFamilyKey(selectedFamily) === this.buildFamilyKey(family)
+          )
+        );
+
         if (this.familiesSelected.length) {
-          this.familiesCode = this.familiesSelected.map((m) => m.clave);
+          this.familiesCode = this.familiesSelected.map((family) => family.clave);
         } else {
           this.familiesCode = [];
           this.familiesSelected = [];
@@ -174,11 +170,58 @@ export class PlanogramMenuComponent implements OnInit, OnChanges, OnDestroy {
           this.modulesLits = [];
           this.planogramaService.setRacks(this.modulos);
         }
+
         this.planogramService.setFamilies(this.familiesSelected);
         this.planogramService.setFamiliesList(this.familiesList);
       })
-    );
+      .catch(() => {
+        this.familiesList = [];
+        this.familiesCode = [];
+        this.familiesSelected = [];
+        this.planogramService.setFamilies(this.familiesSelected);
+        this.planogramService.setFamiliesList(this.familiesList);
+      });
   };
+
+  private getFamiliesFromPlanograms = (): Promise<FamiliasSummary[]> => {
+    return this.planogramIndexDbService.getAll(PLANOGRAM_DB_STORES.planograms).then((allPlanograms) => {
+      const familiesMap = new Map<string, FamiliasSummary>();
+
+      allPlanograms.forEach((entity) => {
+        const planogram = entity.payload as Planograma;
+
+        if (this.publicationStatus !== null && planogram.estado !== this.publicationStatus) {
+          return;
+        }
+
+        if (!planogram.familias || !Array.isArray(planogram.familias)) {
+          return;
+        }
+
+        planogram.familias.forEach((familia) => {
+          const normalizedFamily: FamiliasSummary = {
+            ...familia,
+            descripcionFamiliaOriginal: familia.descripcionFamiliaOriginal || familia.descripcionFamilia
+          };
+
+          familiesMap.set(this.buildFamilyKey(normalizedFamily), normalizedFamily);
+        });
+      });
+
+      return Array.from(familiesMap.values()).sort((leftFamily, rightFamily) =>
+        leftFamily.descripcionFamiliaOriginal.localeCompare(rightFamily.descripcionFamiliaOriginal)
+      );
+    });
+  };
+
+  private buildFamilyKey = (family: FamiliasSummary): string =>
+    [
+      family.codigoFamilia,
+      family.versionFamilia,
+      family.estructura?.codigoEstructura,
+      family.esFamiliaBorrada,
+      family.esFamiliaMMFF
+    ].join('-');
 
   selectFamilias = ($event: number[]): void => {
     if (!$event?.length) {

@@ -40,7 +40,7 @@ import {
   MockPlanogramConversionTypesResponse,
   MocksPlanogramVersion,
   MocksPlanogramas
-} from 'app/api/mocks/test/mocks-planagramas';
+} from 'app/api/mocks/test/mocks-planogramas';
 import { PLANOGRAMA } from 'app/api/mocks/test/mocks-planogrma';
 import { ENDPOINT } from 'app/core/config/endpoints';
 import { Observable, of } from 'rxjs';

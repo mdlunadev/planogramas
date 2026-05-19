@@ -1,5 +1,5 @@
 import { HttpClientModule } from '@angular/common/http';
-import { NgModule } from '@angular/core';
+import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ServiceWorkerModule } from '@angular/service-worker';
@@ -18,7 +18,16 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { UnauthorizedComponent } from './core/components/unauthorized/unauthorized.component';
 import { CoreModule } from './core/core.module';
+import { PlanogramLocalDataService } from './core/service/planogram-local-data.service';
 import { appReducers } from './core/store/app.reducer';
+import { PlanogramService } from './pages/planograms/service/planogram.service';
+
+const initializeLocalPlanograms =
+  (planogramService: PlanogramService, planogramLocalDataService: PlanogramLocalDataService) => () =>
+    Promise.all([
+      planogramLocalDataService.ensureLocalDataSeeded(),
+      planogramService.ensureLocalPlanogramsSeeded()
+    ]).then(() => undefined);
 @NgModule({
   declarations: [AppComponent, UnauthorizedComponent],
   imports: [
@@ -60,7 +69,14 @@ import { appReducers } from './core/store/app.reducer';
       registrationStrategy: 'registerWhenStable:30000'
     })
   ],
-  providers: [],
+  providers: [
+    {
+      provide: APP_INITIALIZER,
+      useFactory: initializeLocalPlanograms,
+      deps: [PlanogramService, PlanogramLocalDataService],
+      multi: true
+    }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule {}

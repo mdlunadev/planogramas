@@ -1,11 +1,6 @@
 import { Component, OnDestroy, OnInit, TemplateRef } from '@angular/core';
 import { Router } from '@angular/router';
-import {
-  MDialogAlertData,
-  MDialogCardComponent,
-  MDialogConfirmData,
-  MDialogService
-} from '@mercadona/components/dialog';
+import { MDialogCardComponent, MDialogConfirmData, MDialogService } from '@mercadona/components/dialog';
 import { MSnackbarConfig, MSnackbarService } from '@mercadona/components/snackbar';
 import { MIconService } from '@mercadona/icons';
 import { addBoldSvg, removeBoldSvg } from '@mercadona/icons/svg';
@@ -16,15 +11,10 @@ import { PublicationStatusEnum, PublicationStatusType } from '@pages/planograms/
 import { ShowStructure } from '@pages/planograms/model/show-structure';
 import { NewPlanogramService } from '@pages/planograms/service/new-planogram.service';
 import { PlanogramService } from '@pages/planograms/service/planogram.service';
-import {
-  FamiliasSummary,
-  Planograma,
-  PlanogramsSummary,
-  PlanogramsSummaryItem
-} from 'app/api/models';
+import { FamiliasSummary, Planograma, PlanogramsSummary, PlanogramsSummaryItem } from 'app/api/models';
 import { RouterMenu } from 'app/core/config/router';
 import { AuthenticationService } from 'app/core/service/auth/autentication.service';
-import { Observable, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 
 @Component({
@@ -37,7 +27,7 @@ export class PlanogramListComponent implements OnInit, OnDestroy {
   showStructure = ShowStructure.SHELVING;
   datasource: PlanogramsSummary[] = [];
   modulesLits: { id: number; name: string }[] = [];
-  private publicationStatus: PublicationStatusType;
+  private publicationStatus: PublicationStatusType | null = null;
   private structurs: number[] = [];
   private modulos: number[] = [];
   codPlanograma: number;
@@ -86,39 +76,38 @@ export class PlanogramListComponent implements OnInit, OnDestroy {
         })
     );
 
-    this.subs.add(this.planogramService.structurs$.pipe(tap((structurs) => (this.structurs = structurs))).subscribe());
+    this.subs.add(
+      this.planogramService.structurs$.pipe(tap((structurs) => (this.structurs = structurs))).subscribe(() => {
+        this.getPlanogramsList();
+      })
+    );
   }
 
   private getModulos$ = () => {
     this.subs.add(
       this.planogramService.racks$.pipe(tap((modulos) => (this.modulos = modulos))).subscribe((modules) => {
         this.modulos = modules;
-        this.datasource = this.filterDatasourceByModules();
+        this.getPlanogramsList();
       })
     );
   };
 
   // eslint-disable-next-line complexity
   private getPlanogramsList = (): void => {
-    if (this.publicationStatus !== null && this.familiesSelected.length) {
-      this.planogramService
-        .getPlanogramsSummary(this.publicationStatus, this.familiesSelected)
-        .pipe(
-          map((m) =>
-            m.map((ps) => ({ ...ps, planogramas: this.includeFamiliesMap(ps.planogramas, this.structurs.length > 1) }))
-          )
+    this.planogramService
+      .getPlanogramsSummary(this.publicationStatus, this.familiesSelected)
+      .pipe(
+        map((m) =>
+          m.map((ps) => ({ ...ps, planogramas: this.includeFamiliesMap(ps.planogramas, this.structurs.length > 1) }))
         )
-        .subscribe((planogramsSummary: PlanogramsSummary[]) => {
-          this.datasource = planogramsSummary;
-          this.planogramService.setDataSource(planogramsSummary);
-          this.modulesLits = this.buildModulesList(planogramsSummary);
-          this.builModuleSelected();
-          this.datasource = this.filterDatasourceByModules();
-        });
-    } else {
-      this.datasource = [];
-      this.planogramService.setDataSource(this.datasource);
-    }
+      )
+      .subscribe((planogramsSummary: PlanogramsSummary[]) => {
+        this.datasource = planogramsSummary;
+        this.planogramService.setDataSource(planogramsSummary);
+        this.modulesLits = this.buildModulesList(planogramsSummary);
+        this.builModuleSelected();
+        this.datasource = this.filterDatasourceByModules();
+      });
   };
 
   includeFamiliesMap = (planogramas: PlanogramsSummaryItem[], filterMultiStructure: boolean): PlanogramsSummaryItem[] =>
@@ -243,7 +232,8 @@ export class PlanogramListComponent implements OnInit, OnDestroy {
   };
 
   editPlanogram(planogram: PlanogramsSummaryItem) {
-    this.planogramService.getPlanogramById(planogram.codigo)
+    this.planogramService
+      .resolveEditablePlanogram(planogram)
       .pipe(
         tap((planograma: Planograma) => {
           planograma.action = PlanogramCreateStateEnum.EDIT;

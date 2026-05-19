@@ -11,16 +11,15 @@ import {
   Posiciones,
   ProductDetail,
   ProductImg,
-  ProductImgIdData,
   ProductItem,
   RuleRequest,
   Tornillo
 } from 'app/api/models';
-import { ProductApiService } from 'app/api/services/products/product-api.service';
+import { PlanogramLocalDataService } from 'app/core/service/planogram-local-data.service';
 import { setImage } from 'app/core/store/actions/images.actions';
 import { AppState } from 'app/core/store/app.reducer';
-import { Observable, of, Subject } from 'rxjs';
-import { map, mergeMap, pluck } from 'rxjs/operators';
+import { from, Observable, of, Subject } from 'rxjs';
+import { map, pluck } from 'rxjs/operators';
 import { GeographyRule } from '../model';
 import { NewPlanogramService } from './new-planogram.service';
 
@@ -41,7 +40,7 @@ export class ProductService {
 
   productImg: ProductImg | null;
   constructor(
-    private productApiService: ProductApiService,
+    private planogramLocalDataService: PlanogramLocalDataService,
     private newPlanogramService: NewPlanogramService,
     private store: Store<AppState>
   ) {}
@@ -104,34 +103,52 @@ export class ProductService {
     esOchoAsterisco: boolean,
     familiesSelected: FamiliasSummary[],
     reglas: GeographyRule[],
-    tornillosPl: number[]
+    tornillosPl: number[],
+    categoryId?: number | null
   ): Observable<Tornillo[]> {
     const ruleMap = this.rulesMap(reglas);
-    return this.productApiService
-      .getScrew({
-        codPlanograma,
-        esOchoAsterisco,
-        familias: this.newPlanogramService.saveFamiliasMap(familiesSelected),
-        reglas: ruleMap,
-        tornillosPl
-      })
-      .pipe(
-        pluck('datos', 'items'),
-        map((m) =>
-          m.map((t) => ({
-            codigo: t.codigo,
-            descripcion: t.descripcion,
-            descripcionCorta: t.descripcionCorta,
-            // duplicado: false,
-            estado: t.estado,
-            utd: t.utd,
-            variablesLogisticas: t.variablesLogisticas || [],
-            comentarios: [],
-            esDuplicado: t.esDuplicado,
-            numApariciones: t.numApariciones
-          }))
+
+    if (categoryId) {
+      return from(this.planogramLocalDataService.getStoreProductsByCategory(categoryId)).pipe(
+        map((items) =>
+          items
+            .filter((product) => product.id > 0 && !tornillosPl.includes(product.id))
+            .map((product) => ({
+              codigo: product.id,
+              descripcion: product.displayName,
+              descripcionCorta: product.shortName,
+              estado: product.status,
+              utd: product.unitPrice,
+              variablesLogisticas: [],
+              comentarios: [],
+              esDuplicado: false,
+              numApariciones: 1
+            }))
         )
       );
+    }
+
+    return from(this.planogramLocalDataService.getProducts()).pipe(
+      pluck('datos', 'items'),
+      map((m) =>
+        m.map((t) => ({
+          codigo: t.codigo,
+          descripcion: t.descripcion,
+          descripcionCorta: t.descripcionCorta,
+          // duplicado: false,
+          estado: t.estado,
+          utd: t.utd,
+          variablesLogisticas: t.variablesLogisticas || [],
+          comentarios: [],
+          esDuplicado: t.esDuplicado,
+          numApariciones: t.numApariciones
+        }))
+      )
+    );
+  }
+
+  getStoreCategoriesByFamily(familyId: number): Observable<Array<{ id: number; familyId: number; name: string }>> {
+    return from(this.planogramLocalDataService.getStoreCategoriesByFamily(familyId));
   }
 
   getInformacionTornillo(
@@ -142,15 +159,7 @@ export class ProductService {
     reglas: GeographyRule[]
   ): Observable<ProductDetail> {
     const ruleMap = this.rulesMap(reglas);
-    return this.productApiService
-      .getScrewDetail({
-        codigo,
-        codPlanograma,
-        esOchoAsterisco,
-        familias: this.newPlanogramService.saveFamiliasMap(familiesSelected),
-        reglas: ruleMap
-      })
-      .pipe(map((m) => m.datos));
+    return from(this.planogramLocalDataService.getProductDetail(codigo)).pipe(map((m) => m.datos));
   }
 
   private rulesMap(reglas: GeographyRule[]): RuleRequest[] {
@@ -217,7 +226,7 @@ export class ProductService {
   }
 
   getImagenId = (productId: number): Observable<ProductImg> =>
-    this.productApiService.getImagenId(PRODUCT_ID_PREFIX + productId).pipe(pluck('datos'));
+    from(this.planogramLocalDataService.getProductImage(productId));
 
   setStorageImg(productId: number, productImg: ProductImg): void {
     localStorage.setItem(`${PRODUCT_ID_PREFIX + productId}`, JSON.stringify(productImg));
@@ -232,33 +241,13 @@ export class ProductService {
     file: string | null;
     fileName: string | null;
     mimeType: string | null;
-  }> =>
-    this.productApiService
-      .getImagenIdUcml(PRODUCT_ID_PREFIX + productId)
-      .pipe(mergeMap((m) => this.handledImageProduct(m.data.images)));
+  }> => from(this.planogramLocalDataService.getProductImage(productId));
 
-  // eslint-disable-next-line complexity
-  handledImageProduct(img: ProductImgIdData[]): Observable<{
+  handledImageProduct(): Observable<{
     file: string | null;
     fileName: string | null;
     mimeType: string | null;
   }> {
-    if (img.length) {
-      let imgRequest: ProductImgIdData | null = null;
-      const imgFilter =
-        img.filter(
-          (f) =>
-            f.productImageAngleTypeId === 'IA00000004' &&
-            f.productImageEnvelopeTypeId === 'EN00000001' &&
-            f.productImageSideId === 'CP00000002'
-        ) || [];
-      if (imgFilter.length) {
-        imgRequest = imgFilter[0];
-      } else {
-        imgRequest = img[0];
-      }
-      return this.productApiService.getImagenUcml('m', imgRequest.imageId).pipe(pluck('data'));
-    }
     return of({ file: null, fileName: null, mimeType: null });
   }
 }

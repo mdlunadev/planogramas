@@ -1,4 +1,212 @@
 export const FAMILIES_PICTOGRAM = [
+  // ── Categorías padre del catálogo de tienda (IDs 1–26) ──────────────────
+  // Fuente: https://tienda.mercadona.es/api/categories/?lang=es&wh=mad1
+  // Después de mapLegacyFamiliesToCommercialFamilies, codigoFamilia = id padre
+  { codigoFamilia: 1, img: '/assets/img/familias/mural-verdura.svg' }, // Fruta y verdura
+  { codigoFamilia: 2, img: '/assets/img/familias/mural-pescado-fresco.svg' }, // Marisco y pescado
+  { codigoFamilia: 3, img: '/assets/img/familias/mural-charcuteria.svg' }, // Carne
+  { codigoFamilia: 4, img: '/assets/img/familias/mural-charcuteria.svg' }, // Charcutería y quesos
+  { codigoFamilia: 5, img: '/assets/img/familias/bolleria-industrial-y-cremas-al-cacao.svg' }, // Panadería y pastelería
+  { codigoFamilia: 6, img: '/assets/img/familias/mural-lacteos.svg' }, // Huevos, leche y mantequilla
+  { codigoFamilia: 7, img: '/assets/img/familias/desayuno-cereales.svg' }, // Cereales y galletas
+  { codigoFamilia: 8, img: '/assets/img/familias/cafe.svg' }, // Cacao, café e infusiones
+  { codigoFamilia: 9, img: '/assets/img/familias/chocolates.svg' }, // Azúcar, caramelos y chocolate
+  { codigoFamilia: 10, img: '/assets/img/familias/zumos.svg' }, // Zumos
+  { codigoFamilia: 11, img: '/assets/img/familias/natas.svg' }, // Postres y yogures
+  { codigoFamilia: 12, img: '/assets/img/familias/aceites.svg' }, // Aceite, especias y salsas
+  { codigoFamilia: 13, img: '/assets/img/familias/arroz.svg' }, // Arroz, legumbres y pasta
+  { codigoFamilia: 14, img: '/assets/img/familias/conservas-pescados.svg' }, // Conservas, caldos y cremas
+  { codigoFamilia: 15, img: '/assets/img/familias/patatas-fritas.svg' }, // Aperitivos
+  { codigoFamilia: 16, img: '/assets/img/familias/platos-preparados-refrigerado.svg' }, // Pizzas y platos preparados
+  { codigoFamilia: 17, img: '/assets/img/familias/verduras-congeladas.svg' }, // Congelados
+  { codigoFamilia: 18, img: '/assets/img/familias/agua.svg' }, // Agua y refrescos
+  { codigoFamilia: 19, img: '/assets/img/familias/vino.svg' }, // Bodega
+  { codigoFamilia: 20, img: '/assets/img/familias/tratamiento-corporal.svg' }, // Cuidado facial y corporal
+  { codigoFamilia: 21, img: '/assets/img/familias/champus.svg' }, // Cuidado del cabello
+  { codigoFamilia: 22, img: '/assets/img/familias/belleza.svg' }, // Maquillaje
+  { codigoFamilia: 23, img: '/assets/img/familias/parafarmacia.svg' }, // Fitoterapia y parafarmacia
+  { codigoFamilia: 24, img: '/assets/img/familias/panales.svg' }, // Bebé
+  { codigoFamilia: 25, img: '/assets/img/familias/alimentacion-y-aseo-animales.svg' }, // Mascotas
+  { codigoFamilia: 26, img: '/assets/img/familias/limpieza-vajillas.svg' }, // Limpieza y hogar
+  // ── Subcategorías del catálogo de tienda (IDs 27–897) ───────────────────
+  // id=1 Fruta y verdura
+  { codigoFamilia: 27, img: '/assets/img/familias/mural-verdura.svg' }, // Fruta
+  { codigoFamilia: 28, img: '/assets/img/familias/mural-verdura.svg' }, // Lechuga y ensalada
+  { codigoFamilia: 29, img: '/assets/img/familias/mural-verdura.svg' }, // Verdura
+  // id=2 Marisco y pescado
+  { codigoFamilia: 31, img: '/assets/img/familias/mural-pescado-fresco.svg' }, // Pescado fresco
+  { codigoFamilia: 32, img: '/assets/img/familias/isla-marisco-granel.svg' }, // Marisco
+  { codigoFamilia: 34, img: '/assets/img/familias/mural-pescado-fresco.svg' }, // Pescado congelado
+  { codigoFamilia: 36, img: '/assets/img/familias/mural-pescado-fresco.svg' }, // Salazones y ahumados
+  // id=3 Carne
+  { codigoFamilia: 37, img: '/assets/img/familias/mural-charcuteria.svg' }, // Cerdo
+  { codigoFamilia: 38, img: '/assets/img/familias/mural-charcuteria.svg' }, // Aves y pollo
+  { codigoFamilia: 40, img: '/assets/img/familias/mural-charcuteria.svg' }, // Vacuno
+  { codigoFamilia: 42, img: '/assets/img/familias/mural-charcuteria.svg' }, // Conejo y cordero
+  { codigoFamilia: 43, img: '/assets/img/familias/mural-charcuteria.svg' }, // Embutido
+  { codigoFamilia: 44, img: '/assets/img/familias/mural-charcuteria.svg' }, // Hamburguesas
+  { codigoFamilia: 45, img: '/assets/img/familias/mural-charcuteria.svg' }, // Empanados
+  { codigoFamilia: 46, img: '/assets/img/familias/mural-charcuteria.svg' }, // Arreglos
+  { codigoFamilia: 47, img: '/assets/img/familias/mural-charcuteria.svg' }, // Carne congelada
+  // id=4 Charcutería y quesos
+  { codigoFamilia: 48, img: '/assets/img/familias/mural-charcuteria.svg' }, // Aves y jamón cocido
+  { codigoFamilia: 49, img: '/assets/img/familias/mural-charcuteria.svg' }, // Chopped y mortadela
+  { codigoFamilia: 50, img: '/assets/img/familias/mural-charcuteria.svg' }, // Jamón serrano
+  { codigoFamilia: 51, img: '/assets/img/familias/mural-charcuteria.svg' }, // Embutido curado
+  { codigoFamilia: 52, img: '/assets/img/familias/mural-charcuteria.svg' }, // Bacón y salchichas
+  { codigoFamilia: 53, img: '/assets/img/familias/mural-charcuteria.svg' }, // Queso untable
+  { codigoFamilia: 54, img: '/assets/img/familias/mural-charcuteria.svg' }, // Queso curado
+  { codigoFamilia: 56, img: '/assets/img/familias/mural-charcuteria.svg' }, // Queso lonchas
+  { codigoFamilia: 58, img: '/assets/img/familias/mural-charcuteria.svg' }, // Paté y sobrasada
+  // id=5 Panadería y pastelería
+  { codigoFamilia: 59, img: '/assets/img/familias/bolleria-industrial-y-cremas-al-cacao.svg' }, // Pan de horno
+  { codigoFamilia: 60, img: '/assets/img/familias/bolleria-industrial-y-cremas-al-cacao.svg' }, // Pan de molde
+  { codigoFamilia: 62, img: '/assets/img/familias/bolleria-industrial-y-cremas-al-cacao.svg' }, // Pan tostado
+  { codigoFamilia: 64, img: '/assets/img/familias/bolleria-industrial-y-cremas-al-cacao.svg' }, // Picos/rosquilletas
+  { codigoFamilia: 65, img: '/assets/img/familias/bolleria-industrial-y-cremas-al-cacao.svg' }, // Bollería de horno
+  { codigoFamilia: 66, img: '/assets/img/familias/bolleria-industrial-y-cremas-al-cacao.svg' }, // Bollería envasada
+  { codigoFamilia: 68, img: '/assets/img/familias/bolleria-industrial-y-cremas-al-cacao.svg' }, // Tartas y pasteles
+  { codigoFamilia: 69, img: '/assets/img/familias/bolleria-industrial-y-cremas-al-cacao.svg' }, // Harina y repostería
+  { codigoFamilia: 71, img: '/assets/img/familias/bolleria-industrial-y-cremas-al-cacao.svg' }, // Velas y decoración
+  // id=6 Huevos, leche y mantequilla
+  { codigoFamilia: 72, img: '/assets/img/familias/mural-lacteos.svg' }, // Leche y bebidas vegetales
+  { codigoFamilia: 75, img: '/assets/img/familias/mural-lacteos.svg' }, // Mantequilla y margarina
+  { codigoFamilia: 77, img: '/assets/img/familias/mural-lacteos.svg' }, // Huevos
+  // id=7 Cereales y galletas
+  { codigoFamilia: 78, img: '/assets/img/familias/desayuno-cereales.svg' }, // Cereales
+  { codigoFamilia: 79, img: '/assets/img/familias/desayuno-cereales.svg' }, // Tortitas
+  { codigoFamilia: 80, img: '/assets/img/familias/desayuno-cereales.svg' }, // Galletas
+  // id=8 Cacao, café e infusiones
+  { codigoFamilia: 81, img: '/assets/img/familias/cafe.svg' }, // Café cápsula
+  { codigoFamilia: 83, img: '/assets/img/familias/cafe.svg' }, // Café molido
+  { codigoFamilia: 84, img: '/assets/img/familias/cafe.svg' }, // Café soluble
+  { codigoFamilia: 86, img: '/assets/img/familias/chocolates.svg' }, // Cacao soluble
+  { codigoFamilia: 88, img: '/assets/img/familias/cafe.svg' }, // Té e infusiones
+  // id=9 Azúcar, caramelos y chocolate
+  { codigoFamilia: 89, img: '/assets/img/familias/chocolates.svg' }, // Azúcar
+  { codigoFamilia: 90, img: '/assets/img/familias/chocolates.svg' }, // Mermelada y miel
+  { codigoFamilia: 92, img: '/assets/img/familias/chocolates.svg' }, // Chocolate
+  { codigoFamilia: 95, img: '/assets/img/familias/chocolates.svg' }, // Chicles y caramelos
+  { codigoFamilia: 97, img: '/assets/img/familias/chocolates.svg' }, // Golosinas
+  // id=10 Zumos
+  { codigoFamilia: 98, img: '/assets/img/familias/zumos.svg' }, // Tomate y otros
+  { codigoFamilia: 99, img: '/assets/img/familias/zumos.svg' }, // Fruta variada
+  { codigoFamilia: 100, img: '/assets/img/familias/zumos.svg' }, // Melocotón y piña
+  { codigoFamilia: 143, img: '/assets/img/familias/zumos.svg' }, // Naranja
+  // id=11 Postres y yogures
+  { codigoFamilia: 103, img: '/assets/img/familias/natas.svg' }, // Yogures desnatados
+  { codigoFamilia: 104, img: '/assets/img/familias/natas.svg' }, // Yogures naturales
+  { codigoFamilia: 105, img: '/assets/img/familias/natas.svg' }, // Bífidus
+  { codigoFamilia: 106, img: '/assets/img/familias/natas.svg' }, // Postres de soja
+  { codigoFamilia: 107, img: '/assets/img/familias/natas.svg' }, // Yogures y postres infantiles
+  { codigoFamilia: 108, img: '/assets/img/familias/natas.svg' }, // Yogures líquidos
+  { codigoFamilia: 109, img: '/assets/img/familias/natas.svg' }, // Yogures griegos
+  { codigoFamilia: 110, img: '/assets/img/familias/natas.svg' }, // Flan y natillas
+  { codigoFamilia: 111, img: '/assets/img/familias/natas.svg' }, // Gelatina y otros postres
+  // id=12 Aceite, especias y salsas
+  { codigoFamilia: 112, img: '/assets/img/familias/aceites.svg' }, // Aceite vinagre sal
+  { codigoFamilia: 115, img: '/assets/img/familias/aceites.svg' }, // Especias
+  { codigoFamilia: 116, img: '/assets/img/familias/aceites.svg' }, // Mayonesa ketchup
+  { codigoFamilia: 117, img: '/assets/img/familias/aceites.svg' }, // Otras salsas
+  // id=13 Arroz, legumbres y pasta
+  { codigoFamilia: 118, img: '/assets/img/familias/arroz.svg' }, // Arroz
+  { codigoFamilia: 120, img: '/assets/img/familias/arroz.svg' }, // Pasta y fideos
+  { codigoFamilia: 121, img: '/assets/img/familias/arroz.svg' }, // Legumbres
+  // id=14 Conservas, caldos y cremas
+  { codigoFamilia: 122, img: '/assets/img/familias/conservas-pescados.svg' }, // Atún y conservas pescado
+  { codigoFamilia: 123, img: '/assets/img/familias/conservas-pescados.svg' }, // Berberechos y mejillones
+  { codigoFamilia: 126, img: '/assets/img/familias/conservas-pescados.svg' }, // Tomate
+  { codigoFamilia: 127, img: '/assets/img/familias/conservas-pescados.svg' }, // Conservas verdura y frutas
+  { codigoFamilia: 129, img: '/assets/img/familias/conservas-pescados.svg' }, // Sopa y caldo
+  { codigoFamilia: 130, img: '/assets/img/familias/conservas-pescados.svg' }, // Gazpacho y cremas
+  // id=15 Aperitivos
+  { codigoFamilia: 132, img: '/assets/img/familias/patatas-fritas.svg' }, // Patatas fritas
+  { codigoFamilia: 133, img: '/assets/img/familias/patatas-fritas.svg' }, // Frutos secos
+  { codigoFamilia: 135, img: '/assets/img/familias/aceitunas-y-encurtidos.svg' }, // Aceitunas y encurtidos
+  // id=16 Pizzas y platos preparados
+  { codigoFamilia: 138, img: '/assets/img/familias/platos-preparados-refrigerado.svg' }, // Pizzas
+  { codigoFamilia: 140, img: '/assets/img/familias/platos-preparados-refrigerado.svg' }, // Platos preparados calientes
+  { codigoFamilia: 142, img: '/assets/img/familias/platos-preparados-refrigerado.svg' }, // Platos preparados fríos
+  { codigoFamilia: 897, img: '/assets/img/familias/platos-preparados-refrigerado.svg' }, // Listo para Comer
+  // id=17 Congelados
+  { codigoFamilia: 145, img: '/assets/img/familias/verduras-congeladas.svg' }, // Fruta y verdura congelados
+  { codigoFamilia: 147, img: '/assets/img/familias/verduras-congeladas.svg' }, // Arroz y pasta congelados
+  { codigoFamilia: 148, img: '/assets/img/familias/verduras-congeladas.svg' }, // Carne congelada
+  { codigoFamilia: 149, img: '/assets/img/familias/verduras-congeladas.svg' }, // Pescado congelado
+  { codigoFamilia: 150, img: '/assets/img/familias/verduras-congeladas.svg' }, // Marisco congelado
+  { codigoFamilia: 151, img: '/assets/img/familias/verduras-congeladas.svg' }, // Pizzas congeladas
+  { codigoFamilia: 152, img: '/assets/img/familias/helados.svg' }, // Tartas y churros
+  { codigoFamilia: 154, img: '/assets/img/familias/helados.svg' }, // Helados
+  { codigoFamilia: 155, img: '/assets/img/familias/verduras-congeladas.svg' }, // Hielo
+  { codigoFamilia: 884, img: '/assets/img/familias/verduras-congeladas.svg' }, // Rebozados
+  // id=18 Agua y refrescos
+  { codigoFamilia: 156, img: '/assets/img/familias/agua.svg' }, // Agua
+  { codigoFamilia: 158, img: '/assets/img/familias/agua.svg' }, // Refresco de cola
+  { codigoFamilia: 159, img: '/assets/img/familias/agua.svg' }, // Refresco naranja/limón
+  { codigoFamilia: 161, img: '/assets/img/familias/agua.svg' }, // Tónica y bitter
+  { codigoFamilia: 162, img: '/assets/img/familias/agua.svg' }, // Refresco de té
+  { codigoFamilia: 163, img: '/assets/img/familias/agua.svg' }, // Isotónico y energético
+  // id=19 Bodega
+  { codigoFamilia: 164, img: '/assets/img/familias/vino.svg' }, // Cerveza
+  { codigoFamilia: 166, img: '/assets/img/familias/vino.svg' }, // Cerveza sin alcohol
+  { codigoFamilia: 168, img: '/assets/img/familias/vino.svg' }, // Tinto de verano
+  { codigoFamilia: 169, img: '/assets/img/familias/vino.svg' }, // Vino tinto
+  { codigoFamilia: 170, img: '/assets/img/familias/vino.svg' }, // Vino blanco
+  { codigoFamilia: 171, img: '/assets/img/familias/vino.svg' }, // Vino rosado
+  { codigoFamilia: 173, img: '/assets/img/familias/vino.svg' }, // Vino lambrusco
+  { codigoFamilia: 174, img: '/assets/img/familias/vino.svg' }, // Sidra y cava
+  { codigoFamilia: 181, img: '/assets/img/familias/vino.svg' }, // Licores
+  // id=20 Cuidado facial y corporal
+  { codigoFamilia: 185, img: '/assets/img/familias/tratamiento-corporal.svg' }, // Cuidado higiene facial
+  { codigoFamilia: 186, img: '/assets/img/familias/tratamiento-corporal.svg' }, // Higiene bucal
+  { codigoFamilia: 187, img: '/assets/img/familias/tratamiento-corporal.svg' }, // Gel y jabón manos
+  { codigoFamilia: 188, img: '/assets/img/familias/tratamiento-corporal.svg' }, // Desodorante
+  { codigoFamilia: 189, img: '/assets/img/familias/tratamiento-corporal.svg' }, // Cuidado corporal
+  { codigoFamilia: 190, img: '/assets/img/familias/tratamiento-corporal.svg' }, // Higiene íntima
+  { codigoFamilia: 191, img: '/assets/img/familias/tratamiento-corporal.svg' }, // Depilación
+  { codigoFamilia: 192, img: '/assets/img/familias/tratamiento-corporal.svg' }, // Afeitado hombre
+  { codigoFamilia: 194, img: '/assets/img/familias/tratamiento-corporal.svg' }, // Manicura y pedicura
+  { codigoFamilia: 196, img: '/assets/img/familias/tratamiento-corporal.svg' }, // Perfume y colonia
+  { codigoFamilia: 198, img: '/assets/img/familias/tratamiento-corporal.svg' }, // Protector solar
+  // id=21 Cuidado del cabello
+  { codigoFamilia: 199, img: '/assets/img/familias/champus.svg' }, // Champú
+  { codigoFamilia: 201, img: '/assets/img/familias/champus.svg' }, // Acondicionador y mascarilla
+  { codigoFamilia: 202, img: '/assets/img/familias/champus.svg' }, // Fijación cabello
+  { codigoFamilia: 203, img: '/assets/img/familias/champus.svg' }, // Coloración cabello
+  // id=22 Maquillaje
+  { codigoFamilia: 206, img: '/assets/img/familias/belleza.svg' }, // Bases y corrector
+  { codigoFamilia: 207, img: '/assets/img/familias/belleza.svg' }, // Colorete y polvos
+  { codigoFamilia: 208, img: '/assets/img/familias/belleza.svg' }, // Labios
+  { codigoFamilia: 210, img: '/assets/img/familias/belleza.svg' }, // Ojos
+  { codigoFamilia: 212, img: '/assets/img/familias/belleza.svg' }, // Pinceles y brochas
+  // id=23 Fitoterapia y parafarmacia
+  { codigoFamilia: 213, img: '/assets/img/familias/parafarmacia.svg' }, // Fitoterapia
+  { codigoFamilia: 214, img: '/assets/img/familias/parafarmacia.svg' }, // Parafarmacia
+  // id=24 Bebé
+  { codigoFamilia: 216, img: '/assets/img/familias/panales.svg' }, // Alimentación infantil
+  { codigoFamilia: 217, img: '/assets/img/familias/panales.svg' }, // Toallitas y pañales
+  { codigoFamilia: 218, img: '/assets/img/familias/panales.svg' }, // Higiene y cuidado bebé
+  { codigoFamilia: 219, img: '/assets/img/familias/panales.svg' }, // Biberón y chupete
+  // id=25 Mascotas
+  { codigoFamilia: 221, img: '/assets/img/familias/alimentacion-y-aseo-animales.svg' }, // Perro
+  { codigoFamilia: 222, img: '/assets/img/familias/alimentacion-y-aseo-animales.svg' }, // Gato
+  { codigoFamilia: 225, img: '/assets/img/familias/alimentacion-y-aseo-animales.svg' }, // Otros mascotas
+  // id=26 Limpieza y hogar
+  { codigoFamilia: 226, img: '/assets/img/familias/limpieza-vajillas.svg' }, // Detergente ropa
+  { codigoFamilia: 229, img: '/assets/img/familias/limpieza-vajillas.svg' }, // Limpieza vajilla
+  { codigoFamilia: 230, img: '/assets/img/familias/limpieza-vajillas.svg' }, // Limpieza cocina
+  { codigoFamilia: 231, img: '/assets/img/familias/limpieza-vajillas.svg' }, // Limpieza baño y WC
+  { codigoFamilia: 232, img: '/assets/img/familias/limpieza-vajillas.svg' }, // Limpieza muebles
+  { codigoFamilia: 233, img: '/assets/img/familias/limpieza-vajillas.svg' }, // Limpiahogar y friegasuelos
+  { codigoFamilia: 234, img: '/assets/img/familias/limpieza-vajillas.svg' }, // Lejía
+  { codigoFamilia: 235, img: '/assets/img/familias/limpieza-vajillas.svg' }, // Limpiacristales
+  { codigoFamilia: 237, img: '/assets/img/familias/limpieza-vajillas.svg' }, // Estropajo bayeta guantes
+  { codigoFamilia: 238, img: '/assets/img/familias/limpieza-vajillas.svg' }, // Papel higiénico
+  { codigoFamilia: 239, img: '/assets/img/familias/limpieza-vajillas.svg' }, // Pilas y bolsas basura
+  { codigoFamilia: 241, img: '/assets/img/familias/limpieza-vajillas.svg' }, // Insecticida y ambientador
+  { codigoFamilia: 243, img: '/assets/img/familias/limpieza-vajillas.svg' }, // Menaje y conservación
+  { codigoFamilia: 244, img: '/assets/img/familias/limpieza-vajillas.svg' }, // Utensilios limpieza y calzado
+  // ── Códigos legacy (backward compat con planogramas almacenados) ─────────
   {
     codigoFamilia: 3,
     img: '/assets/img/familias/accesorios-bebes.svg'
@@ -956,10 +1164,6 @@ export const FAMILIES_PICTOGRAM = [
     img: '/assets/img/familias/mueble-campanha.svg'
   },
   {
-    codigoFamilia: 20113,
-    img: '/assets/img/familias/mueble-campanha.svg'
-  },
-  {
     codigoFamilia: 312,
     img: '/assets/img/familias/muralita-leche-fria.svg'
   },
@@ -1018,10 +1222,6 @@ export const FAMILIES_PICTOGRAM = [
   {
     codigoFamilia: 289,
     img: '/assets/img/familias/isla-marisco-granel.svg'
-  },
-  {
-    codigoFamilia: 289,
-    img: '/assets/img/familias/verduras-congeladas.svg'
   },
   {
     codigoFamilia: 19,

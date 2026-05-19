@@ -27,6 +27,12 @@ import { of, Subscription, zip } from 'rxjs';
 import { catchError, first, map } from 'rxjs/operators';
 import { ModalProductItemDetailComponent } from '../new-planogram/components/modal-product-item-detail/modal-product-item-detail.component';
 
+type CategoryOption = {
+  id: number;
+  familyId: number;
+  name: string;
+};
+
 @Component({
   selector: 'app-new-planogram-productslist',
   templateUrl: './new-planogram-productslist.component.html',
@@ -53,6 +59,8 @@ export class NewPlanogramProductslistComponent implements OnInit, OnDestroy, Aft
   productsList: Tornillo[] = [];
   vLogisticList: LogisticVariableItem[] = [];
   vLogistic: number[] = [];
+  categoryOptions: CategoryOption[] = [];
+  selectedCategoryId: number | null = null;
   comment: string = '';
   defaultComment: Comentario[] = [{ codigo: null, comentario: '' }];
   productStatusEnum = ProductStatusEnum;
@@ -156,21 +164,33 @@ export class NewPlanogramProductslistComponent implements OnInit, OnDestroy, Aft
   selectFamilias = ($event: number[]): void => {
     if (!$event?.length) {
       this.familiesCode = [];
+      this.familiesSelected = [];
+      this.categoryOptions = [];
+      this.selectedCategoryId = null;
       this.productsList = [];
     } else {
+      this.familiesCode = [...$event];
       this.subs.add(
         this.dictionaryService
           .getFamilies(this.structurs)
           .subscribe((familiesList) => (this.familiesList = familiesList))
       );
-      this.getProductsList(
-        this.codPlanogram,
-        this.typeEightStore,
-        this.familiesSelected,
-        this.geographicRules,
-        this.tornillosPl
-      );
+
+      this.familiesSelected = (this.familiesList || []).filter((family) => this.familiesCode.includes(family.clave));
+      this.loadCategoriesAndProducts();
     }
+  };
+
+  selectCategory = ($event: number): void => {
+    this.selectedCategoryId = $event;
+    this.getProductsList(
+      this.codPlanogram,
+      this.typeEightStore,
+      this.familiesSelected,
+      this.geographicRules,
+      this.tornillosPl,
+      this.selectedCategoryId
+    );
   };
 
   selectVLogistic = ($event: number[]): void => {
@@ -201,15 +221,45 @@ export class NewPlanogramProductslistComponent implements OnInit, OnDestroy, Aft
         this.familiesCode = families.map((f) => f.clave);
         this.geographicRules = geographicRules;
         this.typeEightStore = typeEightStore;
-        this.getProductsList(
-          this.codPlanogram,
-          this.typeEightStore,
-          this.familiesSelected,
-          this.geographicRules,
-          this.tornillosPl
-        );
+        this.loadCategoriesAndProducts();
         this.isMMFF = this.familiesSelected.some((s) => s.esFamiliaMMFF === true);
       });
+  };
+
+  private loadCategoriesAndProducts = () => {
+    const selectedFamilyCode = this.familiesSelected?.[0]?.codigoFamilia;
+
+    if (!selectedFamilyCode) {
+      this.categoryOptions = [];
+      this.selectedCategoryId = null;
+      this.getProductsList(
+        this.codPlanogram,
+        this.typeEightStore,
+        this.familiesSelected,
+        this.geographicRules,
+        this.tornillosPl,
+        null
+      );
+      return;
+    }
+
+    this.subs.add(
+      this.productService
+        .getStoreCategoriesByFamily(selectedFamilyCode)
+        .pipe(first())
+        .subscribe((categories) => {
+          this.categoryOptions = categories;
+          this.selectedCategoryId = categories.length ? categories[0].id : null;
+          this.getProductsList(
+            this.codPlanogram,
+            this.typeEightStore,
+            this.familiesSelected,
+            this.geographicRules,
+            this.tornillosPl,
+            this.selectedCategoryId
+          );
+        })
+    );
   };
 
   private getProductsList = (
@@ -217,11 +267,12 @@ export class NewPlanogramProductslistComponent implements OnInit, OnDestroy, Aft
     typeEightStore: boolean,
     families: FamiliasSummary[],
     geographicRules: GeographyRule[],
-    tornillosModulos: number[]
+    tornillosModulos: number[],
+    categoryId: number | null
   ) => {
     this.subs.add(
       this.productService
-        .getTornillosFamilias(codPlanogram, typeEightStore, families, geographicRules, tornillosModulos)
+        .getTornillosFamilias(codPlanogram, typeEightStore, families, geographicRules, tornillosModulos, categoryId)
         .pipe(
           first(),
           map((m) => m.map((p) => ({ ...p, imgFile: null, comentarios: [] })))

@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
 import { GeographicalLimitsItem, GeographicalLimitsResquest } from 'app/api/models/geographies.interface';
-import { GeographiesApiService } from 'app/api/services/geographies/geographies-api.service';
-import { Observable } from 'rxjs';
-import { pluck } from 'rxjs/operators';
+import { PlanogramLocalDataService } from 'app/core/service/planogram-local-data.service';
+import { from, Observable } from 'rxjs';
 import { PAPYLOAD_RULES_PENINSULA, PAPYLOAD_RULES_PENINSULA_BALEARES } from '../config/geographies-rules-payload';
 import { GeographicGrouperEnum, GeographicGrouperTypes } from '../model';
 import { ProvinceItem } from './../../../api/models/geographies.interface';
@@ -11,19 +10,19 @@ import { ProvinceItem } from './../../../api/models/geographies.interface';
   providedIn: 'root'
 })
 export class GeographicalLimitsService {
-  constructor(private geographiesApiService: GeographiesApiService) {}
+  constructor(private planogramLocalDataService: PlanogramLocalDataService) {}
 
   getCommunities = (body: GeographicalLimitsResquest): Observable<GeographicalLimitsItem[]> =>
-    this.geographiesApiService.getCommunities(body).pipe(pluck('datos', 'items'));
+    from(this.planogramLocalDataService.getCommunities());
 
   getProvinces = (body: GeographicalLimitsResquest): Observable<ProvinceItem[]> =>
-    this.geographiesApiService.getProvinces(body).pipe(pluck('datos', 'items'));
+    from(this.planogramLocalDataService.getProvinces());
 
   getLogisticsBlocks = (body: GeographicalLimitsResquest): Observable<GeographicalLimitsItem[]> =>
-    this.geographiesApiService.getLogisticsBlocks(body).pipe(pluck('datos', 'items'));
+    from(this.planogramLocalDataService.getLogisticsBlocks());
 
   getComercialZones = (body: GeographicalLimitsResquest): Observable<GeographicalLimitsItem[]> =>
-    this.geographiesApiService.getComercialZones(body).pipe(pluck('datos', 'items'));
+    from(this.planogramLocalDataService.getComercialZones());
 
   // eslint-disable-next-line complexity
   getCenters = (
@@ -32,16 +31,14 @@ export class GeographicalLimitsService {
   ): Observable<GeographicalLimitsItem[]> => {
     if (isPeninsulaBaleares) {
       if (isPeninsulaBaleares === GeographicGrouperEnum.PENINSULA) {
-        return this.geographiesApiService
-          .getCenters({ ...body, reglas: PAPYLOAD_RULES_PENINSULA })
-          .pipe(pluck('datos', 'items'));
+        const peninsulaBody = { ...body, reglas: PAPYLOAD_RULES_PENINSULA };
+        return from(this.planogramLocalDataService.getCenters());
       }
       if (isPeninsulaBaleares === GeographicGrouperEnum.PENINSULA_BALEARES) {
-        return this.geographiesApiService
-          .getCenters({ ...body, reglas: PAPYLOAD_RULES_PENINSULA_BALEARES })
-          .pipe(pluck('datos', 'items'));
+        const peninsulaBalearesBody = { ...body, reglas: PAPYLOAD_RULES_PENINSULA_BALEARES };
+        return from(this.planogramLocalDataService.getCenters());
       }
     }
-    return this.geographiesApiService.getCenters(body).pipe(pluck('datos', 'items'));
+    return from(this.planogramLocalDataService.getCenters());
   };
 }

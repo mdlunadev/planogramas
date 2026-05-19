@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FamiliasSummary, Planograma, SuitsSummaryItem } from 'app/api/models';
-import { SizesApiService } from 'app/api/services/sizes/sizes-api.service';
-import { Observable } from 'rxjs';
+import { PlanogramLocalDataService } from 'app/core/service/planogram-local-data.service';
+import { from, Observable } from 'rxjs';
 import { map, pluck } from 'rxjs/operators';
 import { NewPlanogramService } from './new-planogram.service';
 import { PlanogramService } from './planogram.service';
@@ -11,16 +11,18 @@ import { PlanogramService } from './planogram.service';
 })
 export class SuitsService {
   constructor(
-    private sizesApiService: SizesApiService,
+    private planogramLocalDataService: PlanogramLocalDataService,
     private planogrmaService: PlanogramService,
     private newPlanogramService: NewPlanogramService
   ) {}
 
   getTallasSummary = (familiasSummary: FamiliasSummary[]): Observable<SuitsSummaryItem[]> => {
     const familiasSummaryRequest = this.newPlanogramService.saveFamiliasMap(familiasSummary);
-    return this.sizesApiService.getTallasSummary(familiasSummaryRequest).pipe(pluck('datos', 'items'));
+    return from(this.planogramLocalDataService.getSuitsSummary()).pipe(pluck('datos', 'items'));
   };
 
   getTallaById = (id: number): Observable<Planograma> =>
-    this.sizesApiService.getTallaById(id).pipe(map((p) => this.planogrmaService.planogramResponseMap(p)));
+    from(this.planogramLocalDataService.getSuitPlanogramById(id)).pipe(
+      map((p) => this.planogrmaService.planogramResponseMap(p))
+    );
 }

@@ -15,7 +15,19 @@
           </m-select>
         </m-form-field>
       </div>
-      <div class="col-lg-6 no-padding-left">
+      <div class="col-lg-4 no-padding-left" *ngIf="categoryOptions.length">
+        <m-form-field label="Categoria">
+          <m-select
+            [options]="categoryOptions"
+            [multiple]="false"
+            [valueKey]="'id'"
+            [labelKey]="'name'"
+            [(ngModel)]="selectedCategoryId"
+            (ngModelChange)="selectCategory($event)">
+          </m-select>
+        </m-form-field>
+      </div>
+      <div class="col-lg-4 no-padding-left">
         <m-form-field [label]="'planogramas.nuevo_pl_previsualizar_buscador_label' | mTranslate">
           <input
             m-input
@@ -24,7 +36,7 @@
           <m-icon m-suffix iconName="search1BoldSvg"></m-icon>
         </m-form-field>
       </div>
-      <div class="col-lg-6 no-padding-left">
+      <div class="col-lg-4 no-padding-left">
         <m-form-field [label]="'planogramas.nuevo_pl_previsualizar_vl_label' | mTranslate">
           <m-select
             [options]="vLogisticList"

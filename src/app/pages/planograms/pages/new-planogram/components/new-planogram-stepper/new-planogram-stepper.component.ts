@@ -1,6 +1,7 @@
+/* eslint-disable complexity */
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { MDialogAlertData, MDialogConfirmData, MDialogService } from '@mercadona/components/dialog';
+import { MDialogConfirmData, MDialogService } from '@mercadona/components/dialog';
 import { MIconService } from '@mercadona/icons';
 import { removeBoldSvg } from '@mercadona/icons/svg';
 import { ConversionPlanogramEnum, ConversionPlanogramType } from '@pages/planograms/config/conversion-planogram-type';
@@ -10,10 +11,7 @@ import { PublicationStatusEnum, PublicationStatusType } from '@pages/planograms/
 import { NewPlanogramService } from '@pages/planograms/service/new-planogram.service';
 import { PlanogramService } from '@pages/planograms/service/planogram.service';
 import { SuitsService } from '@pages/planograms/service/suits.service';
-import {
-  FamiliasSummary,
-  Planograma
-} from 'app/api/models';
+import { FamiliasSummary, Planograma } from 'app/api/models';
 import { RouterMenu } from 'app/core/config/router';
 import { UtilsService } from 'app/core/service/utils/utils.service';
 import { Observable, of, Subscription } from 'rxjs';
@@ -31,7 +29,7 @@ export class NewPlanogramStepperComponent implements OnInit, OnDestroy {
   selectedIndex = 0;
   planogram: Planograma;
   planogramCopy: Planograma;
-  publicationStatus: PublicationStatusType;
+  publicationStatus: PublicationStatusType | null;
   structurs: number[];
   familiesSelected: FamiliasSummary[];
   planogramConversionType: ConversionPlanogramType;
@@ -52,7 +50,6 @@ export class NewPlanogramStepperComponent implements OnInit, OnDestroy {
     return this.planogram?.modulos.length ? this.planogram.modulos.some((m) => m.tipo.base !== null) : false;
   }
 
-  // eslint-disable-next-line complexity
   get disabledBtnEdition() {
     return (
       JSON.stringify(this.planogram.familias) === JSON.stringify(this.familiesSelected) &&

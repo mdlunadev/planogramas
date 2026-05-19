@@ -4,7 +4,6 @@ import { Router } from '@angular/router';
 import { MMonthYearPickerSelection } from '@mercadona/components/datepicker';
 import { FamiliasAnclaSummaryBase, SaveFamilyAnchorRequest } from 'app/api/models/familias.interface';
 import { Structures } from 'app/api/models/structures.interface';
-import { FamiliesApiService } from 'app/api/services/families/families-api.service';
 import { RouterMenu } from 'app/core/config/router';
 import { DictionaryService } from 'app/core/service/dictionary/dictionary.service';
 import { Subscription } from 'rxjs';
@@ -38,8 +37,7 @@ export class WorkFilterComponent implements OnInit, OnDestroy {
   constructor(
     private router: Router,
 
-    private dictionaryService: DictionaryService,
-    private familiesApiService: FamiliesApiService
+    private dictionaryService: DictionaryService
   ) {}
 
   ngOnInit(): void {
@@ -128,7 +126,7 @@ export class WorkFilterComponent implements OnInit, OnDestroy {
 
   saveFamilyAnchor(familyAnchor: SaveFamilyAnchorRequest): void {
     this.subs.add(
-      this.familiesApiService.saveFamilyAnchor(familyAnchor).subscribe(() => {
+      this.dictionaryService.saveFamilyAnchor(familyAnchor).subscribe(() => {
         const index: number = this.familiesAnchorList.indexOf(
           this.familiesAnchorList.filter(
             (f) => f.codigoFamilia === this.codigoFamilia && f.codigoEstructura === this.structur

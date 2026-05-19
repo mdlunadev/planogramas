@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
+import { D_CET_TIPO_AMBITO, D_CET_TIPO_AMBITO_PT } from '@pages/planograms/config/geographic-scope-grouper';
 import { GeographicScope, RackListItem } from '@pages/planograms/model';
 import { NewPlanogramService } from '@pages/planograms/service/new-planogram.service';
 import { FamiliasSummary, PlanogramConversionType, Structures } from 'app/api/models';
-import { FamiliesApiService, GeographiesApiService, StructuresApiService } from 'app/api/services';
-import { PlanogramsApiService } from 'app/api/services/planograms/planograms-api.service';
-import { RacksApiService } from 'app/api/services/racks/racks-api.service';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { SaveFamilyAnchorRequest } from 'app/api/models/familias.interface';
+import { BehaviorSubject, from, Observable } from 'rxjs';
 import { finalize, map, pluck, tap } from 'rxjs/operators';
+import { PlanogramLocalDataService } from '../planogram-local-data.service';
 
 @Injectable({
   providedIn: 'root'
@@ -38,11 +38,7 @@ export class DictionaryService {
   }
 
   constructor(
-    private structuresService: StructuresApiService,
-    private familiesService: FamiliesApiService,
-    private geographiesApiService: GeographiesApiService,
-    private planogramsApiService: PlanogramsApiService,
-    private racksApiService: RacksApiService,
+    private planogramLocalDataService: PlanogramLocalDataService,
     private newPlanogramService: NewPlanogramService
   ) {}
 
@@ -56,8 +52,7 @@ export class DictionaryService {
       this.structuresDictionarySource.next([]);
     }
 
-    this.structuresService
-      .getStructures()
+    from(this.planogramLocalDataService.getStructures())
       .pipe(
         pluck('datos', 'items'),
         finalize(() => {
@@ -79,8 +74,7 @@ export class DictionaryService {
       this.planogramConversionTypesDictionarySource.next([]);
     }
 
-    this.planogramsApiService
-      .getPlanogramConversionType()
+    from(this.planogramLocalDataService.getPlanogramConversionTypes())
       .pipe(
         pluck('datos', 'items'),
         finalize(() => {
@@ -94,17 +88,31 @@ export class DictionaryService {
 
   getPlanogramRackList = (familiasSelecte: FamiliasSummary[]): Observable<RackListItem[]> => {
     const familias = this.newPlanogramService.saveFamiliasMap(familiasSelecte);
-    return this.racksApiService.getRacksSummary(familias).pipe(pluck('datos', 'items'));
+    return from(this.planogramLocalDataService.getRacksSummary()).pipe(pluck('datos', 'items'));
   };
 
-  getFamilies = (structureId: number[], esTodo = true, esBorrada = false, esMMFF?: boolean) =>
-    this.familiesService
-      .getFamiliesSummary(structureId, esTodo, esBorrada, esMMFF)
-      .pipe(map((m) => m.datos.items.map((f) => ({ ...f, descripcionFamiliaOriginal: f.descripcionFamilia }))));
+  getFamilies = (structureId: number[], esTodo = false, esBorrada = false, esMMFF?: boolean) =>
+    from(this.planogramLocalDataService.getFamilies(structureId, esTodo, esBorrada, esMMFF)).pipe(
+      map((m) => m.datos.items.map((f) => ({ ...f, descripcionFamiliaOriginal: f.descripcionFamilia })))
+    );
 
   getFamiliesAnchor = (structureId: number) =>
-    this.familiesService.getFamiliesAnchorSummary(structureId).pipe(map((m) => m.datos.items.map((f) => ({ ...f }))));
+    from(this.planogramLocalDataService.getFamiliesAnchor(structureId)).pipe(
+      map((m) => m.datos.items.map((f) => ({ ...f })))
+    );
+
+  saveFamilyAnchor = (body: SaveFamilyAnchorRequest) => from(this.planogramLocalDataService.saveFamilyAnchor(body));
 
   geographicScope$ = (isPortugal: boolean, filterScope: number[] | null): Observable<GeographicScope[]> =>
-    this.geographiesApiService.getGeogrphicScopes(isPortugal, filterScope);
+    from(
+      Promise.resolve(
+        filterScope && filterScope.length
+          ? (isPortugal ? D_CET_TIPO_AMBITO_PT : D_CET_TIPO_AMBITO).filter(
+              (scope) => !filterScope.includes(scope.codigoOrdenAmbito)
+            )
+          : isPortugal
+          ? D_CET_TIPO_AMBITO_PT
+          : D_CET_TIPO_AMBITO
+      )
+    );
 }

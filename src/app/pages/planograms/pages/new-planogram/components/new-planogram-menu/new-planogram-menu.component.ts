@@ -17,7 +17,7 @@ import {
 import { PublicationStatusEnum, PublicationStatusType } from '@pages/planograms/model';
 import { NewPlanogramService } from '@pages/planograms/service/new-planogram.service';
 import { PlanogramService } from '@pages/planograms/service/planogram.service';
-import { Planograma, SavePlanogramRequest } from 'app/api/models';
+import { Planograma } from 'app/api/models';
 import { UtilsService } from 'app/core/service/utils/utils.service';
 
 export interface MenuItemBase {
@@ -75,10 +75,8 @@ export class NewPlanogramMenuComponent {
 
   save(exit = false) {
     if (this.planogramSelected) {
-      const body: SavePlanogramRequest = this.newPlanogramService.savePlanogramMap(
-        this.utilsService.destructuringAndCopy(this.planogramSelected)
-      );
-      this.planogramService.savePlanogram(body).subscribe((planogramResponse) => {
+      const planogramToSave = this.utilsService.destructuringAndCopy(this.planogramSelected);
+      this.planogramService.savePlanogram(planogramToSave).subscribe((planogramResponse) => {
         this.planogramService.getPlanogramById(planogramResponse.datos.codigo).subscribe((planogram) => {
           this.planogramSelected = {
             ...planogram,
