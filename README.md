@@ -1,191 +1,134 @@
-# yourAppName
+# Gestor de Planogramas
 
-## Scripts
+Aplicación web Angular para la gestión visual de planogramas, con flujos orientados a:
 
-Comando para poder ejecutar los comando de angular cuando no está instalado angular-cli en global.
+- Listar planogramas con filtros por estructura, familia, módulos y estado.
+- Crear y editar planogramas mediante asistente y editor visual.
+- Gestionar cambios de ancla en familias.
 
-```sh
-npm run ng -- [parámetros del ng]
-```
+La ruta de entrada redirige al módulo de planogramas y la aplicación trabaja con una combinación de datos locales (IndexedDB) y servicios API para operaciones específicas.
 
-Inicializa la aplicación: instala las dependencias y ejecuta los wizards de idiomas y autenticación. Este comando se
-recomienda usar solamente al inicio de la aplicación.
+## Qué hace la aplicación
 
-```sh
-npm run init
-```
+### 1) Gestión de planogramas
 
-Inicia la aplicación [http://localhost:4200](http://localhost:4200)
+- Búsqueda y filtrado avanzado.
+- Visualización en tabla o tarjetas.
+- Acciones de edición, duplicado y gestión de estado.
 
-```sh
+### 2) Creación y edición visual
+
+- Asistente paso a paso para configurar un planograma.
+- Editor visual con interacciones de drag and drop.
+- Configuración de módulos, soportes, productos y parámetros de diseño.
+
+### 3) Cambio de ancla
+
+- Flujo específico para actualizar periodos y contexto de familias ancla.
+
+## Stack técnico
+
+- Angular 12
+- TypeScript
+- NgRx (estado global)
+- SCSS
+- Service Worker (PWA)
+- Karma + Jasmine (tests)
+- ESLint + Prettier
+
+## Requisitos
+
+- Node.js `12.16.3`
+- npm `6.14.4`
+
+## Arranque rápido
+
+```bash
+npm install
 npm run start
 ```
 
-Inicia la aplicación en modo producción [http://localhost:4200](http://localhost:4200)
+App local: [http://localhost:4200](http://localhost:4200)
 
-```sh
-npm run start:pro
+## Scripts más usados
+
+### Desarrollo
+
+```bash
+npm run start        # Desarrollo
+npm run start:dev    # Configuración development
+npm run start:itg    # Configuración integration
+npm run start:pre    # Configuración preproduction
+npm run start:pro    # Configuración production
+npm run start:hmr    # Hot Module Replacement
 ```
 
-Inicia la aplicación en modo reemplazo de módulo caliente [http://localhost:4200](http://localhost:4200)
+### Build
 
-```sh
-npm run start:hmr
+```bash
+npm run build        # Build estándar
+npm run build:pre    # Build preproduction
+npm run build:itg    # Build integration
+npm run build:pro    # Build con sourcemap + stats
 ```
 
-Visualiza la documentación generada previamente con `npm run build:doc`, levanta un servidor para su
-visualización [http://localhost:8080](http://localhost:8080)
+### Calidad y pruebas
 
-```sh
-npm run start:doc
-```
-
-Compila la aplicación.
-
-```sh
-npm run build
-```
-
-Compila la aplicación en modo producción y genera información necesaria para las herramientas source map analyzer (npm
-run analyze:source-map) y webpack analyzer (npm run analyze:webpack-bundle).
-
-```sh
-npm run build:pro
-```
-
-Ejecuta la generación de la documentación. El fichero de configuración `tsconfig.doc.json` define qué ficheros se
-incluyen en la documentación.
-
-```sh
-npm run build:doc
-```
-
-Genera los módulos y servicios en base a una definición swagger.
-
-```sh
-npm run build:api
-```
-
-Ejecuta los unit test en modo watch junto al code coverage para Chrome.
-
-```sh
-npm run test
-```
-
-Ejecuta los unit test en modo watch junto al code coverage para Safari.
-
-```sh
-npm run test:safari
-```
-
-Ejecuta los unit test en modo watch a false junto al code coverage para chrome.
-
-```sh
+```bash
+npm run lint         # Lint
+npm run lint:fix     # Lint + auto-fix
+npm run test         # Unit tests (Chrome)
+npm run test:safari  # Unit tests (Safari)
 npm run test:coverage
+npm run test:ci      # Unit tests CI
+npm run e2e          # End-to-end
+npm run audit        # Auditoría de dependencias
 ```
 
-Ejecuta los unit test específico para el entorno CI/CD en modo ChromeHeadlessCI.
+### Documentación y análisis
 
-```sh
-npm run test:ci
+```bash
+npm run build:doc              # Genera documentación técnica
+npm run start:doc              # Sirve documentación local
+npm run analyze:source-map     # Análisis por sourcemap
+npm run analyze:webpack-bundle # Análisis de bundles
 ```
 
-Ejecuta los test end to end.
+### API
 
-```sh
-npm run e2e
+```bash
+npm run build:api  # Genera cliente/servicios desde swagger
 ```
 
-Ejecuta la revisión de lint, es el proceso de ejecutar un programa que analiza su código en busca de errores
-programáticos y estilísticos, verifica cualquier error potencial en su código, como errores de sintaxis, nombres de
-variables mal escritos etc.
+## Estructura principal
 
-```sh
-npm run lint
+```text
+src/
+	app/
+		core/                  # Infraestructura, guards, interceptores, store, utilidades
+		pages/
+			planograms/          # Listado, alta/edición visual y servicios de dominio
+			cash-register/       # Segundo dominio funcional
+	assets/
+	environments/
+	scss/
+swagger/
+docs/
 ```
 
-Ejecuta la revisión de ESLint y trata de solucionar de forma automática todo problema detectado.
+## Internacionalización
 
-```sh
-npm run lint:fix
-```
+Idiomas disponibles:
 
-Comprueba que tu código no tenga vulnerabilidades.
+- Español (`es`)
+- Portugués (`pt`)
 
-```sh
-npm run audit
-```
+## PWA
 
-Ejecuta el mapa de origen, determina de qué archivo proviene cada byte en su código minimizado, muestra una
-visualización de mapa de árbol para revisar de dónde proviene todo el código. Previamente ejecutar `npm run build:pro`.
+La aplicación registra Service Worker para mejorar tiempos de carga y soporte de caché en escenarios compatibles.
 
-```sh
-npm run analyze:source-map
-```
+## Notas de desarrollo
 
-Ejecuta el webpack analyzer, esta es una herramienta visual para ver qué componentes están contribuyendo más al tamaño
-de nuestro paquete. Utiliza el archivo JSON de estadísticas del paquete web para proporcionarnos una visualización de
-mapa de árbol interactivo del contenido de nuestro paquete. Previamente ejecutar `npm run build:pro`.
-
-```sh
-npm run analyze:webpack-bundle
-```
-
-Ejecuta el schematic para añadir el módulo de autentificación
-
-```sh
-npm run add:login
-```
-
-Ejecuta el schematic para añadir los idiomas a soportar
-
-```sh
-npm run add:language
-```
-
-Ejecuta el schematic para añadir una nueva página
-
-```sh
-npm run add:page
-```
-
-Ejecuta el schematic para añadir un nuevo componente
-
-```sh
-npm run add:component
-```
-
-Ejecuta el schematic para añadir una nueva pipe
-
-```sh
-npm run add:pipe
-```
-
-Ejecuta el schematic para añadir una nueva directive
-
-```sh
-npm run add:directive
-```
-
-Ejecuta el schematic para añadir un nuevo servicio
-
-```sh
-npm run add:service
-```
-
-Ejecuta el schematic para añadir un nuevo modelo
-
-```sh
-npm run add:model
-```
-
-Ejecuta el schematic para añadir una nueva interfaz
-
-```sh
-npm run add:interface
-```
-
-## Documentación FWKA
-
-Empiece a utilizar el FWK Front Angular Responsive, aprenda los fundamentos y explore temas avanzados en nuestro sitio
-[web](https://mus.mercadona.com).
+- El dominio de planogramas contiene la mayor parte de la lógica funcional.
+- Parte de los flujos utiliza persistencia local para acelerar carga y edición.
+- Para cambios de contrato API, actualizar [swagger/openapi-spec.yaml](swagger/openapi-spec.yaml) y regenerar con `npm run build:api`.
