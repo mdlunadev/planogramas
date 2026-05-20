@@ -68,6 +68,12 @@ export class ProductItemComponent implements OnInit, AfterViewInit, OnDestroy {
   }
   ngOnInit(): void {
     this.showComment = this.product.comentarios.length > 0;
+
+    // Keep API thumbnail URL references already stored in the planogram object.
+    if (this.product.imgFile) {
+      return;
+    }
+
     this.subs.add(
       this.getImagesProducts$().subscribe((img) => {
         this.product.imgFile = img;

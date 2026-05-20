@@ -275,7 +275,7 @@ export class NewPlanogramProductslistComponent implements OnInit, OnDestroy, Aft
         .getTornillosFamilias(codPlanogram, typeEightStore, families, geographicRules, tornillosModulos, categoryId)
         .pipe(
           first(),
-          map((m) => m.map((p) => ({ ...p, imgFile: null, comentarios: [] })))
+          map((m) => m.map((p) => ({ ...p, imgFile: p.imgFile || null, comentarios: [] })))
         )
         .subscribe((productsList) => {
           this.productsList = productsList;
@@ -311,6 +311,11 @@ export class NewPlanogramProductslistComponent implements OnInit, OnDestroy, Aft
 
   getImagesProducts = () => {
     this.productsList.forEach((product, idx) => {
+      // Keep thumbnail coming from store category API and avoid overriding it with mock fallback images.
+      if (product.imgFile) {
+        return;
+      }
+
       this.subs.add(
         this.productService
           .getImagenId(product.codigo)

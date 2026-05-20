@@ -96,13 +96,27 @@ export class PlanogramService {
 
   setPlanogramIsEdit = (isEdit: boolean): void => this.palongramIsEditObserver.next(isEdit);
 
-  setStructurs = (estructura: number[]): void => this.structursObserver.next(estructura);
+  setStructurs = (estructura: number[]): void => {
+    if (this.sameNumberArray(this.lastStructurs, estructura)) {
+      return;
+    }
+
+    this.lastStructurs = [...(estructura || [])];
+    this.structursObserver.next(estructura);
+  };
 
   setFamilies = (familias: FamiliasSummary[]): void => this.familiesSelectedObserver.next(familias);
 
   setFamiliesList = (familiesList: FamiliasSummary[]): void => this.familiesListObserver.next(familiesList);
 
-  setRacks = (modulos: number[]): void => this.modulosObserver.next(modulos);
+  setRacks = (modulos: number[]): void => {
+    if (this.sameNumberArray(this.lastRacks, modulos)) {
+      return;
+    }
+
+    this.lastRacks = [...(modulos || [])];
+    this.modulosObserver.next(modulos);
+  };
 
   getDataSource = (): PlanogramsSummary[] => this.datasource;
 
@@ -114,6 +128,12 @@ export class PlanogramService {
 
   setPublicationStatus = (publicationStatus: PublicationStatusType | null): void =>
     this.publicationStatusObserver.next(publicationStatus);
+
+  private lastStructurs: number[] = [];
+  private lastRacks: number[] = [];
+
+  private sameNumberArray = (left: number[] = [], right: number[] = []): boolean =>
+    left.length === right.length && left.every((value, index) => value === right[index]);
 
   ensureLocalPlanogramsSeeded = (): Promise<void> =>
     this.planogramIndexDbService.getAll().then((entities) => {

@@ -107,12 +107,13 @@ export class ProductService {
     categoryId?: number | null
   ): Observable<Tornillo[]> {
     const ruleMap = this.rulesMap(reglas);
+    const tornillosSelected = tornillosPl || [];
 
     if (categoryId) {
       return from(this.planogramLocalDataService.getStoreProductsByCategory(categoryId)).pipe(
         map((items) =>
           items
-            .filter((product) => product.id > 0 && !tornillosPl.includes(product.id))
+            .filter((product) => product.id > 0 && !tornillosSelected.includes(product.id))
             .map((product) => ({
               codigo: product.id,
               descripcion: product.displayName,
@@ -122,7 +123,8 @@ export class ProductService {
               variablesLogisticas: [],
               comentarios: [],
               esDuplicado: false,
-              numApariciones: 1
+              numApariciones: 1,
+              imgFile: product.thumbnail || null
             }))
         )
       );

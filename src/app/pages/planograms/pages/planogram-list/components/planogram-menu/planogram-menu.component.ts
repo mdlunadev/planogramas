@@ -64,8 +64,14 @@ export class PlanogramMenuComponent implements OnInit, OnChanges, OnDestroy {
   // eslint-disable-next-line complexity
   ngOnChanges(changes: SimpleChanges): void {
     const modulesLits = (changes?.modulesLits.currentValue as { id: number; name: string }[]) || [];
-    this.modulos = modulesLits.map((item) => item.id);
-    this.selectModulos(this.modulos);
+    const availableModules = modulesLits.map((item) => item.id);
+    const selectedModules = this.modulos.filter((moduleId) => availableModules.includes(moduleId));
+    const nextModules = selectedModules.length || !availableModules.length ? selectedModules : availableModules;
+
+    if (!this.sameNumberArray(this.modulos, nextModules)) {
+      this.modulos = nextModules;
+      this.selectModulos(this.modulos);
+    }
   }
 
   ngOnInit(): void {
@@ -234,6 +240,9 @@ export class PlanogramMenuComponent implements OnInit, OnChanges, OnDestroy {
   };
 
   selectModulos = ($event: number[]): void => this.planogramaService.setRacks($event);
+
+  private sameNumberArray = (left: number[] = [], right: number[] = []): boolean =>
+    left.length === right.length && left.every((value, index) => value === right[index]);
 
   goToNewPlanogram = () => this.router.navigate([RouterMenu.PLANOGRAMS, RouterMenu.NEW_PLANOGRAMS]);
 

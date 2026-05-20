@@ -70,5 +70,14 @@
     },
     "changeOrigin": true,
     "logLevel": "debug"
+  },
+  "/api-store-base-path/*": {
+    "target": "https://tienda.mercadona.es",
+    "secure": false,
+    "pathRewrite": {
+      "^/api-store-base-path": ""
+    },
+    "changeOrigin": true,
+    "logLevel": "debug"
   }
 }

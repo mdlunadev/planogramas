@@ -70,6 +70,7 @@ export type StoreCategoryProduct = {
   shortName: string;
   status: string;
   unitPrice: number;
+  thumbnail?: string | null;
 };
 
 @Injectable({
@@ -373,7 +374,8 @@ export class PlanogramLocalDataService {
         shortName: fallbackName,
         status: product.published === false ? 'S' : 'A',
         unitPrice:
-          Number(product?.price_instructions?.unit_price) || Number(product?.price_instructions?.reference_price) || 0
+          Number(product?.price_instructions?.unit_price) || Number(product?.price_instructions?.reference_price) || 0,
+        thumbnail: product.thumbnail || null
       };
     });
   };
@@ -394,7 +396,7 @@ export class PlanogramLocalDataService {
     }
 
     try {
-      const response = await fetch(`https://tienda.mercadona.es/api/categories/${categoryId}/?lang=es&wh=mad1`);
+      const response = await fetch(`/api-store-base-path/api/categories/${categoryId}/?lang=es&wh=mad1`);
 
       if (!response.ok) {
         return null;
@@ -413,6 +415,7 @@ export class PlanogramLocalDataService {
     display_name: string;
     slug?: string;
     published?: boolean;
+    thumbnail?: string | null;
     price_instructions?: { unit_price?: string; reference_price?: string };
   }> {
     if (!payload || typeof payload !== 'object') {
@@ -425,6 +428,7 @@ export class PlanogramLocalDataService {
         display_name: string;
         slug?: string;
         published?: boolean;
+        thumbnail?: string | null;
         price_instructions?: { unit_price?: string; reference_price?: string };
       }>;
       categories?: Array<{
@@ -433,6 +437,7 @@ export class PlanogramLocalDataService {
           display_name: string;
           slug?: string;
           published?: boolean;
+          thumbnail?: string | null;
           price_instructions?: { unit_price?: string; reference_price?: string };
         }>;
       }>;

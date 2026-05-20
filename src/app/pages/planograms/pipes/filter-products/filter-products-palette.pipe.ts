@@ -15,19 +15,27 @@ export class FilterProductPalettePipe implements PipeTransform {
       searchText = searchText.slice(1);
     }
     const searchTextTc = searchText.toLowerCase();
+    const hasLogisticFilters = Array.isArray(searchVlogistic) && searchVlogistic.length > 0;
+    const matchesLogisticFilters = (item: Tornillo): boolean => {
+      if (!hasLogisticFilters) {
+        return true;
+      }
+
+      return (item.variablesLogisticas || []).some((variable) =>
+        searchVlogistic.includes(variable.codigoVariableLogistica)
+      );
+    };
 
     if (!isMMFF) {
       if (searchTextTc.length) {
         return items.filter(
           (item: Tornillo) =>
             (item.descripcion.toLowerCase().includes(searchTextTc) || item.codigo.toString().includes(searchTextTc)) &&
-            item.variablesLogisticas.some((s) => searchVlogistic.includes(s.codigoVariableLogistica))
+            matchesLogisticFilters(item)
         );
       }
 
-      return items.filter((item: Tornillo) =>
-        item.variablesLogisticas.some((s) => searchVlogistic.includes(s.codigoVariableLogistica))
-      );
+      return items.filter((item: Tornillo) => matchesLogisticFilters(item));
     }
     if (searchTextTc.length) {
       return items.filter(

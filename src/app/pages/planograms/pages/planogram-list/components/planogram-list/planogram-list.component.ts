@@ -236,6 +236,7 @@ export class PlanogramListComponent implements OnInit, OnDestroy {
       .resolveEditablePlanogram(planogram)
       .pipe(
         tap((planograma: Planograma) => {
+          console.log('Planograma editable', planograma);
           planograma.action = PlanogramCreateStateEnum.EDIT;
           this.planogramService.setPalongramSelected(planograma);
         })
