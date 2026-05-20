@@ -20,11 +20,6 @@ const routes: Routes = [
     canActivate: []
   },
   {
-    path: RouterMenu.CASH_REGISTER,
-    loadChildren: () => import('./pages/cash-register/cash-register.module').then((m) => m.CashRegisterModule),
-    data: { breadcrumb: 'cajas.breadcrumb.home' }
-  },
-  {
     path: RouterMenu.UNAUTHORIZED,
     component: UnauthorizedComponent
   },

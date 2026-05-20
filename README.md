@@ -108,7 +108,6 @@ src/
 		core/                  # Infraestructura, guards, interceptores, store, utilidades
 		pages/
 			planograms/          # Listado, alta/edición visual y servicios de dominio
-			cash-register/       # Segundo dominio funcional
 	assets/
 	environments/
 	scss/
